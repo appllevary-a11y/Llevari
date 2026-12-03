@@ -848,7 +848,7 @@ function recalcularModalPlato() {
 
   document.getElementById("modalDishPrice").textContent = `L. ${(totProd / currentDishQty).toFixed(2)} c/u`;
   document.getElementById("modalDishSubtotal").textContent = `L. ${totProd}`;
-  document.getElementById("btnDishOrderNow").textContent = `Pedir • L. ${total}`;
+  document.getElementById("btnDishOrderNow").textContent = `Pedir ahora • L. ${total}`;
 }
 
 // 12. CARRITO
@@ -1561,7 +1561,7 @@ function agregarAlCarrito(rId, rNom, nombre, precioTotal, opciones, img, lat, lo
     catch (e2) { toast("No se pudo guardar en el carrito"); return; }
   }
   actualizarBadgeCarrito();
-  toast("🛒 Agregado al carrito");
+  toast("🛒 Agregado. Cuando termines, toca Carrito abajo");
 }
 
 function mostrarTabInicioSinRecargar() {
@@ -2969,7 +2969,7 @@ function recalcularModalPlato() {
   const total = totProd + t.envio;
   document.getElementById("modalDishPrice").textContent = "L. " + (totProd / currentDishQty).toFixed(2) + (currentDishQty > 1 ? " c/u" : "");
   document.getElementById("modalDishSubtotal").textContent = "L. " + totProd;
-  document.getElementById("btnDishOrderNow").textContent = "Pedir • L. " + total;
+  document.getElementById("btnDishOrderNow").textContent = "Pedir ahora • L. " + total;
 }
 
 function refrescarCantidadPlato() {
@@ -5647,7 +5647,7 @@ function llvGuiaAndroid() {
     const m = rp.items[0], q = currentDishQty;
     $("modalDishPrice").innerHTML = htmlPrecio(m.solo / q, m.mostrado / q) + (q > 1 ? " c/u" : "");
     $("modalDishSubtotal").textContent = "L. " + r.totProd;
-    $("btnDishOrderNow").textContent = "Pedir • L. " + r.total;
+    $("btnDishOrderNow").textContent = "Pedir ahora • L. " + r.total;
     try { pintarResumen(r, rp); } catch (e) {}
   };
 
