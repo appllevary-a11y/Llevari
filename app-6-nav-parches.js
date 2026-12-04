@@ -261,6 +261,7 @@
 // ===== LLV-RAPIDO: locales en tiempo real + inicio sin reconstruir =====
 (function () {
   let un = null, raw = null, sig = "", primera = true, tRef = null;
+  window.llvRefrescarUI = function () { try { refrescarUI(); } catch (e) {} };
 
   function refrescarUI() {
     window._homeT = 0;

@@ -1420,6 +1420,8 @@ function llvGuiaAndroid() {
 /* LLV-ESTADO-FIX: el abierto/cerrado de las tarjetas siempre sigue al dato en vivo (pocas lecturas) */
 (function () {
   const RD = {};
+  let tCam = null;
+  window.llvLocalesCambiaron = function () { clearTimeout(tCam); tCam = setTimeout(function () { try { sincronizar(); } catch (e) {} if (window.llvRefrescarUI) window.llvRefrescarUI(); }, 600); };
   const norm = s => String(s || "").trim().toLowerCase();
 
   function poblar(snap, parcial) {
@@ -1515,7 +1517,7 @@ function llvGuiaAndroid() {
     try {
       un = db.collection("restaurantes").onSnapshot(function (snap) {
         if (snap.empty && snap.metadata.fromCache) return;
-        poblar(snap);
+        if (poblar(snap)) window.llvLocalesCambiaron();
         agendar();
       }, function () {});
     } catch (e) { un = null; }
@@ -1539,6 +1541,7 @@ function llvGuiaAndroid() {
     return db.collection("restaurantes").limit(1000).get({ source: "server" })
       .then(function (s) {
         const cambios = poblar(s);
+        if (cambios) window.llvLocalesCambiaron();
         agendar();
         espera = cambios ? 30000 : Math.min(espera * 2, 180000);
       })
