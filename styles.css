@@ -3140,3 +3140,6 @@ html:is(:root,.is-ios,.is-android) .search-row input::placeholder {
   color: var(--c-muted) !important; -webkit-text-fill-color: var(--c-muted) !important; opacity: .9 !important;
 }
 /* /LLV-FIX-V1 */
+
+/* LLV-NEO-V3: neomorfismo refinado (volumen, bisel, brillo de color) */
+/* /LLV-NEO-V3 */
