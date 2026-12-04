@@ -1612,7 +1612,7 @@ function llvGuiaAndroid() {
   function lista() {
     const l = document.getElementById("llvNList");
     if (!l) return;
-    l.textContent = "";
+    var sig = JSON.stringify(leer().map(function (n) { return [n.titulo, n.cuerpo, n.ts, n.leida]; })); if (l.dataset.sig === sig) { if (l.firstChild) return; } l.dataset.sig = sig; l.textContent = "";
     const a = leer();
     if (!a.length) { l.appendChild(el("div", "llv-nvacio", "No tienes notificaciones")); return; }
     a.forEach(function (n, i) {
@@ -1629,7 +1629,7 @@ function llvGuiaAndroid() {
       it.onclick = function () {
         const b = leer();
         if (b[i]) { b[i].leida = true; gl(b); }
-        if (/^https?:/i.test(n.enlace || "")) window.open(n.enlace, "_blank");
+        if (window.llvVerNotif) window.llvVerNotif(n);
       };
       l.appendChild(it);
     });
@@ -1665,7 +1665,7 @@ function llvGuiaAndroid() {
     }
     p.classList.remove("hidden");
     revisarBandeja();
-    lista();
+    var lx = document.getElementById("llvNList"); if (lx) lx.dataset.sig = ""; lista();
   }
 
   function crearCampana() {
@@ -2228,3 +2228,28 @@ document.addEventListener("click", function (e) {
   setInterval(tick, 250);
 })();
 /* /LLV-TUT */
+
+/* LLV-NOTIF-DET */
+window.llvVerNotif = function (n) {
+  try {
+    var old = document.getElementById("llvNDet"); if (old) old.remove();
+    var o = document.createElement("div"); o.id = "llvNDet"; o.className = "llv-ndet";
+    var c = document.createElement("div"); c.className = "llv-ndet-card";
+    if (/^https?:/i.test(n.imagen || "")) { var im = document.createElement("img"); im.src = n.imagen; im.alt = ""; c.appendChild(im); }
+    var t = document.createElement("div"); t.className = "llv-ndet-tit"; t.textContent = n.titulo || "LLEVARI"; c.appendChild(t);
+    var x = document.createElement("div"); x.className = "llv-ndet-txt"; x.textContent = n.cuerpo || ""; c.appendChild(x);
+    var f = document.createElement("div"); f.className = "llv-ndet-fecha";
+    f.textContent = new Date(n.ts).toLocaleString("es", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); c.appendChild(f);
+    var bs = document.createElement("div"); bs.className = "llv-ndet-bs";
+    if (/^https?:/i.test(n.enlace || "")) {
+      var a = document.createElement("button"); a.type = "button"; a.className = "llv-ndet-ir"; a.textContent = "Abrir";
+      a.onclick = function () { window.open(n.enlace, "_blank"); }; bs.appendChild(a);
+    }
+    var k = document.createElement("button"); k.type = "button"; k.className = "llv-ndet-ok"; k.textContent = "Cerrar";
+    k.onclick = function () { o.remove(); }; bs.appendChild(k);
+    c.appendChild(bs); o.appendChild(c);
+    o.addEventListener("click", function (e) { if (e.target === o) o.remove(); });
+    document.body.appendChild(o);
+  } catch (e) {}
+};
+/* /LLV-NOTIF-DET */
