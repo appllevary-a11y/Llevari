@@ -3106,3 +3106,6 @@ html:is(:root,.is-ios,.is-android) .search-row input::placeholder {
 
 /* LLV-MATE-V4: neomorfismo mate (sin brillos ni degradados) */
 /* /LLV-MATE-V4 */
+/* LLV-NOGUIA: sin boton tutorial */
+#btnHeaderGuia,#llvTut,#llvBarraCarrito{display:none!important}
+/* /LLV-NOGUIA */
