@@ -7544,46 +7544,53 @@ window.llvVerNotif = function (n) {
 };
 /* /LLV-NOTIF-DET */
 
-/* LLV-DIAG-ESTADO: diagnostico temporal */
+/* LLV-ESTADO-RAPIDO: abierto/cerrado en tarjetas, al instante */
 (function () {
-  var prev = {}, primera = true, un = null;
-  function msg(t) {
-    try {
-      var d = document.createElement("div");
-      d.style.cssText = "position:fixed;left:10px;right:10px;top:70px;z-index:2147483000;background:#111;color:#fff;padding:10px 12px;border-radius:12px;font:600 13px system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.4)";
-      d.textContent = t; document.body.appendChild(d);
-      setTimeout(function () { d.remove(); }, 7000);
-    } catch (e) {}
-  }
-  function tarjeta(nombre) {
-    var n = String(nombre || "").trim().toLowerCase(), r = [];
-    document.querySelectorAll(".rest-card-big, .rest-card-grid").forEach(function (c) {
-      var h = c.querySelector("h4"), b = c.querySelector(".badge-status");
-      if (h && b && h.textContent.trim().toLowerCase() === n) r.push(b.textContent.trim());
+  var ES = {}, un = null, raf = 0;
+  var norm = function (s) { return String(s || "").trim().toLowerCase(); };
+  function pintar() {
+    document.querySelectorAll(".rest-card-big, .rest-card-grid").forEach(function (card) {
+      var h = card.querySelector("h4"), b = card.querySelector(".badge-status");
+      if (!h || !b) return;
+      var k = norm(h.textContent);
+      if (!(k in ES)) return;
+      var c = ES[k], cls = "badge-status " + (c ? "cerrado" : "abierto"), txt = c ? "🛑 CERRADO" : "🟢 ABIERTO";
+      if (b.className !== cls) b.className = cls;
+      if (b.textContent !== txt) b.textContent = txt;
+      if (card.classList.contains("rest-card-big")) {
+        var sub = card.querySelector(".rest-card-body .sub-muted"), fee = card.querySelector(".badge-fee");
+        if (sub) {
+          var t = c ? "No disponible" : (fee ? "⏱ 20-35 min • " + fee.textContent.trim() : null);
+          if (t && sub.textContent !== t) sub.textContent = t;
+        }
+      }
     });
-    return r;
+  }
+  function aplicar(snap) {
+    var m = {}, n = {};
+    window.LLV_ESTADO = window.LLV_ESTADO || {};
+    snap.forEach(function (d) {
+      var x = d.data() || {}, k = norm(x.nombre), c = String(x.estado || "").trim().toUpperCase() === "CERRADO";
+      n[k] = (n[k] || 0) + 1; m[k] = c;
+      window.LLV_ESTADO[d.id] = { cerrado: c, nombre: x.nombre || "", logo: x.logoUrl || "" };
+    });
+    ES = {};
+    for (var k in m) if (n[k] === 1) ES[k] = m[k];
+    pintar();
+  }
+  function revisar() {
+    if (document.visibilityState !== "visible" || !document.querySelector(".rest-card-big, .rest-card-grid")) return;
+    try { db.collection("restaurantes").limit(1000).get({ source: "server" }).then(aplicar).catch(function () {}); } catch (e) {}
   }
   function iniciar() {
     if (un) return;
-    try {
-      un = db.collection("restaurantes").onSnapshot(function (snap) {
-        var cambios = [];
-        snap.docs.forEach(function (d) {
-          var x = d.data() || {}, e = String(x.estado || "").toUpperCase();
-          if (!primera && prev[d.id] !== undefined && prev[d.id] !== e) cambios.push({ n: x.nombre || d.id, e: e });
-          prev[d.id] = e;
-        });
-        if (primera) { primera = false; msg("Diag activo: " + snap.size + " locales"); return; }
-        cambios.forEach(function (c) {
-          msg("1) Llego a la pagina: " + c.n + " ahora " + c.e);
-          setTimeout(function () {
-            var t = tarjeta(c.n);
-            msg("2) " + (t.length ? "La tarjeta dice: " + t.join(", ") : "No encontre la tarjeta por nombre"));
-          }, 3000);
-        });
-      }, function (err) { msg("Error del aviso en vivo: " + (err && err.code)); });
-    } catch (e) {}
+    try { un = db.collection("restaurantes").onSnapshot(function (s) { if (!(s.empty && s.metadata.fromCache)) aplicar(s); }, function () {}); } catch (e) {}
+    revisar();
   }
   try { auth.onAuthStateChanged(function (u) { if (u) iniciar(); }); } catch (e) {}
+  setInterval(revisar, 20000);
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") revisar(); });
+  window.addEventListener("online", revisar);
+  try { new MutationObserver(function () { if (!raf) raf = requestAnimationFrame(function () { raf = 0; pintar(); }); }).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
 })();
-/* /LLV-DIAG-ESTADO */
+/* /LLV-ESTADO-RAPIDO */
