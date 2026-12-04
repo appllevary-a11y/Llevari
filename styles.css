@@ -3124,3 +3124,28 @@ html .llv-ntxt{display:-webkit-box!important;-webkit-line-clamp:3;-webkit-box-or
 .llv-ndet-ok{background:#ede9fe;color:#5B21B6}
 @media (prefers-color-scheme: dark){.llv-ndet-card{background:#22123a;color:#f3e8ff}.llv-ndet-fecha{color:#c4b5fd}.llv-ndet-ok{background:#341a5c;color:#e9d5ff}}
 /* /LLV-NOTIF-FIX */
+/* LLV-NOTIF-FIX2 */
+html .llv-ndet{align-items:flex-end;justify-content:center;padding:0;background:rgba(20,10,36,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:llvNdF .2s ease both}
+html .llv-ndet-card{display:flex;flex-direction:column;width:100%;max-width:520px;max-height:86vh;overflow-y:auto;box-sizing:border-box;padding:24px 22px calc(22px + env(safe-area-inset-bottom,0px));border-radius:30px 30px 0 0;background:linear-gradient(180deg,#fff,#f5f1ff);color:#1f1235;box-shadow:0 -14px 40px rgba(46,16,101,.35),inset 0 1px 0 rgba(255,255,255,.9);animation:llvNdU .28s cubic-bezier(.2,.8,.2,1) both}
+html .llv-ndet-card::before{content:"🔔";order:0;flex:none;width:54px;height:54px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:14px;background:linear-gradient(145deg,#8B5CF6,#4C1D95);box-shadow:0 8px 16px rgba(91,33,182,.35),inset 0 1px 0 rgba(255,255,255,.35)}
+html .llv-ndet-card:has(img)::before{display:none}
+html .llv-ndet-card img{order:1;width:100%;height:180px;max-height:none;object-fit:cover;border-radius:20px;margin:0 0 16px;box-shadow:0 8px 20px rgba(46,16,101,.22)}
+html .llv-ndet-tit{order:2;font:800 21px/1.25 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:-.2px;color:#2E1065;margin:0 0 10px}
+html .llv-ndet-fecha{order:3;align-self:flex-start;margin:0 0 16px;padding:5px 12px;border-radius:999px;background:#ede9fe;color:#6D28D9;font:700 12px system-ui,sans-serif}
+html .llv-ndet-fecha::before{content:"🕒 "}
+html .llv-ndet-txt{order:4;padding-top:16px;border-top:1px solid rgba(109,40,217,.14);font:400 15.5px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#3d3752;white-space:pre-wrap;word-break:break-word}
+html .llv-ndet-bs{order:5;display:flex;gap:10px;margin-top:22px}
+html .llv-ndet-bs button{flex:1;height:50px;padding:0;border:0;border-radius:18px;font:800 15px system-ui,sans-serif;letter-spacing:.3px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .1s}
+html .llv-ndet-bs button:active{transform:scale(.97)}
+html .llv-ndet-ir,html .llv-ndet-ok:only-child{background:linear-gradient(150deg,#8B5CF6,#6D28D9 55%,#5B21B6);color:#fff;box-shadow:0 10px 18px -4px rgba(109,40,217,.5),inset 0 1px 0 rgba(255,255,255,.35)}
+html .llv-ndet-ok{background:#ede9fe;color:#5B21B6}
+@keyframes llvNdF{from{opacity:0}to{opacity:1}}
+@keyframes llvNdU{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-color-scheme: dark){
+html .llv-ndet-card{background:linear-gradient(180deg,#2a1647,#1c0f33);color:#f3e8ff;box-shadow:0 -14px 40px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.07)}
+html .llv-ndet-tit{color:#f3e8ff}
+html .llv-ndet-fecha{background:rgba(167,139,250,.16);color:#c4b5fd}
+html .llv-ndet-txt{color:#d8cdf0;border-top-color:rgba(255,255,255,.1)}
+html .llv-ndet-ok{background:#341a5c;color:#e9d5ff}
+}
+/* /LLV-NOTIF-FIX2 */
