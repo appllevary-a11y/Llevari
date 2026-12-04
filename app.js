@@ -7339,38 +7339,121 @@ document.addEventListener("click", function (e) {
 })();
 /* /LLV-CARGA-ANDROID */
 
-/* LLV-GUIA */
+
+/* LLV-TUT */
 (function () {
   var $ = function (id) { return document.getElementById(id); };
+  function LS(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {} return null; }
+  function mainVisible() { var m = $("layoutAppMain"); return !!m && !m.classList.contains("hidden"); }
+  function modalAbierto() { var m = $("modalPlatoPro"); return !!m && !m.classList.contains("hidden"); }
+  function nCarrito() { try { return leerCarrito().length; } catch (e) { return 0; } }
+  function okCard(el) { var r = el.getBoundingClientRect(); return r.width > 30 && r.height > 30 && r.top >= 56 && r.top < window.innerHeight - 150 && r.left >= -2 && r.right <= window.innerWidth + 2; }
+  function okBtn(el) { var r = el.getBoundingClientRect(); return r.width > 20 && r.height > 20 && r.bottom > 0 && r.top < window.innerHeight; }
+  function primero(sel, ok, filtro) {
+    var l = document.querySelectorAll(sel);
+    for (var i = 0; i < l.length; i++) { if (ok(l[i]) && (!filtro || filtro(l[i]))) return l[i]; }
+    return null;
+  }
   var PASOS = [
-    ["1", "Elige un local", "Toca un local que diga 🟢 ABIERTO. Los que dicen 🛑 CERRADO no reciben pedidos."],
-    ["2", "Escoge tu platillo", "Toca el platillo y elige la cantidad y las opciones que quieras."],
-    ["3", "Pide o agrega más", "«Pedir ahora» pide solo ese platillo. «Agregar y seguir pidiendo» lo guarda en el carrito para que sumes más."],
-    ["4", "Confirma tu pedido", "Entra a 🛒 Carrito, revisa todo, confirma tu ubicación y toca confirmar. Tu pedido lo ves en la pestaña Pedidos."]
+    { t: "¡Te enseño a pedir! 🛵", x: "Paso 1: toca un local que diga 🟢 ABIERTO", modo: "tocar", modal: false,
+      find: function () { return primero(".rest-card-big", okCard, function (c) { return !!c.querySelector(".badge-status.abierto"); }); } },
+    { t: "Muy bien 👏", x: "Paso 2: toca el platillo que quieras 😋", modo: "tocar", modal: false,
+      find: function () { return primero(".product-row-card", okCard); } },
+    { t: "Elige cuántos", x: "Paso 3: usa ＋ y － para escoger la cantidad", modo: "sig", modal: true,
+      find: function () { return primero("#modalPlatoPro .stepper", okBtn); } },
+    { t: "Para pedir más cosas 🛒", x: "Paso 4: «Agregar y seguir pidiendo» guarda este platillo y te deja elegir más", modo: "sig", modal: true,
+      find: function () { return primero("#btnDishAddToCart", okBtn); } },
+    { t: "Para pedir solo esto ✅", x: "O toca «Pedir ahora» si quieres pedir solo este platillo", modo: "sig", modal: true,
+      find: function () { return primero("#btnDishOrderNow", okBtn); } },
+    { t: "¡Último paso! 🎯", x: "Cuando termines de agregar, toca 🛒 Carrito para revisar y confirmar tu pedido", modo: "tocar", modal: false, carrito: true,
+      find: function () { return primero('.nav-item[data-tab="1"]', okBtn); } }
   ];
-  var guiaPend = false;
-  function abrirGuia() {
-    if ($("llvGuia")) return;
+  var paso = parseInt(LS("llv_tut_paso"), 10) || 0;
+  var D = null, cur = { el: null, modo: "" }, mostrado = -1;
+
+  function armar() {
+    if (D) return D;
     var o = document.createElement("div");
-    o.id = "llvGuia";
-    var h = '<div class="llvg-card"><h3>¿Cómo pedir? 🛵</h3>';
-    PASOS.forEach(function (p) {
-      h += '<div class="llvg-paso"><span class="llvg-num">' + p[0] + '</span><div><b>' + p[1] + '</b><p>' + p[2] + '</p></div></div>';
-    });
-    h += '<button type="button" id="llvgOk" class="btn btn-primary">¡Entendido!</button></div>';
-    o.innerHTML = h;
+    o.id = "llvTut"; o.className = "llvt hidden";
+    o.innerHTML = '<div class="llvt-b"></div><div class="llvt-b"></div><div class="llvt-b"></div><div class="llvt-b"></div>' +
+      '<div class="llvt-cover"></div><div class="llvt-ring"></div><div class="llvt-hand">👆</div>' +
+      '<div class="llvt-bubble"><div class="llvt-tit"></div><div class="llvt-tx"></div>' +
+      '<div class="llvt-pie"><span class="llvt-dots"></span><button type="button" class="llvt-skip">Saltar</button><button type="button" class="llvt-next">Siguiente ▶</button></div></div>';
     document.body.appendChild(o);
-    function cerrar() { try { localStorage.setItem("llv_guia_vista", "1"); } catch (e) {} guiaPend = false; o.remove(); }
-    $("llvgOk").onclick = cerrar;
-    o.addEventListener("click", function (e) { if (e.target === o) cerrar(); });
+    D = {
+      o: o, b: o.querySelectorAll(".llvt-b"), cov: o.querySelector(".llvt-cover"), ring: o.querySelector(".llvt-ring"),
+      hand: o.querySelector(".llvt-hand"), bub: o.querySelector(".llvt-bubble"), tit: o.querySelector(".llvt-tit"),
+      tx: o.querySelector(".llvt-tx"), dots: o.querySelector(".llvt-dots"), sk: o.querySelector(".llvt-skip"), nx: o.querySelector(".llvt-next")
+    };
+    D.sk.onclick = function () { terminar(false); };
+    D.nx.onclick = function () { avanzar(); };
+    return D;
+  }
+  function ocultar() { if (D) D.o.classList.add("hidden"); cur.el = null; }
+  function avanzar() {
+    paso++; LS("llv_tut_paso", String(paso)); mostrado = -1;
+    if (paso >= PASOS.length) terminar(true); else ocultar();
+  }
+  function terminar(ok) {
+    LS("llv_tut_fin", "1"); ocultar();
+    if (ok && typeof toast === "function") toast("🎉 ¡Listo! Ya sabes pedir");
+  }
+  function px(e, l, t, w, h) { e.style.left = l + "px"; e.style.top = t + "px"; e.style.width = w + "px"; e.style.height = h + "px"; }
+  function poner(el, s) {
+    var d = armar(), W = window.innerWidth, H = window.innerHeight, r = el.getBoundingClientRect(), p = 8;
+    var x1 = Math.max(0, r.left - p), y1 = Math.max(0, r.top - p), x2 = Math.min(W, r.right + p), y2 = Math.min(H, r.bottom + p);
+    if (mostrado !== paso) {
+      mostrado = paso;
+      d.tit.textContent = s.t; d.tx.textContent = s.x;
+      var h = ""; for (var i = 0; i < PASOS.length; i++) h += '<i class="' + (i === paso ? "on" : (i < paso ? "ok" : "")) + '"></i>';
+      d.dots.innerHTML = h;
+      d.nx.style.display = s.modo === "sig" ? "" : "none";
+      d.cov.style.display = s.modo === "sig" ? "block" : "none";
+    }
+    d.o.classList.remove("hidden");
+    px(d.b[0], 0, 0, W, y1); px(d.b[1], 0, y2, W, H - y2); px(d.b[2], 0, y1, x1, y2 - y1); px(d.b[3], x2, y1, W - x2, y2 - y1);
+    px(d.ring, x1, y1, x2 - x1, y2 - y1); px(d.cov, x1, y1, x2 - x1, y2 - y1);
+    var bh = d.bub.offsetHeight || 150, hx = Math.min(W - 44, Math.max(4, (x1 + x2) / 2 - 20));
+    d.hand.style.left = hx + "px";
+    if (H - y2 >= bh + 70) { d.hand.textContent = "👆"; d.hand.style.top = (y2 + 2) + "px"; d.bub.style.top = (y2 + 52) + "px"; }
+    else if (y1 >= bh + 70) { d.hand.textContent = "👇"; d.hand.style.top = (y1 - 50) + "px"; d.bub.style.top = (y1 - 56 - bh) + "px"; }
+    else { d.hand.textContent = "👆"; d.hand.style.top = (y1 + (y2 - y1) * 0.55) + "px"; d.bub.style.top = "64px"; }
+    cur.el = el; cur.modo = s.modo;
+  }
+  function tick() {
+    try {
+      if (LS("llv_tut_fin") === "1") { ocultar(); return; }
+      if (paso >= PASOS.length) { terminar(true); return; }
+      if (!mainVisible() || document.documentElement.classList.contains("llv-boot")) { ocultar(); return; }
+      var tc = $("tabCarrito");
+      if (paso >= 5 && tc && tc.classList.contains("active")) { terminar(true); return; }
+      var s = PASOS[paso];
+      if (s.modal !== modalAbierto() || (s.carrito && nCarrito() < 1)) { ocultar(); return; }
+      var el = s.find();
+      if (!el) { ocultar(); return; }
+      poner(el, s);
+    } catch (e) {}
+  }
+  document.addEventListener("click", function (e) {
+    if (!cur.el || cur.modo !== "tocar") return;
+    if (cur.el.contains(e.target)) { var pp = paso; setTimeout(function () { if (paso === pp) avanzar(); }, 60); }
+  }, true);
+
+  function reiniciar() {
+    LS("llv_tut_fin", "0"); paso = 0; mostrado = -1;
+    for (var i = 0; i < PASOS.length; i++) {
+      var s = PASOS[i];
+      if (s.modal === modalAbierto() && (!s.carrito || nCarrito() > 0) && s.find()) { paso = i; break; }
+    }
+    LS("llv_tut_paso", String(paso));
   }
   function ponerBoton() {
     var ac = document.querySelector("#headerBar .header-actions");
     if (!ac || $("btnHeaderGuia")) return;
     var b = document.createElement("button");
     b.id = "btnHeaderGuia"; b.type = "button"; b.className = "circle-btn";
-    b.textContent = "❓"; b.setAttribute("aria-label", "¿Cómo pedir?");
-    b.onclick = abrirGuia;
+    b.textContent = "❓"; b.setAttribute("aria-label", "Ver tutorial");
+    b.onclick = reiniciar;
     ac.insertBefore(b, $("btnHeaderConfig") || ac.firstChild);
   }
   function ponerBarra() {
@@ -7381,30 +7464,13 @@ document.addEventListener("click", function (e) {
     b.onclick = function () { var n = document.querySelector('.nav-item[data-tab="1"]'); if (n) n.click(); };
     main.appendChild(b);
   }
-  function actualizar() {
-    try {
-      ponerBoton(); ponerBarra();
-      var main = $("layoutAppMain");
-      var vis = !!main && !main.classList.contains("hidden");
-      var b = $("llvBarraCarrito");
-      if (b) {
-        var n = 0;
-        try { n = leerCarrito().length; } catch (e) {}
-        var ini = $("tabInicio") && $("tabInicio").classList.contains("active");
-        if (vis && n > 0 && ini) { b.textContent = "🛒 Ver mi carrito y pedir (" + n + ")"; b.classList.remove("hidden"); }
-        else b.classList.add("hidden");
-      }
-      var visto = true;
-      try { visto = localStorage.getItem("llv_guia_vista") === "1"; } catch (e) {}
-      if (vis && !visto && !guiaPend) {
-        guiaPend = true;
-        setTimeout(function () {
-          var m = $("layoutAppMain");
-          if (m && !m.classList.contains("hidden")) abrirGuia(); else guiaPend = false;
-        }, 2500);
-      }
-    } catch (e) {}
+  function barra() {
+    var b = $("llvBarraCarrito"); if (!b) return;
+    var n = nCarrito(), ini = $("tabInicio") && $("tabInicio").classList.contains("active");
+    if (mainVisible() && n > 0 && ini) { b.textContent = "🛒 Ver mi carrito y pedir (" + n + ")"; b.classList.remove("hidden"); }
+    else b.classList.add("hidden");
   }
-  setInterval(actualizar, 800);
+  setInterval(function () { try { ponerBoton(); ponerBarra(); barra(); } catch (e) {} }, 800);
+  setInterval(tick, 250);
 })();
-/* /LLV-GUIA */
+/* /LLV-TUT */

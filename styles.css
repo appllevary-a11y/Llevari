@@ -2862,16 +2862,26 @@ html.is-android .llv-skc .llv-sk-img, html.is-android .llv-skc .llv-sk-line {
 }
 /* /LLV-NEO-LOCALES */
 
-/* LLV-GUIA */
-#llvGuia{position:fixed;top:0;left:0;right:0;bottom:0;z-index:99995;background:rgba(20,10,40,.62);display:flex;align-items:center;justify-content:center;padding:18px}
-.llvg-card{width:100%;max-width:420px;max-height:88vh;overflow-y:auto;background:#fff;color:#1F1B2E;border-radius:24px;padding:20px 18px;box-shadow:0 18px 50px rgba(0,0,0,.4)}
-.llvg-card h3{font-size:22px;margin-bottom:12px;text-align:center}
-.llvg-paso{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
-.llvg-num{flex:0 0 30px;height:30px;border-radius:50%;background:#7C3AED;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
-.llvg-paso b{font-size:15px}
-.llvg-paso p{font-size:13.5px;line-height:1.35;color:#6B6880;margin-top:2px}
-.llvg-card .btn{width:100%;margin-top:6px}
+
+/* LLV-TUT */
+.llvt{position:fixed;top:0;left:0;right:0;bottom:0;z-index:99995;pointer-events:none}
+.llvt-b{position:fixed;background:rgba(12,6,28,.8);pointer-events:auto}
+.llvt-cover{position:fixed;pointer-events:auto;display:none}
+.llvt-ring{position:fixed;border:3px solid #FFC83D;border-radius:18px;pointer-events:none;animation:llvtP 1.2s ease-in-out infinite}
+@keyframes llvtP{0%,100%{box-shadow:0 0 0 0 rgba(255,200,61,.7)}50%{box-shadow:0 0 0 10px rgba(255,200,61,0)}}
+.llvt-hand{position:fixed;font-size:38px;line-height:1;pointer-events:none;animation:llvtH .7s ease-in-out infinite;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5))}
+@keyframes llvtH{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.llvt-bubble{position:fixed;left:12px;right:12px;max-width:440px;margin:0 auto;background:#fff;color:#1F1B2E;border:3px solid #FFC83D;border-radius:22px;padding:14px 16px 12px;box-shadow:0 14px 34px rgba(0,0,0,.45);pointer-events:auto}
+.llvt-tit{font-size:17px;font-weight:800;margin-bottom:4px}
+.llvt-tx{font-size:15px;line-height:1.35;color:#3d3752}
+.llvt-pie{display:flex;align-items:center;gap:10px;margin-top:12px}
+.llvt-dots{flex:1;display:flex;gap:5px}
+.llvt-dots i{width:8px;height:8px;border-radius:50%;background:#d9d3ee}
+.llvt-dots i.ok{background:#7C3AED}
+.llvt-dots i.on{background:#FF8A00;transform:scale(1.35)}
+.llvt-skip{border:none;background:transparent;color:#6B6880;font-size:13px;font-weight:600;padding:8px 6px;cursor:pointer}
+.llvt-next{border:none;border-radius:16px;padding:10px 18px;background:linear-gradient(135deg,#FF8A00,#F25C05);color:#fff;font-size:15px;font-weight:800;cursor:pointer}
 .llvb{position:absolute;left:14px;right:14px;bottom:78px;z-index:6;border:none;border-radius:18px;padding:14px 16px;background:linear-gradient(135deg,#FF8A00,#F25C05);color:#fff;font-size:15px;font-weight:800;box-shadow:0 8px 20px rgba(242,92,5,.4);cursor:pointer}
 .llvb:active{transform:scale(.98)}
-@media (prefers-color-scheme: dark){.llvg-card{background:#1F1A30;color:#EDEAF7}.llvg-paso p{color:#A8A3C7}}
-/* /LLV-GUIA */
+@media (prefers-color-scheme: dark){.llvt-bubble{background:#1F1A30;color:#EDEAF7}.llvt-tx{color:#cfc9ea}.llvt-dots i{background:#463d6b}.llvt-skip{color:#A8A3C7}}
+/* /LLV-TUT */
