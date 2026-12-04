@@ -3141,5 +3141,6 @@ html:is(:root,.is-ios,.is-android) .search-row input::placeholder {
 }
 /* /LLV-FIX-V1 */
 
-/* LLV-NEO-V3: neomorfismo refinado (volumen, bisel, brillo de color) */
-/* /LLV-NEO-V3 */
+
+/* LLV-MATE-V4: neomorfismo mate (sin brillos ni degradados) */
+/* /LLV-MATE-V4 */
