@@ -3109,3 +3109,18 @@ html:is(:root,.is-ios,.is-android) .search-row input::placeholder {
 /* LLV-NOGUIA: sin boton tutorial */
 #btnHeaderGuia,#llvTut,#llvBarraCarrito{display:none!important}
 /* /LLV-NOGUIA */
+/* LLV-NOTIF-FIX */
+html .llv-nitem{animation:none!important;cursor:pointer;-webkit-tap-highlight-color:transparent}
+html .llv-ntxt{display:-webkit-box!important;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.llv-ndet{position:fixed;top:0;left:0;right:0;bottom:0;z-index:99996;background:rgba(20,10,36,.6);display:flex;align-items:center;justify-content:center;padding:20px}
+.llv-ndet-card{width:100%;max-width:440px;max-height:85vh;overflow-y:auto;background:#fff;color:#1f1235;border-radius:24px;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.llv-ndet-card img{width:100%;max-height:200px;object-fit:cover;border-radius:16px;margin-bottom:12px}
+.llv-ndet-tit{font:800 18px system-ui,sans-serif;margin-bottom:8px}
+.llv-ndet-txt{font:400 15px/1.45 system-ui,sans-serif;white-space:pre-wrap;word-break:break-word}
+.llv-ndet-fecha{font:600 12px system-ui,sans-serif;color:#7C3AED;margin-top:10px}
+.llv-ndet-bs{display:flex;gap:10px;margin-top:16px}
+.llv-ndet-bs button{flex:1;border:0;border-radius:16px;padding:12px;font:800 15px system-ui,sans-serif;cursor:pointer}
+.llv-ndet-ir{background:linear-gradient(135deg,#8B5CF6,#5B21B6);color:#fff}
+.llv-ndet-ok{background:#ede9fe;color:#5B21B6}
+@media (prefers-color-scheme: dark){.llv-ndet-card{background:#22123a;color:#f3e8ff}.llv-ndet-fecha{color:#c4b5fd}.llv-ndet-ok{background:#341a5c;color:#e9d5ff}}
+/* /LLV-NOTIF-FIX */
