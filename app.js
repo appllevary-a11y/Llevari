@@ -7340,6 +7340,7 @@ document.addEventListener("click", function (e) {
 /* /LLV-CARGA-ANDROID */
 
 
+
 /* LLV-TUT */
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -7354,13 +7355,22 @@ document.addEventListener("click", function (e) {
     for (var i = 0; i < l.length; i++) { if (ok(l[i]) && (!filtro || filtro(l[i]))) return l[i]; }
     return null;
   }
+  function hayDescuento() {
+    try {
+      var d = currentDishData;
+      return calcularTarifa(kmHaciaSync(d.rLat, d.rLon), 100, 0).base > 0;
+    } catch (e) { return true; }
+  }
   var PASOS = [
     { t: "¡Te enseño a pedir! 🛵", x: "Paso 1: toca un local que diga 🟢 ABIERTO", modo: "tocar", modal: false,
       find: function () { return primero(".rest-card-big", okCard, function (c) { return !!c.querySelector(".badge-status.abierto"); }); } },
     { t: "Muy bien 👏", x: "Paso 2: toca el platillo que quieras 😋", modo: "tocar", modal: false,
       find: function () { return primero(".product-row-card", okCard); } },
-    { t: "Elige cuántos", x: "Paso 3: usa ＋ y － para escoger la cantidad", modo: "sig", modal: true,
-      find: function () { return primero("#modalPlatoPro .stepper", okBtn); } },
+    { t: "Elige cuántos", x: "Paso 3: toca ＋ para pedir más de uno 👆", modo: "tocar", modal: true,
+      find: function () { return primero("#btnDishPlus", okBtn); } },
+    { t: "💸 ¡Aquí está el descuento!", x: "Mientras más unidades pidas, menos pagas por cada una. Mira cómo bajó el precio c/u. Si agregas otro producto también baja: verás el precio de antes tachado.", modo: "sig", modal: true,
+      skip: function () { return !hayDescuento(); },
+      find: function () { return primero("#modalDishPrice", okBtn); } },
     { t: "Para pedir más cosas 🛒", x: "Paso 4: «Agregar y seguir pidiendo» guarda este platillo y te deja elegir más", modo: "sig", modal: true,
       find: function () { return primero("#btnDishAddToCart", okBtn); } },
     { t: "Para pedir solo esto ✅", x: "O toca «Pedir ahora» si quieres pedir solo este platillo", modo: "sig", modal: true,
@@ -7426,9 +7436,10 @@ document.addEventListener("click", function (e) {
       if (paso >= PASOS.length) { terminar(true); return; }
       if (!mainVisible() || document.documentElement.classList.contains("llv-boot")) { ocultar(); return; }
       var tc = $("tabCarrito");
-      if (paso >= 5 && tc && tc.classList.contains("active")) { terminar(true); return; }
       var s = PASOS[paso];
+      if (s.carrito && tc && tc.classList.contains("active")) { terminar(true); return; }
       if (s.modal !== modalAbierto() || (s.carrito && nCarrito() < 1)) { ocultar(); return; }
+      if (s.skip && s.skip()) { avanzar(); return; }
       var el = s.find();
       if (!el) { ocultar(); return; }
       poner(el, s);
