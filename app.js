@@ -7338,3 +7338,73 @@ document.addEventListener("click", function (e) {
   });
 })();
 /* /LLV-CARGA-ANDROID */
+
+/* LLV-GUIA */
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var PASOS = [
+    ["1", "Elige un local", "Toca un local que diga 🟢 ABIERTO. Los que dicen 🛑 CERRADO no reciben pedidos."],
+    ["2", "Escoge tu platillo", "Toca el platillo y elige la cantidad y las opciones que quieras."],
+    ["3", "Pide o agrega más", "«Pedir ahora» pide solo ese platillo. «Agregar y seguir pidiendo» lo guarda en el carrito para que sumes más."],
+    ["4", "Confirma tu pedido", "Entra a 🛒 Carrito, revisa todo, confirma tu ubicación y toca confirmar. Tu pedido lo ves en la pestaña Pedidos."]
+  ];
+  var guiaPend = false;
+  function abrirGuia() {
+    if ($("llvGuia")) return;
+    var o = document.createElement("div");
+    o.id = "llvGuia";
+    var h = '<div class="llvg-card"><h3>¿Cómo pedir? 🛵</h3>';
+    PASOS.forEach(function (p) {
+      h += '<div class="llvg-paso"><span class="llvg-num">' + p[0] + '</span><div><b>' + p[1] + '</b><p>' + p[2] + '</p></div></div>';
+    });
+    h += '<button type="button" id="llvgOk" class="btn btn-primary">¡Entendido!</button></div>';
+    o.innerHTML = h;
+    document.body.appendChild(o);
+    function cerrar() { try { localStorage.setItem("llv_guia_vista", "1"); } catch (e) {} guiaPend = false; o.remove(); }
+    $("llvgOk").onclick = cerrar;
+    o.addEventListener("click", function (e) { if (e.target === o) cerrar(); });
+  }
+  function ponerBoton() {
+    var ac = document.querySelector("#headerBar .header-actions");
+    if (!ac || $("btnHeaderGuia")) return;
+    var b = document.createElement("button");
+    b.id = "btnHeaderGuia"; b.type = "button"; b.className = "circle-btn";
+    b.textContent = "❓"; b.setAttribute("aria-label", "¿Cómo pedir?");
+    b.onclick = abrirGuia;
+    ac.insertBefore(b, $("btnHeaderConfig") || ac.firstChild);
+  }
+  function ponerBarra() {
+    var main = $("layoutAppMain");
+    if (!main || $("llvBarraCarrito")) return;
+    var b = document.createElement("button");
+    b.id = "llvBarraCarrito"; b.type = "button"; b.className = "llvb hidden";
+    b.onclick = function () { var n = document.querySelector('.nav-item[data-tab="1"]'); if (n) n.click(); };
+    main.appendChild(b);
+  }
+  function actualizar() {
+    try {
+      ponerBoton(); ponerBarra();
+      var main = $("layoutAppMain");
+      var vis = !!main && !main.classList.contains("hidden");
+      var b = $("llvBarraCarrito");
+      if (b) {
+        var n = 0;
+        try { n = leerCarrito().length; } catch (e) {}
+        var ini = $("tabInicio") && $("tabInicio").classList.contains("active");
+        if (vis && n > 0 && ini) { b.textContent = "🛒 Ver mi carrito y pedir (" + n + ")"; b.classList.remove("hidden"); }
+        else b.classList.add("hidden");
+      }
+      var visto = true;
+      try { visto = localStorage.getItem("llv_guia_vista") === "1"; } catch (e) {}
+      if (vis && !visto && !guiaPend) {
+        guiaPend = true;
+        setTimeout(function () {
+          var m = $("layoutAppMain");
+          if (m && !m.classList.contains("hidden")) abrirGuia(); else guiaPend = false;
+        }, 2500);
+      }
+    } catch (e) {}
+  }
+  setInterval(actualizar, 800);
+})();
+/* /LLV-GUIA */

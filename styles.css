@@ -2861,3 +2861,17 @@ html.is-android .llv-skc .llv-sk-img, html.is-android .llv-skc .llv-sk-line {
   html.is-android .section-header:has(+ #gridTodosLocales) > .back-btn { color: #D9C8FF !important; }
 }
 /* /LLV-NEO-LOCALES */
+
+/* LLV-GUIA */
+#llvGuia{position:fixed;top:0;left:0;right:0;bottom:0;z-index:99995;background:rgba(20,10,40,.62);display:flex;align-items:center;justify-content:center;padding:18px}
+.llvg-card{width:100%;max-width:420px;max-height:88vh;overflow-y:auto;background:#fff;color:#1F1B2E;border-radius:24px;padding:20px 18px;box-shadow:0 18px 50px rgba(0,0,0,.4)}
+.llvg-card h3{font-size:22px;margin-bottom:12px;text-align:center}
+.llvg-paso{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.llvg-num{flex:0 0 30px;height:30px;border-radius:50%;background:#7C3AED;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.llvg-paso b{font-size:15px}
+.llvg-paso p{font-size:13.5px;line-height:1.35;color:#6B6880;margin-top:2px}
+.llvg-card .btn{width:100%;margin-top:6px}
+.llvb{position:absolute;left:14px;right:14px;bottom:78px;z-index:6;border:none;border-radius:18px;padding:14px 16px;background:linear-gradient(135deg,#FF8A00,#F25C05);color:#fff;font-size:15px;font-weight:800;box-shadow:0 8px 20px rgba(242,92,5,.4);cursor:pointer}
+.llvb:active{transform:scale(.98)}
+@media (prefers-color-scheme: dark){.llvg-card{background:#1F1A30;color:#EDEAF7}.llvg-paso p{color:#A8A3C7}}
+/* /LLV-GUIA */
