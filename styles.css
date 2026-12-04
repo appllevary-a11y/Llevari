@@ -2885,3 +2885,20 @@ html.is-android .llv-skc .llv-sk-img, html.is-android .llv-skc .llv-sk-line {
 .llvb:active{transform:scale(.98)}
 @media (prefers-color-scheme: dark){.llvt-bubble{background:#1F1A30;color:#EDEAF7}.llvt-tx{color:#cfc9ea}.llvt-dots i{background:#463d6b}.llvt-skip{color:#A8A3C7}}
 /* /LLV-TUT */
+
+/* LLV-TUT-DEMO */
+.llvd{margin-top:10px;border-radius:16px;background:#F3EEFF;padding:8px 10px;border:2px dashed #b9a2f0}
+.llvd-cab{font-size:11px;font-weight:800;color:#7C3AED;margin-bottom:2px;letter-spacing:.4px}
+.llvd-fila{display:flex;align-items:center;gap:8px;padding:4px 0;opacity:0;animation:llvdIn .45s ease forwards}
+.llvd-fila:nth-child(2){animation-delay:.1s}
+.llvd-fila:nth-child(3){animation-delay:.9s}
+.llvd-fila:nth-child(4){animation-delay:1.7s}
+@keyframes llvdIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.llvd-q{flex:0 0 auto;min-width:76px;text-align:center;font-weight:800;background:#fff;border-radius:12px;padding:4px 8px;font-size:13px;color:#1F1B2E}
+.llvd-p{flex:1;font-size:16px;font-weight:800;color:#5B21B6}
+.llvd-fila.baja .llvd-p{color:#12924a}
+.llvd-d{font-size:12px;font-weight:800;color:#12924a;background:#dff7e8;border-radius:10px;padding:3px 7px;white-space:nowrap}
+@media (prefers-color-scheme: dark){.llvd{background:#2a2145;border-color:#5b4a99}.llvd-q{background:#1F1A30;color:#EDEAF7}.llvd-p{color:#c9b6ff}.llvd-fila.baja .llvd-p{color:#4ade80}.llvd-d{background:#143d27;color:#4ade80}}
+.llvt-bubble.compacto .llvd-cab,.llvt-bubble.compacto .llvd-fila:nth-child(4){display:none}
+.llvt-bubble.compacto .llvt-tx{font-size:14px}
+/* /LLV-TUT-DEMO */

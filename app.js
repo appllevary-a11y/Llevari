@@ -7341,6 +7341,7 @@ document.addEventListener("click", function (e) {
 
 
 
+
 /* LLV-TUT */
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -7355,11 +7356,30 @@ document.addEventListener("click", function (e) {
     for (var i = 0; i < l.length; i++) { if (ok(l[i]) && (!filtro || filtro(l[i]))) return l[i]; }
     return null;
   }
-  function hayDescuento() {
+  function preciosC() {
     try {
-      var d = currentDishData;
-      return calcularTarifa(kmHaciaSync(d.rLat, d.rLon), 100, 0).base > 0;
-    } catch (e) { return true; }
+      var d = currentDishData, km = kmHaciaSync(d.rLat, d.rLon);
+      var b = Number(currentDishBasePrice) || 0, e = Number(currentDishExtra) || 0, out = [];
+      for (var q = 1; q <= 3; q++) {
+        var sub = Math.round((b + e) * q), t = calcularTarifa(km, sub, e * q);
+        out.push((sub + t.aumento) / q);
+      }
+      return out;
+    } catch (x) { return null; }
+  }
+  function hayDescuento() {
+    var p = preciosC();
+    return p ? p[1] < p[0] - 0.005 : true;
+  }
+  function demoDescuento() {
+    var p = preciosC();
+    if (!p || !(p[1] < p[0] - 0.005)) return "";
+    var m = function (x) { return "L. " + x.toFixed(2); };
+    var fila = function (q, precio, base) {
+      return '<div class="llvd-fila' + (base ? "" : " baja") + '"><span class="llvd-q">－ ' + q + ' ＋</span><span class="llvd-p">' + m(precio) + (q > 1 ? " c/u" : "") + '</span>' +
+        (base ? "" : '<span class="llvd-d">⬇ −' + m(p[0] - precio) + '</span>') + '</div>';
+    };
+    return '<div class="llvd"><div class="llvd-cab">ASÍ SE VE EN TU PANTALLA</div>' + fila(1, p[0], true) + fila(2, p[1], false) + (p[2] < p[1] - 0.005 ? fila(3, p[2], false) : "") + '</div>';
   }
   var PASOS = [
     { t: "¡Te enseño a pedir! 🛵", x: "Paso 1: toca un local que diga 🟢 ABIERTO", modo: "tocar", modal: false,
@@ -7368,7 +7388,8 @@ document.addEventListener("click", function (e) {
       find: function () { return primero(".product-row-card", okCard); } },
     { t: "Elige cuántos", x: "Paso 3: toca ＋ para pedir más de uno 👆", modo: "tocar", modal: true,
       find: function () { return primero("#btnDishPlus", okBtn); } },
-    { t: "💸 ¡Aquí está el descuento!", x: "Mientras más unidades pidas, menos pagas por cada una. Mira cómo bajó el precio c/u. Si agregas otro producto también baja: verás el precio de antes tachado.", modo: "sig", modal: true,
+    { t: "💸 Aquí verás cómo baja el precio si compras más de una unidad", x: "Cada vez que subes la cantidad, cada unidad te sale más barata. Mira cómo se ve:", modo: "sig", modal: true,
+      demo: demoDescuento,
       skip: function () { return !hayDescuento(); },
       find: function () { return primero("#modalDishPrice", okBtn); } },
     { t: "Para pedir más cosas 🛒", x: "Paso 4: «Agregar y seguir pidiendo» guarda este platillo y te deja elegir más", modo: "sig", modal: true,
@@ -7387,13 +7408,13 @@ document.addEventListener("click", function (e) {
     o.id = "llvTut"; o.className = "llvt hidden";
     o.innerHTML = '<div class="llvt-b"></div><div class="llvt-b"></div><div class="llvt-b"></div><div class="llvt-b"></div>' +
       '<div class="llvt-cover"></div><div class="llvt-ring"></div><div class="llvt-hand">👆</div>' +
-      '<div class="llvt-bubble"><div class="llvt-tit"></div><div class="llvt-tx"></div>' +
+      '<div class="llvt-bubble"><div class="llvt-tit"></div><div class="llvt-tx"></div><div class="llvt-demo"></div>' +
       '<div class="llvt-pie"><span class="llvt-dots"></span><button type="button" class="llvt-skip">Saltar</button><button type="button" class="llvt-next">Siguiente ▶</button></div></div>';
     document.body.appendChild(o);
     D = {
       o: o, b: o.querySelectorAll(".llvt-b"), cov: o.querySelector(".llvt-cover"), ring: o.querySelector(".llvt-ring"),
       hand: o.querySelector(".llvt-hand"), bub: o.querySelector(".llvt-bubble"), tit: o.querySelector(".llvt-tit"),
-      tx: o.querySelector(".llvt-tx"), dots: o.querySelector(".llvt-dots"), sk: o.querySelector(".llvt-skip"), nx: o.querySelector(".llvt-next")
+      tx: o.querySelector(".llvt-tx"), demo: o.querySelector(".llvt-demo"), dots: o.querySelector(".llvt-dots"), sk: o.querySelector(".llvt-skip"), nx: o.querySelector(".llvt-next")
     };
     D.sk.onclick = function () { terminar(false); };
     D.nx.onclick = function () { avanzar(); };
@@ -7412,9 +7433,11 @@ document.addEventListener("click", function (e) {
   function poner(el, s) {
     var d = armar(), W = window.innerWidth, H = window.innerHeight, r = el.getBoundingClientRect(), p = 8;
     var x1 = Math.max(0, r.left - p), y1 = Math.max(0, r.top - p), x2 = Math.min(W, r.right + p), y2 = Math.min(H, r.bottom + p);
-    if (mostrado !== paso) {
-      mostrado = paso;
+    var clave = paso + "|" + (s.demo ? String(currentDishData && currentDishData.plato) : "");
+    if (mostrado !== clave) {
+      mostrado = clave;
       d.tit.textContent = s.t; d.tx.textContent = s.x;
+      d.demo.innerHTML = s.demo ? s.demo() : "";
       var h = ""; for (var i = 0; i < PASOS.length; i++) h += '<i class="' + (i === paso ? "on" : (i < paso ? "ok" : "")) + '"></i>';
       d.dots.innerHTML = h;
       d.nx.style.display = s.modo === "sig" ? "" : "none";
@@ -7423,11 +7446,17 @@ document.addEventListener("click", function (e) {
     d.o.classList.remove("hidden");
     px(d.b[0], 0, 0, W, y1); px(d.b[1], 0, y2, W, H - y2); px(d.b[2], 0, y1, x1, y2 - y1); px(d.b[3], x2, y1, W - x2, y2 - y1);
     px(d.ring, x1, y1, x2 - x1, y2 - y1); px(d.cov, x1, y1, x2 - x1, y2 - y1);
+    d.bub.classList.remove("compacto");
     var bh = d.bub.offsetHeight || 150, hx = Math.min(W - 44, Math.max(4, (x1 + x2) / 2 - 20));
+    var abajo = H - y2, arriba = y1;
+    if (abajo < bh + 54 && arriba < bh + 54 && Math.max(abajo, arriba) < bh + 8) { d.bub.classList.add("compacto"); bh = d.bub.offsetHeight || bh; }
     d.hand.style.left = hx + "px";
-    if (H - y2 >= bh + 70) { d.hand.textContent = "👆"; d.hand.style.top = (y2 + 2) + "px"; d.bub.style.top = (y2 + 52) + "px"; }
-    else if (y1 >= bh + 70) { d.hand.textContent = "👇"; d.hand.style.top = (y1 - 50) + "px"; d.bub.style.top = (y1 - 56 - bh) + "px"; }
-    else { d.hand.textContent = "👆"; d.hand.style.top = (y1 + (y2 - y1) * 0.55) + "px"; d.bub.style.top = "64px"; }
+    if (abajo >= bh + 54) { d.hand.textContent = "👆"; d.hand.style.top = (y2 + 2) + "px"; d.bub.style.top = (y2 + 46) + "px"; }
+    else if (arriba >= bh + 54) { d.hand.textContent = "👇"; d.hand.style.top = (y1 - 44) + "px"; d.bub.style.top = (y1 - 46 - bh) + "px"; }
+    else {
+      d.hand.textContent = "👆"; d.hand.style.top = (y1 + (y2 - y1) * 0.5 - 6) + "px"; d.hand.style.left = Math.min(W - 44, Math.max(4, x2 - 56)) + "px";
+      d.bub.style.top = (abajo >= arriba ? Math.min(H - bh - 8, y2 + 8) : Math.max(8, y1 - bh - 8)) + "px";
+    }
     cur.el = el; cur.modo = s.modo;
   }
   function tick() {
