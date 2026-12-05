@@ -3292,3 +3292,7 @@ html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) #modalDishOptions 
 html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) #modalDishOptions .option-row.sel .opt-name{font-weight:800!important}
 html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) #modalDishOptions .opt-price{padding:5px 12px;border-radius:999px;background:rgba(249,115,22,.14);font-size:14px!important;font-weight:800!important;color:var(--c-accent-dark,#EA580C)!important}
 /* /LLV-DISH-ALL */
+/* LLV-DISH-FIX4 */
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) #dishSugs .sug-title::after{content:none!important;display:none!important}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) #dishSugs>:not(.sug-title):not(.sug-row){margin:0 0 6px!important;padding:0 0 0 14px!important;font-size:13px!important;font-weight:500!important;color:var(--c-muted)!important}
+/* /LLV-DISH-FIX4 */
