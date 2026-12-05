@@ -3210,3 +3210,20 @@ html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) .section-header h3
 html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) .nav-item{color:#9BA3BF!important}
 }
 /* /LLV-DARK-NEO */
+/* LLV-DISH-UI */
+html:is(:root,.is-ios,.is-android):not(#z) #modalPlatoPro .modal-sheet{background:var(--nm-bg)!important}
+html:is(:root,.is-ios,.is-android):not(#z) #modalPlatoPro .modal-close-btn{background:var(--nm-grad)!important;color:var(--c-primary)!important;border:0!important;box-shadow:var(--nm-raised-sm)!important}
+html:is(:root,.is-ios,.is-android):not(#z) #modalPlatoPro .dish-info-head{padding:22px 20px 10px!important}
+html:is(:root,.is-ios,.is-android):not(#z) #modalPlatoPro .dish-info-head h2{font-size:27px!important;font-weight:800!important;letter-spacing:-.4px;line-height:1.15;color:var(--c-text)!important}
+html:is(:root,.is-ios,.is-android):not(#z) #modalPlatoPro .dish-desc{font-size:15px!important;line-height:1.45;color:var(--c-muted)!important;margin-top:6px!important}
+html:is(:root,.is-ios,.is-android):not(#z) #modalPlatoPro .dish-price{display:inline-block;margin-top:12px!important;padding:6px 16px;border-radius:999px;font-size:22px!important;font-weight:800!important;color:var(--c-primary)!important;background:var(--nm-bg);box-shadow:var(--nm-inset)}
+html:is(:root,.is-ios,.is-android):not(#z) #modalDishOptions>*{background:var(--nm-grad)!important;border:0!important;border-radius:24px!important;box-shadow:var(--nm-raised-sm)!important;margin:16px 16px 0!important;padding:16px 18px!important;color:var(--c-text)!important}
+html:is(:root,.is-ios,.is-android):not(#z) #modalPlatoPro .modal-bottom-bar{background:var(--nm-bg)!important;border:0!important;border-radius:28px 28px 0 0!important;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px))!important;box-shadow:0 -10px 26px var(--nm-dk2),inset 0 1.5px 0 var(--nm-edge)!important}
+html:is(:root,.is-ios,.is-android):not(#z) #modalPlatoPro .actions-row{display:flex!important;align-items:center!important;gap:12px!important}
+html:is(:root,.is-ios,.is-android):not(#z) #modalPlatoPro .stepper{flex:0 0 auto!important;display:inline-flex!important;align-items:center!important;height:54px!important;margin:0!important;padding:5px!important;gap:2px;border:0!important;border-radius:20px!important;background:var(--nm-bg)!important;box-shadow:var(--nm-inset)!important;overflow:visible!important}
+html:is(:root,.is-ios,.is-android):not(#z) #modalPlatoPro .stepper button{width:42px!important;height:42px!important;min-width:42px!important;padding:0!important;border:0!important;border-radius:15px!important;background:var(--nm-grad)!important;box-shadow:var(--nm-raised-sm)!important;color:var(--c-primary)!important;font-size:20px!important;font-weight:800!important;line-height:1}
+html:is(:root,.is-ios,.is-android):not(#z) #modalPlatoPro .stepper button:active{background:var(--nm-bg)!important;box-shadow:var(--nm-inset)!important}
+html:is(:root,.is-ios,.is-android):not(#z) #modalPlatoPro .stepper span{min-width:34px!important;text-align:center;font-size:18px!important;font-weight:800!important;color:var(--c-text)!important}
+html:is(:root,.is-ios,.is-android):not(#z) #modalPlatoPro #btnDishOrderNow{min-height:54px;border-radius:20px!important;font-size:16px!important}
+html:is(:root,.is-ios,.is-android):not(#z) #modalPlatoPro #btnDishAddToCart{min-height:50px;margin-top:10px!important;border-radius:18px!important}
+/* /LLV-DISH-UI */
