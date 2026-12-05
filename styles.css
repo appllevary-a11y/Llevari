@@ -3266,3 +3266,18 @@ html:is(:root,.is-ios,.is-android):not(#z):not(#zz) #dishSugs .sug-info span{mar
 html:is(:root,.is-ios,.is-android):not(#z):not(#zz) #dishSugs .sug-plus{flex:0 0 42px;width:42px!important;height:42px!important;padding:0!important;border:0!important;border-radius:50%!important;display:inline-flex;align-items:center;justify-content:center;font-size:22px!important;font-weight:800!important;line-height:1;color:#fff!important;background:linear-gradient(150deg,#8B5CF6,#6D28D9 55%,#5B21B6)!important;box-shadow:0 8px 14px -3px rgba(109,40,217,.5),inset 0 1px 0 rgba(255,255,255,.35)!important}
 html:is(:root,.is-ios,.is-android):not(#z):not(#zz) #dishSugs .sug-plus:active{transform:scale(.92)}
 /* /LLV-DISH-SUG */
+/* LLV-DISH-FIX3 */
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz) #dishSugs .sug-title::after{display:none!important;content:none!important}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz) #dishSugs>:not(.sug-title):not(.sug-row){margin:0 0 4px!important;padding:0 0 0 14px!important;font-size:13px!important;font-weight:500!important;color:var(--c-muted)!important}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz) #modalDishOptions .opt-head h4{display:flex;align-items:center;gap:10px;font-size:16px!important;font-weight:800!important;letter-spacing:1.2px!important;text-transform:uppercase}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz) #modalDishOptions .opt-head h4::before{content:"";flex:none;width:5px;height:18px;border-radius:3px;background:linear-gradient(180deg,#8B5CF6,#F97316)}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz) #modalDishOptions .opt-badge::before{content:"";display:inline-block;width:7px;height:7px;margin-right:7px;border-radius:50%;background:#F97316;box-shadow:0 0 6px rgba(249,115,22,.7)}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz) #modalDishOptions .opt-sub{margin:2px 4px 14px 19px!important}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz) #modalDishOptions .option-row{padding:14px 14px!important;margin:0 0 8px!important;border-radius:18px!important}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz) #modalDishOptions .option-row.sel{box-shadow:var(--nm-inset),inset 0 0 0 1.5px rgba(139,92,246,.45)!important}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz) #modalDishOptions .opt-radio{flex:0 0 26px;width:26px!important;height:26px!important;border:0!important;border-radius:50%!important;background:var(--nm-bg)!important;box-shadow:var(--nm-inset)!important}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz) #modalDishOptions .opt-radio::before,html:is(:root,.is-ios,.is-android):not(#z):not(#zz) #modalDishOptions .opt-radio::after{display:none!important}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz) #modalDishOptions .option-row.sel .opt-radio{background:radial-gradient(circle,#fff 0 26%,transparent 29%),linear-gradient(145deg,#8B5CF6,#5B21B6)!important;box-shadow:0 4px 10px rgba(109,40,217,.45),inset 0 1px 0 rgba(255,255,255,.35)!important}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz) #modalDishOptions .opt-price{padding:4px 11px;border-radius:999px;background:rgba(249,115,22,.13);font-size:14px!important}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz) #modalPlatoPro .dish-desc::before{color:var(--c-primary)!important}
+/* /LLV-DISH-FIX3 */

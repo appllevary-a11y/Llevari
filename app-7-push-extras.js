@@ -423,7 +423,7 @@ function llvGuiaAndroid() {
     let items = todosLosProductosCache.filter(p => p.rId === d.rId).map(p => ({ pNom: p.pNom, pDesc: p.pDesc || "", pPrec: Number(p.pPrec) || 0, pImg: p.pImg || "", pOps: p.pOps || "" }));
     if (items.length < 2) {
       try {
-        const snap = await db.collection("restaurantes").doc(d.rId).collection("productos").get();
+        const snap = await window.llvProdsCache(d.rId);
         items = [];
         snap.forEach(doc => {
           const x = doc.data();

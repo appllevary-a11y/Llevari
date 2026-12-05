@@ -3079,7 +3079,7 @@ async function cargarSugerenciasPlato(token) {
   let items = todosLosProductosCache.filter(p => p.rId === d.rId).map(p => ({ pNom: p.pNom, pDesc: p.pDesc || "", pPrec: Number(p.pPrec) || 0, pImg: p.pImg || "", pOps: p.pOps || "" }));
   if (items.length < 2) {
     try {
-      const snap = await db.collection("restaurantes").doc(d.rId).collection("productos").get();
+      const snap = await window.llvProdsCache(d.rId);
       items = [];
       snap.forEach(doc => {
         const x = doc.data();
@@ -5711,7 +5711,7 @@ function llvGuiaAndroid() {
     let items = todosLosProductosCache.filter(p => p.rId === d.rId).map(p => ({ pNom: p.pNom, pDesc: p.pDesc || "", pPrec: Number(p.pPrec) || 0, pImg: p.pImg || "", pOps: p.pOps || "" }));
     if (items.length < 2) {
       try {
-        const snap = await db.collection("restaurantes").doc(d.rId).collection("productos").get();
+        const snap = await window.llvProdsCache(d.rId);
         items = [];
         snap.forEach(doc => {
           const x = doc.data();
@@ -7595,3 +7595,20 @@ window.llvVerNotif = function (n) {
   try { new MutationObserver(function () { if (!raf) raf = requestAnimationFrame(function () { raf = 0; pintar(); }); }).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
 })();
 /* /LLV-ESTADO-RAPIDO */
+
+/* LLV-PRODS-CACHE: productos del local en memoria (sugerencias rapidas) */
+(function () {
+  var M = {};
+  window.llvProdsCache = function (rId) {
+    var e = M[rId];
+    var col = db.collection("restaurantes").doc(rId).collection("productos");
+    var fresco = function () { return col.get().then(function (s) { M[rId] = { s: s, t: Date.now() }; return s; }); };
+    if (e && Date.now() - e.t < 120000) return Promise.resolve(e.s);
+    if (e) { fresco().catch(function () {}); return Promise.resolve(e.s); }
+    return col.get({ source: "cache" }).then(function (c) {
+      if (c && !c.empty) { fresco().catch(function () {}); return c; }
+      return fresco();
+    }).catch(function () { return fresco(); });
+  };
+})();
+/* /LLV-PRODS-CACHE */
