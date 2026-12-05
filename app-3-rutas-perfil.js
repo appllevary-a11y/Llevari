@@ -740,7 +740,7 @@ confirmarCreacionPedido = async function () {
   };
   const antes = total();
   try {
-    const d = await db.collection("configuracion").doc("tarifas").get({ source: "server" });
+    let d; try { d = await db.collection("configuracion").doc("tarifas").get({ source: "server" }); } catch (e1) { try { try { await db.enableNetwork(); } catch (e2) {} await new Promise(r => setTimeout(r, 800)); d = await db.collection("configuracion").doc("tarifas").get({ source: "server" }); } catch (e3) { d = await db.collection("configuracion").doc("tarifas").get(); } }
     if (d.exists) aplicarTarifasWeb(d.data());
   } catch (e) {
     toast("No se pudieron verificar las tarifas. Revisa tu conexión.");
