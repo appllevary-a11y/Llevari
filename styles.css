@@ -3195,3 +3195,18 @@ html:is(:root,.is-ios,.is-android):not(#z) .llv-nitem{background:var(--nm-hi,#2A
 html:is(:root,.is-ios,.is-android):not(#z) .llv-ndet-card{background:var(--nm-hi,#2A2E3E)!important;color:var(--c-text,#E8EBF6)!important;}
 }
 /* /LLV-DARK-AUTO */
+/* LLV-DARK-NEO */
+@media (prefers-color-scheme: dark){
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz){--c-bg:#202330;--nm-bg:#202330;--nm-hi:#2A2E3E;--nm-lo:#171A24;--c-text:#E8EBF6;--c-muted:#9BA3BF;--c-primary:#A78BFA;--nm-dk:rgba(0,0,0,.62);--nm-dk2:rgba(0,0,0,.40);--nm-light:rgba(255,255,255,.045);--nm-edge:rgba(255,255,255,.07)}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) .header-bar{background:#202330!important;border:0!important;box-shadow:0 8px 20px rgba(0,0,0,.40),0 1px 0 rgba(255,255,255,.07)!important}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) .saludo-text{color:#A78BFA!important;opacity:1!important}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) .ubi-text{color:#E8EBF6!important}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) #colUbi{background:linear-gradient(145deg,#2A2E3E,#171A24)!important;border:0!important;box-shadow:5px 6px 13px rgba(0,0,0,.62),-4px -4px 10px rgba(255,255,255,.045)!important}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) .cat-big.cat-big{background:linear-gradient(145deg,#2A2E3E,#171A24)!important;border:0!important;color:#E8EBF6!important;box-shadow:9px 10px 22px rgba(0,0,0,.62),-7px -7px 16px rgba(255,255,255,.045)!important}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) .cat-big.cat-big span{color:#E8EBF6!important;text-shadow:none!important}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) .cat-big .cat-big-icon-wrap{background:#202330!important;border:0!important;box-shadow:inset 5px 5px 11px rgba(0,0,0,.62),inset -5px -5px 10px rgba(255,255,255,.045)!important}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) :is(.section-link,.nav-item.active .nav-label,.text-link,.btn-text){color:#A78BFA!important}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) .section-header h3{color:#E8EBF6!important;-webkit-text-fill-color:#E8EBF6!important}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) .nav-item{color:#9BA3BF!important}
+}
+/* /LLV-DARK-NEO */
