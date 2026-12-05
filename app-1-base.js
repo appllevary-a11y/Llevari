@@ -1277,7 +1277,7 @@ async function crearPedidoConId(rId, m) {
   const col = resRef.collection("pedidos");
   const pedRef = col.doc();
   try {
-    const q = await col.orderBy("id_numerico", "desc").limit(1).get();
+    const _pq = window.llvBaseQ; window.llvBaseQ = null; const q = await ((_pq && _pq.rid === rId && Date.now() - _pq.t < 30000) ? _pq.p.catch(function () { return col.orderBy("id_numerico", "desc").limit(1).get(); }) : col.orderBy("id_numerico", "desc").limit(1).get());
     let base = 1000;
     if (!q.empty) { const x = q.docs[0].data().id_numerico; if (x > base) base = x; }
     const nuevo = await db.runTransaction(async tr => {

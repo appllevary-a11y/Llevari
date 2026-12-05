@@ -733,6 +733,7 @@ function escucharTarifas() {
 
 const _confirmarTarifas = confirmarCreacionPedido;
 confirmarCreacionPedido = async function () {
+  try { const _r = restIdSeleccionadoTemp; window.llvBaseQ = { rid: _r, t: Date.now(), p: db.collection("restaurantes").doc(_r).collection("pedidos").orderBy("id_numerico", "desc").limit(1).get() }; window.llvBaseQ.p.catch(function () {}); } catch (e) {}
   const total = () => {
     const sub = Math.round(precioPlatoTemp);
     const t = calcularTarifa(kmHaciaSync(restauranteLatTemp, restauranteLonTemp), sub, extrasPlatoTemp);
