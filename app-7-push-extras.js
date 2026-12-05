@@ -427,14 +427,14 @@ function llvGuiaAndroid() {
         items = [];
         snap.forEach(doc => {
           const x = doc.data();
-          items.push({ pNom: x.nombre, pDesc: x.descripcion || "", pPrec: Number(x.precio) || 0, pImg: formatearImagen(x.imagenHD || x.imagenUrl), pOps: x.opciones || "" });
+          items.push({ pComp: x.complemento === true, pNom: x.nombre, pDesc: x.descripcion || "", pPrec: Number(x.precio) || 0, pImg: formatearImagen(x.imagenHD || x.imagenUrl), pOps: x.opciones || "" });
         });
       } catch (e) { return; }
     }
     if (token !== dishToken) return;
     const vistos = {};
     const lista = items.filter(p => {
-      if (!p.pNom || p.pNom === d.plato || p.pPrec <= 0 || vistos[p.pNom]) return false;
+      if (!p.pNom || p.pComp || p.pNom === d.plato || p.pPrec <= 0 || vistos[p.pNom]) return false;
       vistos[p.pNom] = true;
       return true;
     }).slice(0, 4);

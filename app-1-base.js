@@ -662,7 +662,7 @@ async function cargarInicioPrincipal() {
         if (pData.nombre && pData.precio > 0) {
           const itemProd = {
             rId: doc.id, rNom: r.nombre, rLat, rLon, rLogo: formatearImagen(r.logoUrl), rCerrado: cerrado,
-            pNom: pData.nombre, pDesc: pData.descripcion || "",
+            pComp: pData.complemento === true, pNom: pData.nombre, pDesc: pData.descripcion || "",
             pPrec: pData.precio, pImg: formatearImagen(pData.imagenHD || pData.imagenUrl || r.logoUrl),
             pOps: pData.opciones || ""
           };

@@ -448,7 +448,7 @@ if (window.MutationObserver) {
            const pt = d.data();
            bajados.push({
              rId: rId, rNom: rNom, rLat: rLat, rLon: rLon, rLogo: formatearImagen(logoUrl),
-             pNom: pt.nombre, pDesc: pt.descripcion || "", pPrec: pt.precio,
+             pComp: pt.complemento === true, pNom: pt.nombre, pDesc: pt.descripcion || "", pPrec: pt.precio,
              pImg: formatearImagen(pt.imagenHD || pt.imagenUrl || logoUrl), pOps: pt.opciones || ""
            });
         });

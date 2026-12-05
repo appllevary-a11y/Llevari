@@ -662,7 +662,7 @@ async function cargarInicioPrincipal() {
         if (pData.nombre && pData.precio > 0) {
           const itemProd = {
             rId: doc.id, rNom: r.nombre, rLat, rLon, rLogo: formatearImagen(r.logoUrl), rCerrado: cerrado,
-            pNom: pData.nombre, pDesc: pData.descripcion || "",
+            pComp: pData.complemento === true, pNom: pData.nombre, pDesc: pData.descripcion || "",
             pPrec: pData.precio, pImg: formatearImagen(pData.imagenHD || pData.imagenUrl || r.logoUrl),
             pOps: pData.opciones || ""
           };
@@ -3083,14 +3083,14 @@ async function cargarSugerenciasPlato(token) {
       items = [];
       snap.forEach(doc => {
         const x = doc.data();
-        items.push({ pNom: x.nombre, pDesc: x.descripcion || "", pPrec: Number(x.precio) || 0, pImg: formatearImagen(x.imagenHD || x.imagenUrl), pOps: x.opciones || "" });
+        items.push({ pComp: x.complemento === true, pNom: x.nombre, pDesc: x.descripcion || "", pPrec: Number(x.precio) || 0, pImg: formatearImagen(x.imagenHD || x.imagenUrl), pOps: x.opciones || "" });
       });
     } catch (e) { return; }
   }
   if (token !== dishToken) return;
   const vistos = {};
   const lista = items.filter(p => {
-    if (!p.pNom || p.pNom === d.plato || p.pPrec <= 0 || vistos[p.pNom]) return false;
+    if (!p.pNom || p.pComp || p.pNom === d.plato || p.pPrec <= 0 || vistos[p.pNom]) return false;
     vistos[p.pNom] = true;
     return true;
   }).slice(0, 4);
@@ -3274,7 +3274,7 @@ async function _vProductosLocal(rId) {
     items = [];
     snap.forEach(d => {
       const p = d.data();
-      if (p.nombre) items.push({ rId: rId, rNom: rNombreTemp, rLat: restauranteLatTemp, rLon: restauranteLonTemp, pNom: p.nombre, pDesc: p.descripcion || "", pPrec: p.precio, pImg: formatearImagen(p.imagenHD || p.imagenUrl || ""), pOps: p.opciones || "" });
+      if (p.nombre) items.push({ rId: rId, rNom: rNombreTemp, rLat: restauranteLatTemp, rLon: restauranteLonTemp, pComp: p.complemento === true, pNom: p.nombre, pDesc: p.descripcion || "", pPrec: p.precio, pImg: formatearImagen(p.imagenHD || p.imagenUrl || ""), pOps: p.opciones || "" });
     });
   }
   _vMenuItems[rId] = items;
@@ -4441,7 +4441,7 @@ if (window.MutationObserver) {
            const pt = d.data();
            bajados.push({
              rId: rId, rNom: rNom, rLat: rLat, rLon: rLon, rLogo: formatearImagen(logoUrl),
-             pNom: pt.nombre, pDesc: pt.descripcion || "", pPrec: pt.precio,
+             pComp: pt.complemento === true, pNom: pt.nombre, pDesc: pt.descripcion || "", pPrec: pt.precio,
              pImg: formatearImagen(pt.imagenHD || pt.imagenUrl || logoUrl), pOps: pt.opciones || ""
            });
         });
@@ -5138,7 +5138,7 @@ if (window.MutationObserver) {
     const r = [];
     snap.forEach(function (d) {
       const pt = d.data();
-      if (pt.nombre && pt.precio > 0) r.push({ rId: rId, rNom: rNom, rLat: rLat, rLon: rLon, rLogo: formatearImagen(logoUrl), rCerrado: false, pNom: pt.nombre, pDesc: pt.descripcion || "", pPrec: pt.precio, pImg: formatearImagen(pt.imagenHD || pt.imagenUrl || logoUrl), pOps: pt.opciones || "" });
+      if (pt.nombre && pt.precio > 0) r.push({ rId: rId, rNom: rNom, rLat: rLat, rLon: rLon, rLogo: formatearImagen(logoUrl), rCerrado: false, pComp: pt.complemento === true, pNom: pt.nombre, pDesc: pt.descripcion || "", pPrec: pt.precio, pImg: formatearImagen(pt.imagenHD || pt.imagenUrl || logoUrl), pOps: pt.opciones || "" });
     });
     return r;
   }
@@ -5260,7 +5260,7 @@ if (window.MutationObserver) {
     const t0 = performance.now();
     const docs = await pedirRest(rId);
     const items = (docs || []).filter(function (pt) { return pt.nombre && pt.precio > 0; }).map(function (pt) {
-      return { rId: rId, rNom: rNom, rLat: rLat, rLon: rLon, rLogo: formatearImagen(logoUrl), rCerrado: false, pNom: pt.nombre, pDesc: pt.descripcion || "", pPrec: pt.precio, pImg: formatearImagen(pt.imagenHD || pt.imagenUrl || logoUrl), pOps: pt.opciones || "" };
+      return { rId: rId, rNom: rNom, rLat: rLat, rLon: rLon, rLogo: formatearImagen(logoUrl), rCerrado: false, pComp: pt.complemento === true, pNom: pt.nombre, pDesc: pt.descripcion || "", pPrec: pt.precio, pImg: formatearImagen(pt.imagenHD || pt.imagenUrl || logoUrl), pOps: pt.opciones || "" };
     });
     if (!items.length) return _o.apply(this, args);
     todosLosProductosCache.push.apply(todosLosProductosCache, items);
@@ -5715,14 +5715,14 @@ function llvGuiaAndroid() {
         items = [];
         snap.forEach(doc => {
           const x = doc.data();
-          items.push({ pNom: x.nombre, pDesc: x.descripcion || "", pPrec: Number(x.precio) || 0, pImg: formatearImagen(x.imagenHD || x.imagenUrl), pOps: x.opciones || "" });
+          items.push({ pComp: x.complemento === true, pNom: x.nombre, pDesc: x.descripcion || "", pPrec: Number(x.precio) || 0, pImg: formatearImagen(x.imagenHD || x.imagenUrl), pOps: x.opciones || "" });
         });
       } catch (e) { return; }
     }
     if (token !== dishToken) return;
     const vistos = {};
     const lista = items.filter(p => {
-      if (!p.pNom || p.pNom === d.plato || p.pPrec <= 0 || vistos[p.pNom]) return false;
+      if (!p.pNom || p.pComp || p.pNom === d.plato || p.pPrec <= 0 || vistos[p.pNom]) return false;
       vistos[p.pNom] = true;
       return true;
     }).slice(0, 4);
@@ -7612,3 +7612,97 @@ window.llvVerNotif = function (n) {
   };
 })();
 /* /LLV-PRODS-CACHE */
+
+/* LLV-COMPLEMENTOS: bebidas y extras chicos solo como recomendacion */
+(function () {
+  var low = function (s) { return String(s || "").trim().toLowerCase(); };
+
+  /* fuera de las listas generales (inicio, busqueda, banners) */
+  setInterval(function () {
+    try {
+      if (!Array.isArray(todosLosProductosCache)) return;
+      for (var i = 0; i < todosLosProductosCache.length; i++) {
+        if (todosLosProductosCache[i] && todosLosProductosCache[i].pComp) {
+          todosLosProductosCache = todosLosProductosCache.filter(function (p) { return !(p && p.pComp); });
+          return;
+        }
+      }
+    } catch (e) {}
+  }, 700);
+
+  function prods(rId) { try { return window.llvProdsCache(rId); } catch (e) { return Promise.reject(e); } }
+
+  /* fuera del menu del local */
+  var raf = 0;
+  function ocultarMenu() {
+    var list = document.getElementById("listMenuPlatos");
+    if (!list || !restIdSeleccionadoTemp) return;
+    prods(restIdSeleccionadoTemp).then(function (snap) {
+      var m = {};
+      snap.forEach(function (d) { var x = d.data() || {}; if (x.complemento === true) m[low(x.nombre)] = true; });
+      list.querySelectorAll(".product-row-card").forEach(function (r) {
+        var h = r.querySelector("h4");
+        if (h && m[low(h.textContent)]) r.style.display = "none";
+      });
+    }).catch(function () {});
+    if (!list.dataset.cr) { list.dataset.cr = "1"; setTimeout(ocultarMenu, 2500); }
+  }
+  try { new MutationObserver(function () { if (!raf) raf = requestAnimationFrame(function () { raf = 0; ocultarMenu(); }); }).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+
+  /* seccion "Algo para tomar" dentro del platillo */
+  function seccion() {
+    var d = currentDishData, cont = document.getElementById("modalDishOptions"), md = document.getElementById("modalPlatoPro");
+    if (!d || !d.rId || !cont || !md || md.classList.contains("hidden") || document.getElementById("dishComp")) return;
+    prods(d.rId).then(function (snap) {
+      var cd = currentDishData;
+      if (!cd || cd.rId !== d.rId || cd.plato !== d.plato || document.getElementById("dishComp")) return;
+      var items = [], propio = false;
+      snap.forEach(function (doc) {
+        var x = doc.data() || {};
+        if (x.complemento !== true || !x.nombre) return;
+        if (x.nombre === d.plato) { propio = true; return; }
+        if (!(Number(x.precio) > 0)) return;
+        items.push({ pNom: x.nombre, pDesc: x.descripcion || "", pPrec: Number(x.precio) || 0, pImg: formatearImagen(x.imagenHD || x.imagenUrl), pOps: x.opciones || "" });
+      });
+      if (propio || !items.length) return;
+      var wrap = document.createElement("div");
+      wrap.id = "dishComp";
+      var tt = document.createElement("div");
+      tt.className = "sug-title";
+      tt.textContent = "¿Algo para tomar? 🥤";
+      wrap.appendChild(tt);
+      items.slice(0, 4).forEach(function (s) {
+        var row = document.createElement("div"); row.className = "sug-row";
+        var th = document.createElement("div"); th.className = "sug-thumb"; th.textContent = "🥤";
+        if (s.pImg) { var im = document.createElement("img"); im.onerror = function () { im.remove(); }; im.src = s.pImg; th.appendChild(im); }
+        var info = document.createElement("div"); info.className = "sug-info";
+        var nb = document.createElement("b"); nb.textContent = s.pNom;
+        var pv = document.createElement("span"); pv.textContent = "L. " + (s.pPrec % 1 ? s.pPrec.toFixed(2) : s.pPrec.toFixed(0));
+        info.appendChild(nb); info.appendChild(pv);
+        var bt = document.createElement("button"); bt.className = "sug-plus"; bt.textContent = "+";
+        row.appendChild(th); row.appendChild(info); row.appendChild(bt);
+        row.onclick = function () {
+          var ab = document.getElementById("btnDishAddToCart");
+          if (ab) ab.click();
+          setTimeout(function () {
+            var m2 = document.getElementById("modalPlatoPro");
+            if (m2 && !m2.classList.contains("hidden")) return;
+            mostrarPlatoPro(d.rId, d.rNom, s.pNom, s.pDesc, s.pPrec, s.pImg, s.pOps, d.rLat, d.rLon);
+          }, 500);
+        };
+        wrap.appendChild(row);
+      });
+      var sg = document.getElementById("dishSugs");
+      if (sg && sg.parentNode === cont) cont.insertBefore(wrap, sg); else cont.appendChild(wrap);
+    }).catch(function () {});
+  }
+  try {
+    var _mp = mostrarPlatoPro;
+    mostrarPlatoPro = function () {
+      var r = _mp.apply(this, arguments);
+      [80, 600, 1500, 3200].forEach(function (t) { setTimeout(seccion, t); });
+      return r;
+    };
+  } catch (e) {}
+})();
+/* /LLV-COMPLEMENTOS */

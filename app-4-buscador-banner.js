@@ -73,7 +73,7 @@ async function _vProductosLocal(rId) {
     items = [];
     snap.forEach(d => {
       const p = d.data();
-      if (p.nombre) items.push({ rId: rId, rNom: rNombreTemp, rLat: restauranteLatTemp, rLon: restauranteLonTemp, pNom: p.nombre, pDesc: p.descripcion || "", pPrec: p.precio, pImg: formatearImagen(p.imagenHD || p.imagenUrl || ""), pOps: p.opciones || "" });
+      if (p.nombre) items.push({ rId: rId, rNom: rNombreTemp, rLat: restauranteLatTemp, rLon: restauranteLonTemp, pComp: p.complemento === true, pNom: p.nombre, pDesc: p.descripcion || "", pPrec: p.precio, pImg: formatearImagen(p.imagenHD || p.imagenUrl || ""), pOps: p.opciones || "" });
     });
   }
   _vMenuItems[rId] = items;
