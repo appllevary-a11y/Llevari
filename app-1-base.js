@@ -998,11 +998,11 @@ async function confirmarCreacionPedido() {
     const docRef = await crearPedidoConId(restIdSeleccionadoTemp, pedData);
     pedidoActivoId = docRef.id;
 
-    await db.collection("clientes").doc(miTelefono).collection("mis_pedidos").doc(pedidoActivoId).set({
+    db.collection("clientes").doc(miTelefono).collection("mis_pedidos").doc(pedidoActivoId).set({
       rId: restIdSeleccionadoTemp,
       pId: pedidoActivoId,
       ...pedData
-    });
+    }).catch(function () {});
 
     localStorage.setItem("pedidoActivoId", pedidoActivoId);
     localStorage.setItem("restIdActivo", restIdSeleccionadoTemp);
@@ -1017,7 +1017,7 @@ async function confirmarCreacionPedido() {
     setTimeout(() => {
       if (animScreen) animScreen.classList.add("hidden");
       abrirPantallaSeguimientoEnVivo();
-    }, 2500);
+    }, 1200);
 
   } catch (e) {
     if (animScreen) animScreen.classList.add("hidden");
