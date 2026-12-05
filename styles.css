@@ -3149,3 +3149,49 @@ html .llv-ndet-txt{color:#d8cdf0;border-top-color:rgba(255,255,255,.1)}
 html .llv-ndet-ok{background:#341a5c;color:#e9d5ff}
 }
 /* /LLV-NOTIF-FIX2 */
+
+/* LLV-DARK-AUTO */
+@media (prefers-color-scheme: dark){
+html:is(:root,.is-ios,.is-android):not(#z) .card{background:var(--nm-hi,#2A2E3E)!important;}
+html:is(:root,.is-ios,.is-android):not(#z) input:focus{background:var(--nm-hi,#2A2E3E)!important;}
+html:is(:root,.is-ios,.is-android):not(#z) select:focus{background:var(--nm-hi,#2A2E3E)!important;}
+html:is(:root,.is-ios,.is-android):not(#z) .search-row{background:var(--nm-hi,#2A2E3E)!important;}
+html:is(:root,.is-ios,.is-android):not(#z) .bottom-nav{background:var(--nm-hi,#2A2E3E)!important;}
+html:is(:root,.is-ios,.is-android):not(#z) .hero-cta{background:var(--nm-hi,#2A2E3E)!important;}
+html:is(:root,.is-ios,.is-android):not(#z) .rest-card-big{background:var(--nm-hi,#2A2E3E)!important;}
+html:is(:root,.is-ios,.is-android):not(#z) .rest-card-grid{background:var(--nm-hi,#2A2E3E)!important;}
+html:is(:root,.is-ios,.is-android):not(#z) .product-row-card{background:var(--nm-hi,#2A2E3E)!important;}
+html:is(:root,.is-ios,.is-android):not(#z) .service-top{background:var(--nm-hi,#2A2E3E)!important;}
+html:is(:root,.is-ios,.is-android):not(#z) .service-bottom-bar{background:var(--nm-hi,#2A2E3E)!important;}
+html:is(:root,.is-ios,.is-android):not(#z) .tracking-island{background:var(--nm-hi,#2A2E3E)!important;}
+html:is(:root,.is-ios,.is-android):not(#z) .dialog-card{background:var(--nm-hi,#2A2E3E)!important;}
+html:is(:root,.is-ios,.is-android):not(#z) .modal-sheet{background:var(--nm-hi,#2A2E3E)!important;}
+html:is(:root,.is-ios,.is-android):not(#z) .option-group-card{background:var(--nm-hi,#2A2E3E)!important;}
+html:is(:root,.is-ios,.is-android):not(#z) .modal-bottom-bar{background:var(--nm-hi,#2A2E3E)!important;}
+html:is(:root,.is-ios,.is-android):not(#z) #pin .head::after{background:var(--nm-hi,#2A2E3E)!important;}
+html:is(:root,.is-ios,.is-android):not(#z) .geo-results{background:var(--nm-hi,#2A2E3E)!important;}
+html:is(:root,.is-ios,.is-android):not(#z) .perfil-dir{background:var(--nm-hi,#2A2E3E)!important;}
+html:is(:root,.is-ios,.is-android):not(#z) .perfil-dir.activa .perfil-dir-ico{background:var(--nm-hi,#2A2E3E)!important;}
+html:is(:root,.is-ios,.is-android):not(#z) .bn-cta{background:var(--nm-hi,#2A2E3E)!important;}
+html:is(:root,.is-ios,.is-android):not(#z) .bn-seg i{background:var(--nm-hi,#2A2E3E)!important;}
+html:is(:root,.is-ios,.is-android):not(#z) .llv-orbit i{background:var(--nm-hi,#2A2E3E)!important;}
+html:is(:root,.is-ios,.is-android):not(#z) .llv-sk-card{background:var(--nm-hi,#2A2E3E)!important;}
+html:is(:root,.is-ios,.is-android):not(#z) .llv-skc{background:var(--nm-hi,#2A2E3E)!important;}
+html:is(:root,.is-ios,.is-android):not(#z) .llv-alert-card{background:var(--nm-hi,#2A2E3E)!important;}
+html:is(:root,.is-ios,.is-android):not(#z) .sug-og{background:var(--nm-hi,#2A2E3E)!important;}
+html:is(:root,.is-ios,.is-android):not(#z) .cb-card{background:var(--nm-hi,#2A2E3E)!important;}
+html:is(:root,.is-ios,.is-android):not(#z) .cb-cta{background:var(--nm-hi,#2A2E3E)!important;}
+html:is(:root,.is-ios,.is-android):not(#z) .cb-sp{background:var(--nm-hi,#2A2E3E)!important;}
+html:is(:root,.is-ios,.is-android):not(#z) .aj-x{background:var(--nm-hi,#2A2E3E)!important;color:var(--c-text,#E8EBF6)!important;}
+html:is(:root,.is-ios,.is-android):not(#z) .pf-back{background:var(--nm-hi,#2A2E3E)!important;color:var(--c-text,#E8EBF6)!important;}
+html:is(:root,.is-ios,.is-android):not(#z) .aj-perfil{background:var(--nm-hi,#2A2E3E)!important;color:var(--c-text,#E8EBF6)!important;}
+html:is(:root,.is-ios,.is-android):not(#z) .aj-group{background:var(--nm-hi,#2A2E3E)!important;}
+html:is(:root,.is-ios,.is-android):not(#z) .pf-grupo{background:var(--nm-hi,#2A2E3E)!important;}
+html:is(:root,.is-ios,.is-android):not(#z) #modalAjustes .perfil-inp:focus{background:var(--nm-hi,#2A2E3E)!important;}
+html:is(:root,.is-ios,.is-android):not(#z) .lg-card{background:var(--nm-hi,#2A2E3E)!important;}
+html:is(:root,.is-ios,.is-android):not(#z) .el-card{background:var(--nm-hi,#2A2E3E)!important;}
+html:is(:root,.is-ios,.is-android):not(#z) .el-no{background:var(--nm-hi,#2A2E3E)!important;color:var(--c-text,#E8EBF6)!important;}
+html:is(:root,.is-ios,.is-android):not(#z) .llv-nitem{background:var(--nm-hi,#2A2E3E)!important;}
+html:is(:root,.is-ios,.is-android):not(#z) .llv-ndet-card{background:var(--nm-hi,#2A2E3E)!important;color:var(--c-text,#E8EBF6)!important;}
+}
+/* /LLV-DARK-AUTO */
