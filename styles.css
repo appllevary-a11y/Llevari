@@ -3252,3 +3252,17 @@ html:is(:root,.is-ios,.is-android):not(#z):not(#zz) #modalPlatoPro .modal-scroll
 html:is(:root,.is-ios,.is-android):not(#z):not(#zz) #modalPlatoPro :is(.sug-item,.sug-card,.sug-row,.sug-prod){background:var(--nm-grad)!important;border:0!important;border-radius:22px!important;box-shadow:var(--nm-raised-sm)!important;margin:0 0 12px!important;color:var(--c-text)!important}
 html:is(:root,.is-ios,.is-android):not(#z):not(#zz) #modalPlatoPro .sug-qty{background:var(--nm-bg)!important;box-shadow:var(--nm-inset)!important}
 /* /LLV-DISH-PRO */
+/* LLV-DISH-SUG */
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz) #dishSugs{padding:8px 18px 10px!important}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz) #dishSugs .sug-title{position:relative;padding:18px 0 4px 14px!important;font-size:19px!important;font-weight:800!important;letter-spacing:-.3px;color:var(--c-text)!important}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz) #dishSugs .sug-title::before{content:"";position:absolute;left:0;top:22px;width:5px;height:20px;border-radius:3px;background:linear-gradient(180deg,#8B5CF6,#F97316)}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz) #dishSugs .sug-title::after{content:"Toca para agregarlo a tu pedido";display:block;margin-top:3px;font-size:13px;font-weight:500;letter-spacing:0;color:var(--c-muted)}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz) #dishSugs .sug-row{display:flex!important;align-items:center!important;gap:14px;margin:12px 0 0!important;padding:12px 14px 12px 12px!important;border-radius:24px!important;background:var(--nm-grad)!important;box-shadow:var(--nm-raised-sm)!important}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz) #dishSugs .sug-row:active{background:var(--nm-bg)!important;box-shadow:var(--nm-inset)!important;transform:none!important}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz) #dishSugs .sug-thumb{flex:0 0 76px;width:76px!important;height:76px!important;border-radius:20px!important;background:var(--nm-bg)!important;box-shadow:var(--nm-inset)!important;font-size:30px}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz) #dishSugs .sug-info{padding:0!important;min-width:0}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz) #dishSugs .sug-info b{margin:0!important;font-size:15.5px!important;font-weight:700!important;line-height:1.25;color:var(--c-text)!important}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz) #dishSugs .sug-info span{margin-top:6px!important;font-size:16px!important;font-weight:800!important;color:var(--c-primary)!important}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz) #dishSugs .sug-plus{flex:0 0 42px;width:42px!important;height:42px!important;padding:0!important;border:0!important;border-radius:50%!important;display:inline-flex;align-items:center;justify-content:center;font-size:22px!important;font-weight:800!important;line-height:1;color:#fff!important;background:linear-gradient(150deg,#8B5CF6,#6D28D9 55%,#5B21B6)!important;box-shadow:0 8px 14px -3px rgba(109,40,217,.5),inset 0 1px 0 rgba(255,255,255,.35)!important}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz) #dishSugs .sug-plus:active{transform:scale(.92)}
+/* /LLV-DISH-SUG */
