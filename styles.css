@@ -3236,10 +3236,19 @@ html:is(:root,.is-ios,.is-android):not(#z) #modalPlatoPro .stepper span{min-widt
 html:is(:root,.is-ios,.is-android):not(#z) #modalPlatoPro #btnDishOrderNow{min-height:54px;border-radius:20px!important;font-size:16px!important}
 html:is(:root,.is-ios,.is-android):not(#z) #modalPlatoPro #btnDishAddToCart{min-height:50px;margin-top:10px!important;border-radius:18px!important}
 /* /LLV-DISH-UI */
-/* LLV-DISH-DESC */
-html:is(:root,.is-ios,.is-android):not(#z) #modalPlatoPro .dish-desc{position:relative;display:block;margin:14px 0 4px!important;padding:14px 16px 14px 22px!important;border-radius:20px!important;overflow:hidden;background:linear-gradient(180deg,#8B5CF6,#F97316) left center/5px 100% no-repeat,var(--nm-grad)!important;box-shadow:var(--nm-raised-sm)!important;color:var(--c-text)!important;font-size:15.5px!important;line-height:1.55!important;font-weight:500;animation:llvDescIn .5s ease both}
-html:is(:root,.is-ios,.is-android):not(#z) #modalPlatoPro .dish-desc::before{content:"✨ DESCRIPCIÓN";display:block;margin-bottom:6px;font-size:11px;font-weight:800;letter-spacing:1.2px;color:var(--c-primary)}
-html:is(:root,.is-ios,.is-android):not(#z) #modalPlatoPro .dish-desc:empty{display:none!important}
-@keyframes llvDescIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion: reduce){html #modalPlatoPro .dish-desc{animation:none!important}}
-/* /LLV-DISH-DESC */
+/* LLV-DISH-PRO */
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz) #modalPlatoPro .dish-hero{background:linear-gradient(160deg,var(--nm-hi),var(--nm-lo))!important;box-shadow:var(--nm-raised)!important}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz) #modalPlatoPro .dish-hero:has(#modalHeroImg.hidden) .dish-hero-gradient{display:none!important}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz) #modalPlatoPro .ph-hero{display:flex!important;align-items:center;justify-content:center;width:132px;height:132px;border-radius:50%;font-size:60px!important;background:var(--nm-grad);box-shadow:var(--nm-raised)}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz) #modalPlatoPro .modal-close-btn{background:var(--nm-grad)!important;color:var(--c-primary)!important;box-shadow:var(--nm-raised-sm)!important}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz) #modalPlatoPro .dish-info-head{display:flex!important;flex-direction:column;align-items:stretch;padding:24px 18px 6px!important}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz) #modalPlatoPro .dish-info-head h2{order:1;margin:0!important;font-size:28px!important;font-weight:800!important;letter-spacing:-.5px;line-height:1.12;color:var(--c-text)!important}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz) #modalPlatoPro .dish-price{order:2;align-self:flex-start;margin:12px 0 0!important;padding:7px 18px!important;border-radius:999px!important;font-size:21px!important;font-weight:800!important;color:var(--c-primary)!important;background:var(--nm-bg)!important;box-shadow:var(--nm-inset)!important}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz) #modalPlatoPro .dish-desc{order:3;display:block!important;position:relative;margin:16px 0 4px!important;padding:16px 18px!important;border-radius:22px!important;background:var(--nm-grad)!important;box-shadow:var(--nm-raised-sm)!important;color:var(--c-text)!important;font-size:15px!important;font-weight:500;line-height:1.6!important;animation:none!important}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz) #modalPlatoPro .dish-desc::before{content:"DESCRIPCIÓN";display:block;margin-bottom:6px;font-size:10.5px;font-weight:800;letter-spacing:1.5px;color:var(--c-muted)}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz) #modalPlatoPro .dish-desc:empty{display:none!important}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz) #modalDishOptions .option-group-card{margin:16px 18px 0!important;border-radius:22px!important}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz) #modalPlatoPro .modal-scroll>:not(.dish-hero):not(.dish-info-head):not(#modalDishOptions){padding-left:18px!important;padding-right:18px!important;box-sizing:border-box}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz) #modalPlatoPro :is(.sug-item,.sug-card,.sug-row,.sug-prod){background:var(--nm-grad)!important;border:0!important;border-radius:22px!important;box-shadow:var(--nm-raised-sm)!important;margin:0 0 12px!important;color:var(--c-text)!important}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz) #modalPlatoPro .sug-qty{background:var(--nm-bg)!important;box-shadow:var(--nm-inset)!important}
+/* /LLV-DISH-PRO */
