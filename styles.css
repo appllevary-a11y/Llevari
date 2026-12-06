@@ -3361,3 +3361,9 @@ html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) #dishSugs .comp-fi
 html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) #dishSugs .comp-fila::before,html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) #dishSugs .comp-fila::after{display:none!important;content:none!important}
 html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) #dishSugs,html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) #dishComp{overflow:visible!important;padding-bottom:6px!important}
 /* /LLV-DISH-SUG7 */
+/* LLV-DEBUG-LINEA */
+html #dishSugs{outline:2px solid red!important}
+html #dishSugs .comp-fila{outline:2px solid blue!important}
+html #dishSugs .sug-row{outline:2px solid green!important}
+html #dishSugs>*:not(.sug-title):not(.comp-fila){outline:2px dashed orange!important}
+/* /LLV-DEBUG-LINEA */
