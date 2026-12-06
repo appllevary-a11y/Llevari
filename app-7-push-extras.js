@@ -736,7 +736,7 @@ function llvGuiaAndroid() {
     ["cafe", "☕", "café", [3, 1, 3, 1]], ["helado", "🍦", "helado", [0, 1, 3, 1]], ["postre", "🍰", "postre", [0, 1, 3, 2]]
   ];
 
-  function abiertos() { return todosLosProductosCache.filter(p => !p.rCerrado && p.pPrec > 0); }
+  function abiertos() { return todosLosProductosCache.filter(p => !p.rCerrado && p.pPrec > 0 && !p.pComp); }
   function fichas(prods) {
     const m = {};
     prods.forEach(p => { (m[p.rId] = m[p.rId] || []).push(p); });
@@ -882,6 +882,7 @@ function llvGuiaAndroid() {
     return "local";
   }
   function elegir() {
+    try { if (!window.llvBanHist) window.llvBanHist = JSON.parse(localStorage.getItem("llv_ban_hist") || "[]"); } catch (x) { window.llvBanHist = []; }
     cargarVistas(); asegurar();
     if (!S.hist.length) S.paso = 0;
     const pool = S.camp.concat(S.platos);
@@ -893,7 +894,7 @@ function llvGuiaAndroid() {
     pool.forEach(it => {
       const key = it.key, kind = it.kind, rid = it.rId || "";
       const s = S.vistas[key] || 0;
-      let p = Math.min(it.score, 8) * 0.35 + Math.random() * 1.5;
+      let p = Math.min(it.score, 8) * 0.35 + Math.random() * 0.6; try { const H = window.llvBanHist || []; const kp = String(it.key || ""); const pl = kp.indexOf("plato|") === 0 || kp.indexOf("sorpresa|") === 0 || kp.indexOf("eco|") === 0 ? "P|" + (it.rId || "") + "|" + (it.titulo || "") : ""; for (let q = 0; q < H.length; q++) { const e = H[q]; const rec = H.length - q; if (pl && e.p === pl) p -= 40; if (rid && e.r === rid && it.kind !== "carrito") p -= rec > H.length - 4 ? 12 : 5; } } catch (x) {}
       p -= s * (kind === "carrito" ? 1.5 : 4);
       if (grupo(kind) === quiero) p += 4;
       if (kind === "carrito") p += S.paso <= 1 ? 9 : 3;
@@ -902,7 +903,7 @@ function llvGuiaAndroid() {
       if (p > mejorP) { mejorP = p; mejor = it; }
     });
     if (!mejor) return null;
-    S.vistas[mejor.key] = (S.vistas[mejor.key] || 0) + 1;
+    S.vistas[mejor.key] = (S.vistas[mejor.key] || 0) + 1; try { const kp2 = String(mejor.key || ""); const pl2 = kp2.indexOf("plato|") === 0 || kp2.indexOf("sorpresa|") === 0 || kp2.indexOf("eco|") === 0 ? "P|" + (mejor.rId || "") + "|" + (mejor.titulo || "") : ""; window.llvBanHist = window.llvBanHist || JSON.parse(localStorage.getItem("llv_ban_hist") || "[]"); window.llvBanHist.push({ r: mejor.rId || "", p: pl2 }); while (window.llvBanHist.length > 10) window.llvBanHist.shift(); localStorage.setItem("llv_ban_hist", JSON.stringify(window.llvBanHist)); } catch (x) {}
     S.kinds.push(mejor.kind); while (S.kinds.length > 5) S.kinds.shift();
     if (mejor.rId) { S.rids.push(mejor.rId); while (S.rids.length > 6) S.rids.shift(); }
     S.paso++;
