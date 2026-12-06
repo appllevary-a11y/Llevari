@@ -3361,9 +3361,8 @@ html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) #dishSugs .comp-fi
 html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) #dishSugs .comp-fila::before,html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) #dishSugs .comp-fila::after{display:none!important;content:none!important}
 html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) #dishSugs,html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) #dishComp{overflow:visible!important;padding-bottom:6px!important}
 /* /LLV-DISH-SUG7 */
-/* LLV-DEBUG-LINEA */
-html #dishSugs{outline:2px solid red!important}
-html #dishSugs .comp-fila{outline:2px solid blue!important}
-html #dishSugs .sug-row{outline:2px solid green!important}
-html #dishSugs>*:not(.sug-title):not(.comp-fila){outline:2px dashed orange!important}
-/* /LLV-DEBUG-LINEA */
+/* LLV-DISH-SUG8 */
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz):not(#zzzz) #dishSugs .comp-fila,html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz):not(#zzzz) #dishComp .comp-fila{padding:10px 18px 40px!important;margin-bottom:-26px!important;border:0!important;border-bottom:0!important;background:transparent!important;box-shadow:none!important;outline:0!important;filter:none!important;-webkit-mask-image:none!important;mask-image:none!important}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz):not(#zzzz) #dishSugs .comp-fila::after,html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz):not(#zzzz) #dishComp .comp-fila::after{content:none!important;display:none!important}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz):not(#zzzz) #dishSugs>.comp-fila~*:not(.sug-row),html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz):not(#zzzz) #dishComp>.comp-fila~*:not(.sug-row){display:none!important}
+/* /LLV-DISH-SUG8 */
