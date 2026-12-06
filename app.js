@@ -7720,19 +7720,26 @@ window.llvVerNotif = function (n) {
 })();
 /* /LLV-COMPLEMENTOS */
 
-/* LLV-SUG-FILA: agrupa las sugerencias en una fila que se desliza */
+
+/* LLV-SUG-FILA: agrupa las sugerencias en una sola fila que se desliza */
 (function () {
   var raf = 0;
   function envolver() {
     var sg = document.getElementById("dishSugs");
     if (!sg) return;
-    var rows = [];
-    for (var i = 0; i < sg.children.length; i++) { if (sg.children[i].classList && sg.children[i].classList.contains("sug-row")) rows.push(sg.children[i]); }
+    var rows = sg.querySelectorAll(".sug-row");
     if (!rows.length) return;
-    var fila = document.createElement("div");
-    fila.className = "comp-fila";
-    sg.insertBefore(fila, rows[0]);
-    rows.forEach(function (r) { fila.appendChild(r); });
+    var fila = sg.querySelector(".comp-fila.sug-unica");
+    if (!fila) {
+      fila = document.createElement("div");
+      fila.className = "comp-fila sug-unica";
+      var top = rows[0];
+      while (top.parentNode && top.parentNode !== sg) top = top.parentNode;
+      sg.insertBefore(fila, top);
+    }
+    for (var i = 0; i < rows.length; i++) { if (rows[i].parentNode !== fila) fila.appendChild(rows[i]); }
+    var otras = sg.querySelectorAll(".comp-fila");
+    for (var j = 0; j < otras.length; j++) { if (otras[j] !== fila && !otras[j].querySelector(".sug-row")) otras[j].remove(); }
   }
   try { new MutationObserver(function () { if (!raf) raf = requestAnimationFrame(function () { raf = 0; envolver(); }); }).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
 })();

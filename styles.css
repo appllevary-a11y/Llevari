@@ -3336,3 +3336,6 @@ html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) #dishSugs .sug-inf
 html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) #dishSugs .sug-info span{margin-top:2px!important;font-size:14px!important}
 html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) #dishSugs .sug-plus{flex:0 0 34px!important;width:34px!important;height:34px!important;margin-top:2px;font-size:20px!important}
 /* /LLV-DISH-SUG3 */
+/* LLV-DISH-SUG4 */
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) #dishSugs .comp-fila{background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:stretch!important;overflow-x:auto!important;padding:6px 18px 14px!important;margin:0 -18px!important}
+/* /LLV-DISH-SUG4 */
