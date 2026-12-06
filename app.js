@@ -6001,17 +6001,17 @@ function llvGuiaAndroid() {
       const km = prod.rLat ? num(kmHaciaSync(num(prod.rLat), num(prod.rLon))) : 99;
       if (km < 3) opts.push({ k: "cerca", t: km < 0.15 ? "Está a un paso de ti" : "A solo " + km.toFixed(1) + " km de ti" });
       if (momento(nom, prod.pDesc)) opts.push({ k: "hora", t: ["Justo para el desayuno", "Justo para el almuerzo", "Ideal para la tarde", "Ideal para la cena"][periodo()] });
-      if (!opts.length) return habla0(nom, pv, env, h);
+      if (!opts.length) { window.llvHablaK = ""; return habla0(nom, pv, env, h); }
       const ult = lsGet("cb_ft", []);
       const libres = opts.filter(o => ult.indexOf(o.k) < 0);
-      const ele = pick(libres.length ? libres : opts);
+      const ele = pick(libres.length ? libres : opts); window.llvHablaK = ele.k;
       ult.push(ele.k); while (ult.length > 2) ult.shift(); lsSet("cb_ft", ult);
       let res = ele.t;
       if (ele.k === "hora" && nombrePila()) res = nombrePila() + ", " + res.charAt(0).toLowerCase() + res.slice(1);
       const resto = opts.filter(o => o.k !== ele.k && o.k !== "desc" && o.k !== "hora");
       if (resto.length && rnd(2) === 0) { const x = pick(resto); if (res.length + x.t.length < 56) res += " • " + x.t; }
       return res;
-    } catch (e) { return habla0(nom, pv, env, h); }
+    } catch (e) { window.llvHablaK = ""; return habla0(nom, pv, env, h); }
   }
   function habla0(nom, pv, env, h) {
     try {
@@ -6049,6 +6049,18 @@ function llvGuiaAndroid() {
     cafe: ["Empieza el día con buen sabor", "Un desayuno que sí te anima", "Recién hecho, para arrancar bien"]
   };
   function fraseVenta(nom, env, h, v) {
+    const k = window.llvHablaK || "";
+    if (k === "precio") return "💸 BUEN PRECIO";
+    if (k === "envio") return "🛵 ENVÍO MÁS BAJO";
+    if (k === "cerca") return "📍 CERCA DE TI";
+    if (k === "hora") return tagHora(h);
+    if (k === "desc") {
+      const T = { hamb: "🍔 ANTOJO DE HAMBURGUESA", pizza: "🍕 ANTOJO DE PIZZA", pollo: "🍗 ANTOJO DE POLLO", taco: "🌮 ANTOJITO", dulce: "🍰 UN GUSTITO DULCE", cafe: "☕ PARA ARRANCAR", gen: "🔥 SE ANTOJA" };
+      return T[categoria(nrm(nom))] || "🔥 SE ANTOJA";
+    }
+    return fraseVenta0(nom, env, h, v);
+  }
+  function fraseVenta0(nom, env, h, v) {
     const pool = POOL[categoria(nrm(nom))];
     const modo = v % 3;
     if (modo === 2) return "🛵 A TU PUERTA";
@@ -6236,8 +6248,8 @@ function llvGuiaAndroid() {
     guardarVistas();
     if (mejor.lazy) {
       const h = hora(), v = (Math.abs(hash(mejor.titulo + mejor.rId)) & 0x7fffffff) + S.paso + Math.floor(Date.now() / 3600000);
-      mejor.tag = fraseVenta(mejor.titulo, mejor.env, h, v);
-      mejor.subtitulo = habla(mejor.titulo, mejor.pv, mejor.env, h) + " • " + mejor.rNom;
+      
+      mejor.subtitulo = habla(mejor.titulo, mejor.pv, mejor.env, h) + " • " + mejor.rNom; mejor.tag = fraseVenta(mejor.titulo, mejor.env, h, v);
     }
     return mejor;
   }
