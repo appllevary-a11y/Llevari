@@ -48,7 +48,7 @@
         if (x.complemento !== true || !x.nombre) return;
         if (x.nombre === d.plato) { propio = true; return; }
         if (!(Number(x.precio) > 0)) return;
-        items.push({ pNom: x.nombre, pDesc: x.descripcion || "", pPrec: Number(x.precio) || 0, pImg: formatearImagen(x.imagenHD || x.imagenUrl), pOps: x.opciones || "" });
+        items.push({ pNom: x.nombre, pDesc: x.descripcion || "", pPrec: Number(x.precio) || 0, pImg: formatearImagen(x.imagenHD || x.imagenUrl) });
       });
       if (propio || !items.length) return;
       var wrap = document.createElement("div");
@@ -63,18 +63,20 @@
         if (s.pImg) { var im = document.createElement("img"); im.onerror = function () { im.remove(); }; im.src = s.pImg; th.appendChild(im); }
         var info = document.createElement("div"); info.className = "sug-info";
         var nb = document.createElement("b"); nb.textContent = s.pNom;
-        var pv = document.createElement("span"); pv.textContent = "L. " + (s.pPrec % 1 ? s.pPrec.toFixed(2) : s.pPrec.toFixed(0));
+        var pv = document.createElement("span");
+        pv.textContent = "L. " + (s.pPrec % 1 ? s.pPrec.toFixed(2) : s.pPrec.toFixed(0));
+        pv.style.cssText = "display:block;margin-top:6px;font-size:16px;font-weight:800;color:var(--c-primary,#6D28D9)";
         info.appendChild(nb); info.appendChild(pv);
-        var bt = document.createElement("button"); bt.className = "sug-plus"; bt.textContent = "+";
+        var bt = document.createElement("button"); bt.className = "sug-plus"; bt.type = "button"; bt.textContent = "+";
         row.appendChild(th); row.appendChild(info); row.appendChild(bt);
-        row.onclick = function () {
-          var ab = document.getElementById("btnDishAddToCart");
-          if (ab) ab.click();
-          setTimeout(function () {
-            var m2 = document.getElementById("modalPlatoPro");
-            if (m2 && !m2.classList.contains("hidden")) return;
-            mostrarPlatoPro(d.rId, d.rNom, s.pNom, s.pDesc, s.pPrec, s.pImg, s.pOps, d.rLat, d.rLon);
-          }, 500);
+        row.onclick = function (ev) {
+          if (ev) ev.stopPropagation();
+          var prev = "";
+          try { prev = descCarritoTemp; descCarritoTemp = String(s.pDesc || ""); } catch (e) {}
+          try { agregarAlCarrito(d.rId, d.rNom, "1x " + s.pNom, s.pPrec, "", s.pImg, d.rLat, d.rLon); } catch (e) {}
+          try { descCarritoTemp = prev; } catch (e) {}
+          bt.textContent = "✓";
+          setTimeout(function () { bt.textContent = "+"; }, 1200);
         };
         wrap.appendChild(row);
       });
