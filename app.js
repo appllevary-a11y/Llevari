@@ -7620,6 +7620,16 @@ window.llvVerNotif = function (n) {
   var selTotal = function () { var t = 0; for (var k in SEL) t += Number(SEL[k]) || 0; return t; };
   try { var _ae = actualizarExtrasPlato; actualizarExtrasPlato = function () { var r = _ae.apply(this, arguments); try { currentDishExtra = (Number(currentDishExtra) || 0) + selTotal(); } catch (e) {} return r; }; } catch (e) {}
   try { var _oe = opcionesElegidasTexto; opcionesElegidasTexto = function () { var t = _oe.apply(this, arguments), n = Object.keys(SEL).join(", "); return n ? (t ? t + ", " + n : n) : t; }; } catch (e) {}
+  var fijarPrecio = function () {
+    try {
+      var el = document.getElementById("modalDishPrice"), st = selTotal();
+      if (!el || !st) return;
+      var q = Number(currentDishQty) || 1, b = Number(currentDishBasePrice) || 0, e = (Number(currentDishExtra) || 0) - st, d = currentDishData;
+      var sub = Math.round((b + e) * q), t = calcularTarifa(kmHaciaSync(d.rLat, d.rLon), sub, e * q);
+      el.textContent = el.textContent.replace(/L\.\s*[\d.,]+/, "L. " + ((sub + t.aumento) / q).toFixed(2));
+    } catch (x) {}
+  };
+  try { var _rc = recalcularModalPlato; recalcularModalPlato = function () { var r = _rc.apply(this, arguments); fijarPrecio(); return r; }; } catch (e) {}
 
   /* fuera de las listas generales (inicio, busqueda, banners) */
   setInterval(function () {
