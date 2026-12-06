@@ -70,7 +70,7 @@
       var tt = document.createElement("div");
       tt.className = "sug-title";
       tt.textContent = "¿Algo para tomar? 🥤";
-      wrap.appendChild(tt);
+      wrap.appendChild(tt); var rowsC = document.createElement("div"); rowsC.className = "comp-fila"; wrap.appendChild(rowsC);
       items.slice(0, 4).forEach(function (s) {
         var row = document.createElement("div"); row.className = "sug-row";
         var th = document.createElement("div"); th.className = "sug-thumb"; th.textContent = "🥤";
@@ -89,7 +89,7 @@
           else { SEL[s.pNom] = s.pPrec; row.classList.add("sel"); bt.textContent = "✓"; }
           try { actualizarExtrasPlato(); recalcularModalPlato(); } catch (e) {}
         };
-        wrap.appendChild(row);
+        rowsC.appendChild(row);
       });
       var sg = document.getElementById("dishSugs");
       if (sg && sg.parentNode === cont) cont.insertBefore(wrap, sg); else cont.appendChild(wrap);

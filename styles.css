@@ -3315,3 +3315,13 @@ html:is(:root,.is-ios,.is-android):not(#z):not(#zz) #dishComp .sug-title::after{
 html:is(:root,.is-ios,.is-android):not(#z):not(#zz) #dishComp .sug-row.sel{background:var(--nm-bg)!important;box-shadow:var(--nm-inset),inset 0 0 0 1.5px rgba(139,92,246,.55)!important}
 html:is(:root,.is-ios,.is-android):not(#z):not(#zz) #dishComp .sug-row.sel .sug-plus{background:linear-gradient(150deg,#34D399,#10B981 55%,#047857)!important;box-shadow:0 8px 14px -3px rgba(5,150,105,.45),inset 0 1px 0 rgba(255,255,255,.35)!important}
 /* /LLV-DISH-COMP2 */
+/* LLV-DISH-COMP3 */
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) #dishComp .comp-fila{display:flex;gap:10px;overflow-x:auto;padding:6px 18px 14px;margin:0 -18px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) #dishComp .comp-fila::-webkit-scrollbar{display:none}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) #dishComp .sug-row{flex:0 0 108px!important;width:108px!important;flex-direction:column!important;align-items:center!important;text-align:center;gap:6px!important;margin:0!important;padding:12px 8px 12px!important;border-radius:20px!important;scroll-snap-align:start}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) #dishComp .sug-thumb{flex:none!important;width:58px!important;height:58px!important;border-radius:16px!important;font-size:26px}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) #dishComp .sug-info{width:100%;text-align:center}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) #dishComp .sug-info b{display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:30px;font-size:12.5px!important;line-height:1.2}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) #dishComp .sug-info span{margin-top:2px!important;font-size:15px!important}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) #dishComp .sug-plus{flex:0 0 34px!important;width:34px!important;height:34px!important;margin-top:2px;font-size:20px!important}
+/* /LLV-DISH-COMP3 */
