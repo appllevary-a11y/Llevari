@@ -3311,3 +3311,7 @@ html:is(:root,.is-ios,.is-android):not(#z):not(#zz) #dishComp .sug-plus{flex:0 0
 html:is(:root,.is-ios,.is-android):not(#z):not(#zz) #dishComp .sug-plus:active{transform:scale(.92)}
 html:is(:root,.is-ios,.is-android):not(#z):not(#zz) #dishComp .sug-title::after{content:"Para acompañar tu platillo"}
 /* /LLV-DISH-COMP */
+/* LLV-DISH-COMP2 */
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz) #dishComp .sug-row.sel{background:var(--nm-bg)!important;box-shadow:var(--nm-inset),inset 0 0 0 1.5px rgba(139,92,246,.55)!important}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz) #dishComp .sug-row.sel .sug-plus{background:linear-gradient(150deg,#34D399,#10B981 55%,#047857)!important;box-shadow:0 8px 14px -3px rgba(5,150,105,.45),inset 0 1px 0 rgba(255,255,255,.35)!important}
+/* /LLV-DISH-COMP2 */

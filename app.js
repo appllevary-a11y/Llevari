@@ -7616,6 +7616,10 @@ window.llvVerNotif = function (n) {
 /* LLV-COMPLEMENTOS: bebidas y extras chicos solo como recomendacion */
 (function () {
   var low = function (s) { return String(s || "").trim().toLowerCase(); };
+  var SEL = {};
+  var selTotal = function () { var t = 0; for (var k in SEL) t += Number(SEL[k]) || 0; return t; };
+  try { var _ae = actualizarExtrasPlato; actualizarExtrasPlato = function () { var r = _ae.apply(this, arguments); try { currentDishExtra = (Number(currentDishExtra) || 0) + selTotal(); } catch (e) {} return r; }; } catch (e) {}
+  try { var _oe = opcionesElegidasTexto; opcionesElegidasTexto = function () { var t = _oe.apply(this, arguments), n = Object.keys(SEL).join(", "); return n ? (t ? t + ", " + n : n) : t; }; } catch (e) {}
 
   /* fuera de las listas generales (inicio, busqueda, banners) */
   setInterval(function () {
@@ -7685,12 +7689,9 @@ window.llvVerNotif = function (n) {
         row.appendChild(th); row.appendChild(info); row.appendChild(bt);
         row.onclick = function (ev) {
           if (ev) ev.stopPropagation();
-          var prev = "";
-          try { prev = descCarritoTemp; descCarritoTemp = String(s.pDesc || ""); } catch (e) {}
-          try { agregarAlCarrito(d.rId, d.rNom, "1x " + s.pNom, s.pPrec, "", s.pImg, d.rLat, d.rLon); } catch (e) {}
-          try { descCarritoTemp = prev; } catch (e) {}
-          bt.textContent = "✓";
-          setTimeout(function () { bt.textContent = "+"; }, 1200);
+          if (SEL[s.pNom] != null) { delete SEL[s.pNom]; row.classList.remove("sel"); bt.textContent = "+"; }
+          else { SEL[s.pNom] = s.pPrec; row.classList.add("sel"); bt.textContent = "✓"; }
+          try { actualizarExtrasPlato(); recalcularModalPlato(); } catch (e) {}
         };
         wrap.appendChild(row);
       });
@@ -7701,7 +7702,7 @@ window.llvVerNotif = function (n) {
   try {
     var _mp = mostrarPlatoPro;
     mostrarPlatoPro = function () {
-      var r = _mp.apply(this, arguments);
+      SEL = {}; var r = _mp.apply(this, arguments);
       [80, 600, 1500, 3200].forEach(function (t) { setTimeout(seccion, t); });
       return r;
     };
