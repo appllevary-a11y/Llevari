@@ -3339,3 +3339,7 @@ html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) #dishSugs .sug-plu
 /* LLV-DISH-SUG4 */
 html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) #dishSugs .comp-fila{background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:stretch!important;overflow-x:auto!important;padding:6px 18px 14px!important;margin:0 -18px!important}
 /* /LLV-DISH-SUG4 */
+/* LLV-DISH-SUG5 */
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) #dishSugs>*:not(.sug-title):not(.comp-fila):not(.sug-row),html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) #dishComp>*:not(.sug-title):not(.comp-fila):not(.sug-row){background:none!important;box-shadow:none!important;border:0!important;padding:0!important;margin:0!important;min-height:0!important}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) #dishSugs>.sug-row,html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) #dishComp>.sug-row{display:none!important}
+/* /LLV-DISH-SUG5 */

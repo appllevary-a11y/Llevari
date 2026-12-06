@@ -130,3 +130,24 @@
   try { new MutationObserver(function () { if (!raf) raf = requestAnimationFrame(function () { raf = 0; envolver(); }); }).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
 })();
 /* /LLV-SUG-FILA */
+
+/* LLV-SUG-LIMPIA: quita cajas vacias de relieve que se quedan en las sugerencias */
+(function () {
+  var raf = 0;
+  function limpiar() {
+    var sg = document.getElementById("dishSugs"), cp = document.getElementById("dishComp");
+    [sg, cp].forEach(function (c) {
+      if (!c) return;
+      var hijos = c.children;
+      for (var i = hijos.length - 1; i >= 0; i--) {
+        var h = hijos[i];
+        if (h.classList.contains("sug-title") || h.classList.contains("comp-fila")) continue;
+        if (!h.querySelector(".sug-thumb") && !h.textContent.trim()) h.remove();
+      }
+      var filas = c.querySelectorAll(".comp-fila");
+      for (var j = 0; j < filas.length; j++) { if (!filas[j].querySelector(".sug-row")) filas[j].remove(); }
+    });
+  }
+  try { new MutationObserver(function () { if (!raf) raf = requestAnimationFrame(function () { raf = 0; limpiar(); }); }).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+})();
+/* /LLV-SUG-LIMPIA */
