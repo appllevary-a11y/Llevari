@@ -105,3 +105,21 @@
   } catch (e) {}
 })();
 /* /LLV-COMPLEMENTOS */
+
+/* LLV-SUG-FILA: agrupa las sugerencias en una fila que se desliza */
+(function () {
+  var raf = 0;
+  function envolver() {
+    var sg = document.getElementById("dishSugs");
+    if (!sg) return;
+    var rows = [];
+    for (var i = 0; i < sg.children.length; i++) { if (sg.children[i].classList && sg.children[i].classList.contains("sug-row")) rows.push(sg.children[i]); }
+    if (!rows.length) return;
+    var fila = document.createElement("div");
+    fila.className = "comp-fila";
+    sg.insertBefore(fila, rows[0]);
+    rows.forEach(function (r) { fila.appendChild(r); });
+  }
+  try { new MutationObserver(function () { if (!raf) raf = requestAnimationFrame(function () { raf = 0; envolver(); }); }).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+})();
+/* /LLV-SUG-FILA */
