@@ -687,7 +687,45 @@ function llvGuiaAndroid() {
     if (/cafe|desayuno|huevo|panqueque/.test(n)) return "cafe";
     return "gen";
   }
+  var _hbMem = { t: 0, avg: 0, envMin: 0, nL: 0 };
+  function datosHabla() {
+    const ahora = Date.now();
+    if (ahora - _hbMem.t < 60000 && _hbMem.avg) return _hbMem;
+    const ps = abiertos(); let suma = 0, n = 0, envMin = 1e9; const locs = {};
+    ps.forEach(p => { const la = num(p.rLat), lo = num(p.rLon); suma += precioVisible(p.pPrec, la, lo); n++; if (!locs[p.rId]) { locs[p.rId] = 1; const e = Math.round(envioPara(la, lo)); if (e < envMin) envMin = e; } });
+    _hbMem = { t: ahora, avg: n ? suma / n : 0, envMin: envMin, nL: Object.keys(locs).length };
+    return _hbMem;
+  }
+  function descCorta(desc, nom) {
+    let d = String(desc || "").replace(/\s+/g, " ").trim().replace(/[.\s]+$/, "");
+    if (d.length < 14 || nrm(d) === nrm(nom)) return "";
+    if (d.length > 64) { const c = d.slice(0, 64), i = c.lastIndexOf(" "); d = (i > 30 ? c.slice(0, i) : c) + "…"; }
+    return d.charAt(0).toUpperCase() + d.slice(1);
+  }
   function habla(nom, pv, env, h) {
+    try {
+      const prod = todosLosProductosCache.find(p => p.pNom === nom && !p.rCerrado) || todosLosProductosCache.find(p => p.pNom === nom) || {};
+      const D = datosHabla(), opts = [];
+      const dc = descCorta(prod.pDesc, nom);
+      if (dc) opts.push({ k: "desc", t: dc });
+      if (D.avg && pv > 0 && pv <= D.avg * 0.8) opts.push({ k: "precio", t: "Solo L. " + Math.round(pv) + ", bajo el promedio de lo que hay hoy" });
+      if (D.nL >= 2 && env <= D.envMin) opts.push({ k: "envio", t: "Con el envío más bajo de hoy: L. " + Math.round(env) });
+      const km = prod.rLat ? num(kmHaciaSync(num(prod.rLat), num(prod.rLon))) : 99;
+      if (km < 3) opts.push({ k: "cerca", t: km < 0.15 ? "Está a un paso de ti" : "A solo " + km.toFixed(1) + " km de ti" });
+      if (momento(nom, prod.pDesc)) opts.push({ k: "hora", t: ["Justo para el desayuno", "Justo para el almuerzo", "Ideal para la tarde", "Ideal para la cena"][periodo()] });
+      if (!opts.length) return habla0(nom, pv, env, h);
+      const ult = lsGet("cb_ft", []);
+      const libres = opts.filter(o => ult.indexOf(o.k) < 0);
+      const ele = pick(libres.length ? libres : opts);
+      ult.push(ele.k); while (ult.length > 2) ult.shift(); lsSet("cb_ft", ult);
+      let res = ele.t;
+      if (ele.k === "hora" && nombrePila()) res = nombrePila() + ", " + res.charAt(0).toLowerCase() + res.slice(1);
+      const resto = opts.filter(o => o.k !== ele.k && o.k !== "desc" && o.k !== "hora");
+      if (resto.length && rnd(2) === 0) { const x = pick(resto); if (res.length + x.t.length < 56) res += " • " + x.t; }
+      return res;
+    } catch (e) { return habla0(nom, pv, env, h); }
+  }
+  function habla0(nom, pv, env, h) {
     try {
       const hook = HOOKS[categoria(nrm(nom))];
       const ci = CI.slice();
