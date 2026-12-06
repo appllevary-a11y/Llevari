@@ -3354,3 +3354,10 @@ html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) #dishSugs .sug-inf
 html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) #dishSugs .sug-info span,html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) #dishComp .sug-info span{font-size:15px!important}
 html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) #dishSugs .sug-plus,html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) #dishComp .sug-plus{flex:0 0 36px!important;width:36px!important;height:36px!important}
 /* /LLV-DISH-SUG6 */
+/* LLV-DISH-SUG7 */
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) #dishSugs,html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) #dishSugs *:not(.sug-row):not(.sug-row *):not(.sug-title):not(.sug-title *){border:0!important;border-bottom:0!important;box-shadow:none!important;outline:0!important;background-image:none!important}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) #dishSugs>*:not(.sug-title):not(.comp-fila){background:none!important;border:0!important;box-shadow:none!important}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) #dishSugs .comp-fila{border:0!important;box-shadow:none!important;background:none!important;-webkit-mask-image:none!important;mask-image:none!important}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) #dishSugs .comp-fila::before,html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) #dishSugs .comp-fila::after{display:none!important;content:none!important}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) #dishSugs,html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) #dishComp{overflow:visible!important;padding-bottom:6px!important}
+/* /LLV-DISH-SUG7 */
