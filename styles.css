@@ -3325,3 +3325,16 @@ html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) #dishComp .sug-inf
 html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) #dishComp .sug-info span{margin-top:2px!important;font-size:15px!important}
 html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) #dishComp .sug-plus{flex:0 0 34px!important;width:34px!important;height:34px!important;margin-top:2px;font-size:20px!important}
 /* /LLV-DISH-COMP3 */
+/* LLV-DISH-SUG2 */
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) #dishSugs{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:stretch;gap:10px;overflow-x:auto;padding:0 18px 14px!important;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) #dishSugs::-webkit-scrollbar{display:none}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) #dishSugs>.sug-title{flex:0 0 100%!important;order:-3;margin-left:-18px!important;margin-right:-18px!important}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) #dishSugs>:not(.sug-title):not(.sug-row){flex:0 0 100%!important;order:-2;margin-left:-18px!important;margin-right:-18px!important}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) #dishSugs>.sug-row{order:0}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) #dishSugs .sug-row{flex:0 0 108px!important;width:108px!important;flex-direction:column!important;align-items:center!important;text-align:center;gap:6px!important;margin:0!important;padding:12px 8px!important;border-radius:20px!important;scroll-snap-align:start}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) #dishSugs .sug-thumb{flex:none!important;width:58px!important;height:58px!important;border-radius:16px!important;font-size:26px}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) #dishSugs .sug-info{width:100%;text-align:center}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) #dishSugs .sug-info b{display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:30px;font-size:12.5px!important;line-height:1.2}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) #dishSugs .sug-info span{margin-top:2px!important;font-size:14px!important}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz) #dishSugs .sug-plus{flex:0 0 34px!important;width:34px!important;height:34px!important;margin-top:2px;font-size:20px!important}
+/* /LLV-DISH-SUG2 */
