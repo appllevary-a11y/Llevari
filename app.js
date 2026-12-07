@@ -7678,7 +7678,7 @@ window.llvVerNotif = function (n) {
   var SEL = {};
   var selTotal = function () { var t = 0; for (var k in SEL) t += Number(SEL[k]) || 0; return t; };
   try { var _ae = actualizarExtrasPlato; actualizarExtrasPlato = function () { var r = _ae.apply(this, arguments); try { currentDishExtra = (Number(currentDishExtra) || 0) + selTotal(); } catch (e) {} return r; }; } catch (e) {}
-  try { var _oe = opcionesElegidasTexto; opcionesElegidasTexto = function () { var t = _oe.apply(this, arguments), n = Object.keys(SEL).join(", "); return n ? (t ? t + ", " + n : n) : t; }; } catch (e) {}
+  try { var _oe = opcionesElegidasTexto; opcionesElegidasTexto = function () { var t = _oe.apply(this, arguments), n = Object.keys(SEL).map(function (k) { return (window.llvQ && window.llvQ[k] > 1 ? window.llvQ[k] + "x " : "") + k; }).join(", "); return n ? (t ? t + ", " + n : n) : t; }; } catch (e) {}
   var fijarPrecio = function () {
     try {
       var el = document.getElementById("modalDishPrice"), st = selTotal();
@@ -7758,8 +7758,11 @@ window.llvVerNotif = function (n) {
         row.appendChild(th); row.appendChild(info); row.appendChild(bt);
         row.onclick = function (ev) {
           if (ev) ev.stopPropagation();
-          if (SEL[s.pNom] != null) { delete SEL[s.pNom]; row.classList.remove("sel"); bt.textContent = "+"; }
-          else { SEL[s.pNom] = s.pPrec; row.classList.add("sel"); bt.textContent = "✓"; }
+          if (SEL[s.pNom] != null) { delete SEL[s.pNom]; delete (window.llvQ || {})[s.pNom]; row.classList.remove("sel"); bt.textContent = "+"; bt.style.display = ""; var vm = row.querySelector(".sug-mini"); if (vm) vm.remove(); }
+          else { SEL[s.pNom] = s.pPrec; window.llvQ = window.llvQ || {}; window.llvQ[s.pNom] = 1; row.classList.add("sel"); bt.style.display = "none"; var mini = document.createElement("div"); mini.className = "sug-mini"; var m1 = document.createElement("button"); m1.type = "button"; m1.textContent = "−"; var mn = document.createElement("span"); mn.textContent = "1"; var m2 = document.createElement("button"); m2.type = "button"; m2.textContent = "+";
+          m1.onclick = function (e) { e.stopPropagation(); var q = window.llvQ[s.pNom]; if (q > 1) { q--; window.llvQ[s.pNom] = q; SEL[s.pNom] = s.pPrec * q; mn.textContent = q; } else { delete SEL[s.pNom]; delete window.llvQ[s.pNom]; row.classList.remove("sel"); bt.style.display = ""; mini.remove(); } try { actualizarExtrasPlato(); recalcularModalPlato(); } catch (x) {} };
+          m2.onclick = function (e) { e.stopPropagation(); var q = window.llvQ[s.pNom] + 1; window.llvQ[s.pNom] = q; SEL[s.pNom] = s.pPrec * q; mn.textContent = q; try { actualizarExtrasPlato(); recalcularModalPlato(); } catch (x) {} };
+          mini.onclick = function (e) { e.stopPropagation(); }; mini.appendChild(m1); mini.appendChild(mn); mini.appendChild(m2); row.appendChild(mini); }
           try { actualizarExtrasPlato(); recalcularModalPlato(); } catch (e) {}
         };
         rowsC.appendChild(row);
@@ -7771,7 +7774,7 @@ window.llvVerNotif = function (n) {
   try {
     var _mp = mostrarPlatoPro;
     mostrarPlatoPro = function () {
-      SEL = {}; var r = _mp.apply(this, arguments);
+      SEL = {}; window.llvQ = {}; var r = _mp.apply(this, arguments);
       [80, 600, 1500, 3200].forEach(function (t) { setTimeout(seccion, t); });
       return r;
     };
