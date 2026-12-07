@@ -7672,6 +7672,26 @@ window.llvVerNotif = function (n) {
 })();
 /* /LLV-PRODS-CACHE */
 
+/* LLV-PRECARGA: calienta el cache de productos al abrir la pagina */
+(function () {
+  var hecho = false;
+  function precargar() {
+    if (hecho) return;
+    try {
+      if (typeof db === "undefined" || !window.llvProdsCache) return;
+      hecho = true;
+      db.collection("restaurantes").limit(12).get().then(function (s) {
+        var i = 0;
+        s.forEach(function (d) {
+          setTimeout(function () { try { window.llvProdsCache(d.id).catch(function () {}); } catch (e) {} }, 300 * i++);
+        });
+      }).catch(function () { hecho = false; });
+    } catch (e) { hecho = false; }
+  }
+  [1200, 3000, 6000, 10000].forEach(function (t) { setTimeout(precargar, t); });
+})();
+/* /LLV-PRECARGA */
+
 /* LLV-COMPLEMENTOS: bebidas y extras chicos solo como recomendacion */
 (function () {
   var low = function (s) { return String(s || "").trim().toLowerCase(); };
