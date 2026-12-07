@@ -7820,8 +7820,8 @@ window.llvVerNotif = function (n) {
   try {
     var _mp = mostrarPlatoPro;
     mostrarPlatoPro = function () {
-      SEL = {}; window.llvQ = {}; var r = _mp.apply(this, arguments);
-      [80, 600, 1500, 3200, 4500, 6000, 8000, 11000, 14000].forEach(function (t) { setTimeout(seccion, t); });
+      SEL = {}; window.llvQ = {}; try { prods(arguments[0]); } catch (e) {} var r = _mp.apply(this, arguments);
+      [0, 80, 150, 300, 600, 1000, 1500, 3200, 4500, 6000, 8000, 11000, 14000].forEach(function (t) { setTimeout(seccion, t); });
       return r;
     };
   } catch (e) {}
