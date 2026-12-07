@@ -736,7 +736,7 @@ async function abrirMenuRestaurante(rId, rNom, rLat, rLon, logoUrl) {
     }
   } catch(e) {}
 
-  restIdSeleccionadoTemp = rId;
+  restIdSeleccionadoTemp = rId; try { window.llvProdsCache(rId).catch(function () {}); } catch (e) {}
   rNombreTemp = rNom;
   restauranteLatTemp = rLat;
   restauranteLonTemp = rLon;

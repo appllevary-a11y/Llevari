@@ -736,7 +736,7 @@ async function abrirMenuRestaurante(rId, rNom, rLat, rLon, logoUrl) {
     }
   } catch(e) {}
 
-  restIdSeleccionadoTemp = rId;
+  restIdSeleccionadoTemp = rId; try { window.llvProdsCache(rId).catch(function () {}); } catch (e) {}
   rNombreTemp = rNom;
   restauranteLatTemp = rLat;
   restauranteLonTemp = rLon;
@@ -1689,7 +1689,7 @@ async function pedirDesdeCarrito(rId) {
       return;
     }
 
-    restIdSeleccionadoTemp = rId;
+    restIdSeleccionadoTemp = rId; try { window.llvProdsCache(rId).catch(function () {}); } catch (e) {}
     rNombreTemp = items[0].rNom;
     platoTemp = items.map(i => i.nombre + (i.ops ? " (" + i.ops + ")" : "")).join("\n");
     descPlatoTemp = items.map(i => i.desc || "").join("\n");
@@ -4368,7 +4368,7 @@ if (window.MutationObserver) {
     `;
     
     // Configurar buscador
-    restIdSeleccionadoTemp = rId;
+    restIdSeleccionadoTemp = rId; try { window.llvProdsCache(rId).catch(function () {}); } catch (e) {}
     rNombreTemp = rNom;
     restauranteLatTemp = rLat;
     restauranteLonTemp = rLon;

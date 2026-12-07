@@ -375,7 +375,7 @@ if (window.MutationObserver) {
     `;
     
     // Configurar buscador
-    restIdSeleccionadoTemp = rId;
+    restIdSeleccionadoTemp = rId; try { window.llvProdsCache(rId).catch(function () {}); } catch (e) {}
     rNombreTemp = rNom;
     restauranteLatTemp = rLat;
     restauranteLonTemp = rLon;

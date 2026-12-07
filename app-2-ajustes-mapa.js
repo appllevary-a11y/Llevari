@@ -342,7 +342,7 @@ async function pedirDesdeCarrito(rId) {
       return;
     }
 
-    restIdSeleccionadoTemp = rId;
+    restIdSeleccionadoTemp = rId; try { window.llvProdsCache(rId).catch(function () {}); } catch (e) {}
     rNombreTemp = items[0].rNom;
     platoTemp = items.map(i => i.nombre + (i.ops ? " (" + i.ops + ")" : "")).join("\n");
     descPlatoTemp = items.map(i => i.desc || "").join("\n");
