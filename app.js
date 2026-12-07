@@ -5570,7 +5570,7 @@ function llvGuiaAndroid() {
       items.push({ raw: raw, c: c, solo: T(raw, e).totProd, mostrado: r2(t - prev) });
       prev = t;
     });
-    return { items: items, tot: prev };
+    return { items: items, tot: prev, acc: acc, accE: accE };
   }
 
   function htmlPrecio(solo, mostrado) {
@@ -5584,7 +5584,7 @@ function llvGuiaAndroid() {
     filas.forEach(f => {
       const it = rp.items.find(x => x.c && x.c.s.pNom === f.s.pNom);
       if (it) f.pv.textContent = "L. " + it.mostrado.toFixed(2);
-      else f.pv.textContent = "L. " + T(Number(f.s.pPrec)).totProd.toFixed(2);
+      else f.pv.textContent = "L. " + r2(T(rp.acc + Number(f.s.pPrec), rp.accE).totProd - rp.tot).toFixed(2);
     });
     return rp;
   }
