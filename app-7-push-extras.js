@@ -295,8 +295,8 @@ function llvGuiaAndroid() {
     const rp = repartir();
     filas.forEach(f => {
       const it = rp.items.find(x => x.c && x.c.s.pNom === f.s.pNom);
-      if (false) f.pv.innerHTML = htmlPrecio(it.solo, it.mostrado);
-      else f.pv.textContent = "L. " + Number(f.s.pPrec).toFixed(2);
+      if (it) f.pv.textContent = "L. " + it.mostrado.toFixed(2);
+      else f.pv.textContent = "L. " + T(Number(f.s.pPrec)).totProd.toFixed(2);
     });
     return rp;
   }
