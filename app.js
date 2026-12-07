@@ -5774,7 +5774,7 @@ function llvGuiaAndroid() {
 
       function pintar() {
         const c = buscar();
-        bt.textContent = c ? "✓" : "+";
+        bt.textContent = c ? "✓" : "+"; bt.style.display = c ? "none" : ""; const vm = row.querySelector(".sug-mini"); if (vm) vm.remove();
         bt.classList.toggle("on", !!c);
         opts.innerHTML = "";
         if (!c) return;
@@ -5787,6 +5787,14 @@ function llvGuiaAndroid() {
         ma.onclick = e => { e.stopPropagation(); c.qty++; nq.textContent = c.qty; recalcularModalPlato(); };
         q.appendChild(mi); q.appendChild(nq); q.appendChild(ma);
         opts.appendChild(q);
+        const mini = document.createElement("div"); mini.className = "sug-mini";
+        const m1 = document.createElement("button"); m1.type = "button"; m1.textContent = "−";
+        const mn = document.createElement("span"); mn.textContent = c.qty;
+        const m2 = document.createElement("button"); m2.type = "button"; m2.textContent = "+";
+        m1.onclick = e => { e.stopPropagation(); if (c.qty > 1) { c.qty--; mn.textContent = c.qty; nq.textContent = c.qty; } else { combos.splice(combos.indexOf(c), 1); pintar(); } recalcularModalPlato(); };
+        m2.onclick = e => { e.stopPropagation(); c.qty++; mn.textContent = c.qty; nq.textContent = c.qty; recalcularModalPlato(); };
+        mini.onclick = e => e.stopPropagation();
+        mini.appendChild(m1); mini.appendChild(mn); mini.appendChild(m2); row.appendChild(mini);
         c.grupos.forEach((g, gi) => {
           const gc = document.createElement("div");
           gc.className = "sug-og";

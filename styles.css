@@ -3366,3 +3366,10 @@ html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz):not(#zzzz) #dishSu
 html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz):not(#zzzz) #dishSugs .comp-fila::after,html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz):not(#zzzz) #dishComp .comp-fila::after{content:none!important;display:none!important}
 html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz):not(#zzzz) #dishSugs>.comp-fila~*:not(.sug-row),html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz):not(#zzzz) #dishComp>.comp-fila~*:not(.sug-row){display:none!important}
 /* /LLV-DISH-SUG8 */
+
+/* LLV-SUG-MINI: boton - 1 + dentro de la tarjeta */
+#dishSugs .sug-mini{display:inline-flex!important;align-items:center;justify-content:space-between;gap:2px;height:38px;min-width:104px;padding:0 4px;border-radius:20px;background:var(--nm-bg,#E8EAF6);box-shadow:var(--nm-inset,inset 2px 2px 5px rgba(0,0,0,.12));margin:0 auto}
+#dishSugs .sug-mini button{width:30px;height:30px;border:none;border-radius:50%;background:linear-gradient(150deg,#8B5CF6,#6D28D9);color:#fff;font-size:20px;font-weight:800;line-height:1;padding:0;cursor:pointer}
+#dishSugs .sug-mini span{min-width:22px;text-align:center;font-weight:800;color:#4C1D95}
+#dishSugs .sug-opts .sug-qty{display:none!important}
+/* /LLV-SUG-MINI */
