@@ -3391,3 +3391,21 @@ html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz):not(#zzzz) #dishSu
 }
 html.dark #dishSugs .sug-mini span,html.dark #dishComp .sug-mini span,body.dark #dishSugs .sug-mini span,body.dark #dishComp .sug-mini span,[data-theme="dark"] #dishSugs .sug-mini span,[data-theme="dark"] #dishComp .sug-mini span{color:#F5F3FF!important;font-size:17px}
 /* /LLV-MINI-DARK */
+
+/* LLV-SIN-ANIM-TOQUE: sin animaciones al pulsar */
+html:not(.zz) .btn:active, html:not(.zz) .btn-huge:active, html:not(.zz) .service-bottom-bar .btn:active,
+html:not(.zz) .circle-btn:active, html:not(.zz) .header-actions .circle-btn:active,
+html:not(.zz) .cat-big:active, html:not(.zz) .cat-chip:active, html:not(.zz) .product-row-card:active,
+html:not(.zz) .rest-card-big:active, html:not(.zz) .rest-card-grid:active, html:not(.zz) .hero-slider-wrap:active,
+html:not(.zz) .sug-row:active, html:not(.zz) .nav-item:active, html:not(.zz) .nav-item:active .nav-icon,
+html:not(.zz) .btn-plus-abs:active, html:not(.zz) .map-float-btn:active, html:not(.zz) #colUbi:active,
+html:not(.zz) .perfil-dir:active, html:not(.zz) .perfil-mini:active, html:not(.zz) .el-ok:active,
+html:not(.zz) .el-no:active, html:not(.zz) .llv-alert-btn:active, html:not(.zz) .btn-recargar:active svg {
+  transform: none !important;
+  animation: none !important;
+  transition: none !important;
+  filter: none !important;
+  opacity: .85;
+}
+html:not(.zz) .hero-slider-wrap:hover .hero-bg-img { transform: none !important; }
+/* /LLV-SIN-ANIM-TOQUE */
