@@ -5545,7 +5545,7 @@ function llvGuiaAndroid() {
   function totales() {
     const mainSub = (currentDishBasePrice + currentDishExtra) * currentDishQty;
     let raw = mainSub, ext = extrasMain();
-    combos.forEach(c => { raw += unit(c) * c.qty; ext += extraDe(c) * c.qty; });
+    combos.forEach(c => { raw += unit(c) * c.qty; ext += unit(c) * c.qty; });
     const f = T(raw, ext);
     return { mainSub: mainSub, raw: raw, ext: ext, sub: f.sub, t: f.t, totProd: f.totProd, total: f.totProd + f.t.envio };
   }
@@ -5564,7 +5564,7 @@ function llvGuiaAndroid() {
     const items = [{ raw: mainSub, c: null, solo: mainT, mostrado: mainT }];
     let acc = mainSub, accE = mainE, prev = mainT;
     combos.forEach(c => {
-      const raw = unit(c) * c.qty, e = extraDe(c) * c.qty;
+      const raw = unit(c) * c.qty, e = raw;
       acc += raw; accE += e;
       const t = T(acc, accE).totProd;
       items.push({ raw: raw, c: c, solo: T(raw, e).totProd, mostrado: r2(t - prev) });
