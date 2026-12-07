@@ -3379,3 +3379,8 @@ html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz):not(#zzzz) #dishSu
 #dishComp .sug-mini button{width:30px;height:30px;border:none;border-radius:50%;background:linear-gradient(150deg,#8B5CF6,#6D28D9);color:#fff;font-size:20px;font-weight:800;line-height:1;padding:0;cursor:pointer}
 #dishComp .sug-mini span{min-width:22px;text-align:center;font-weight:800;color:#4C1D95}
 /* /LLV-COMP-MINI */
+
+/* LLV-CHECK-BADGE: insignia de seleccionado en la esquina */
+#dishComp .sug-row,#dishSugs .sug-row{position:relative}
+#dishComp .sug-row.sel::after,#dishSugs .sug-row:has(.sug-mini)::after{content:"✓";position:absolute;top:8px;right:8px;width:22px;height:22px;border-radius:50%;background:linear-gradient(150deg,#34D399,#10B981 55%,#047857);color:#fff;font-size:13px;font-weight:900;line-height:22px;text-align:center;box-shadow:0 2px 6px rgba(4,120,87,.45);pointer-events:none;z-index:2}
+/* /LLV-CHECK-BADGE */
