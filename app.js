@@ -5583,8 +5583,8 @@ function llvGuiaAndroid() {
     const rp = repartir();
     filas.forEach(f => {
       const it = rp.items.find(x => x.c && x.c.s.pNom === f.s.pNom);
-      if (it) f.pv.innerHTML = htmlPrecio(it.solo, it.mostrado);
-      else f.pv.textContent = "L. " + T(Number(f.s.pPrec)).totProd.toFixed(2);
+      if (false) f.pv.innerHTML = htmlPrecio(it.solo, it.mostrado);
+      else f.pv.textContent = "L. " + Number(f.s.pPrec).toFixed(2);
     });
     return rp;
   }
@@ -5706,6 +5706,27 @@ function llvGuiaAndroid() {
     return r;
   };
 
+  function ordenarSug(items, d) {
+    const N = x => String(x == null ? "" : x).normalize("NFD").toLowerCase().replace(/[^a-z0-9 ]/g, "");
+    const cat = t => /hamburg|burger|stacker|whopper/.test(t) ? "hamb" : /pizza/.test(t) ? "pizza" : /pollo|alitas|tender|nugget/.test(t) ? "pollo" : /taco|burrito|baleada|pupusa|nacho/.test(t) ? "taco" : /helado|postre|pastel|malteada|frappe|crepa/.test(t) ? "dulce" : /cafe|desayuno|huevo|panqueque/.test(t) ? "cafe" : "gen";
+    const AF = {
+      hamb: /papa|aros|cebolla|nugget|alita|fries|onion|malteada|helado|refresco|bebida|soda/,
+      pizza: /alita|palito|pan de ajo|twist|cheese|stick|postre|brownie|helado|canela|cinnamon/,
+      pollo: /papa|aros|cebolla|ensalada|pure|arroz|tajada|pan|slaw|frijol/,
+      taco: /nacho|quesadilla|guacamole|churro|queso|arroz|frijol/,
+      dulce: /cafe|helado|malteada|frappe|galleta|brownie/,
+      cafe: /pan|pastel|croissant|galleta|jugo|fruta|tostada/,
+      gen: /papa|aros|ensalada|postre|helado|alita|nacho/
+    };
+    const dc = cat(N(d.plato));
+    const re = AF[dc] || AF.gen;
+    return items.map((p, i) => {
+      const nm = N(p.pNom), ds = N(p.pDesc);
+      let sc = (re.test(nm) ? 3 : 0) + (re.test(ds) ? 1 : 0) + (p.pImg ? 0.5 : 0) - (Number(p.pPrec) || 0) / 1000;
+      if (dc !== "gen" && cat(nm) === dc) sc -= 4;
+      return { p: p, i: i, s: sc };
+    }).sort((a, b) => b.s - a.s || a.i - b.i).map(x => x.p);
+  }
   cargarSugerenciasPlato = async function (token) {
     const d = currentDishData;
     let items = todosLosProductosCache.filter(p => p.rId === d.rId).map(p => ({ pNom: p.pNom, pDesc: p.pDesc || "", pPrec: Number(p.pPrec) || 0, pImg: p.pImg || "", pOps: p.pOps || "" }));
@@ -5721,7 +5742,7 @@ function llvGuiaAndroid() {
     }
     if (token !== dishToken) return;
     const vistos = {};
-    const lista = items.filter(p => {
+    const lista = ordenarSug(items, d).filter(p => {
       if (!p.pNom || p.pComp || p.pNom === d.plato || p.pPrec <= 0 || vistos[p.pNom]) return false;
       vistos[p.pNom] = true;
       return true;
