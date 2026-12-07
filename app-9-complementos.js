@@ -154,3 +154,23 @@
   try { new MutationObserver(function () { if (!raf) raf = requestAnimationFrame(function () { raf = 0; limpiar(); }); }).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
 })();
 /* /LLV-SUG-LIMPIA */
+
+/* LLV-SUG-REINTENTO: reintenta "Otras personas lo combinaron con" si tarda en cargar */
+(function () {
+  try {
+    var _cs = cargarSugerenciasPlato;
+    cargarSugerenciasPlato = async function (token) {
+      var r = await _cs.apply(this, arguments);
+      [1500, 3500, 6000, 9000, 13000].forEach(function (t) {
+        setTimeout(function () {
+          try {
+            var md = document.getElementById("modalPlatoPro");
+            if (md && !md.classList.contains("hidden") && !document.getElementById("dishSugs") && token === dishToken) _cs(token);
+          } catch (e) {}
+        }, t);
+      });
+      return r;
+    };
+  } catch (e) {}
+})();
+/* /LLV-SUG-REINTENTO */
