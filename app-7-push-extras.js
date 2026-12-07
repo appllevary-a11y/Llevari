@@ -447,7 +447,7 @@ function llvGuiaAndroid() {
   cargarSugerenciasPlato = async function (token) {
     const d = currentDishData;
     let items = todosLosProductosCache.filter(p => p.rId === d.rId).map(p => ({ pNom: p.pNom, pDesc: p.pDesc || "", pPrec: Number(p.pPrec) || 0, pImg: p.pImg || "", pOps: p.pOps || "" }));
-    if (true) {
+    if (!items.length) {
       try {
         const snap = await window.llvProdsCache(d.rId);
         items = [];
