@@ -23,7 +23,7 @@
       if (!Array.isArray(todosLosProductosCache)) return;
       for (var i = 0; i < todosLosProductosCache.length; i++) {
         if (todosLosProductosCache[i] && todosLosProductosCache[i].pComp) {
-          todosLosProductosCache = todosLosProductosCache.filter(function (p) { return !(p && p.pComp); });
+          window.llvComps = window.llvComps || {}; var _g = {}; todosLosProductosCache.forEach(function (p) { if (p && p.pComp && p.rId) (_g[p.rId] = _g[p.rId] || []).push(p); }); for (var _k in _g) window.llvComps[_k] = _g[_k]; todosLosProductosCache = todosLosProductosCache.filter(function (p) { return !(p && p.pComp); });
           return;
         }
       }
@@ -50,10 +50,11 @@
   try { new MutationObserver(function () { if (!raf) raf = requestAnimationFrame(function () { raf = 0; ocultarMenu(); }); }).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
 
   /* seccion "Algo para tomar" dentro del platillo */
+  function prodsRapido(rId) { var l = window.llvComps && window.llvComps[rId]; if (l && l.length) return Promise.resolve({ forEach: function (cb) { l.forEach(function (p) { cb({ data: function () { return { complemento: true, nombre: p.pNom, descripcion: p.pDesc || "", precio: p.pPrec, imagenUrl: p.pImg || "" }; } }); }); } }); return prods(rId); }
   function seccion() {
     var d = currentDishData, cont = document.getElementById("modalDishOptions"), md = document.getElementById("modalPlatoPro");
     if (!d || !d.rId || !cont || !md || md.classList.contains("hidden") || document.getElementById("dishComp")) return;
-    prods(d.rId).then(function (snap) {
+    prodsRapido(d.rId).then(function (snap) {
       var cd = currentDishData;
       if (!cd || cd.rId !== d.rId || cd.plato !== d.plato || document.getElementById("dishComp")) return;
       var items = [], propio = false;
