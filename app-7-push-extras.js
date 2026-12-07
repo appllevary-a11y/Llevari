@@ -418,6 +418,11 @@ function llvGuiaAndroid() {
     return r;
   };
 
+  function rotarSug(l) {
+    const t = l.slice(0, 6), r = l.slice(6);
+    for (let i = t.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const x = t[i]; t[i] = t[j]; t[j] = x; }
+    return t.concat(r);
+  }
   function ordenarSug(items, d) {
     const N = x => String(x == null ? "" : x).normalize("NFD").toLowerCase().replace(/[^a-z0-9 ]/g, "");
     const cat = t => /hamburg|burger|stacker|whopper/.test(t) ? "hamb" : /pizza/.test(t) ? "pizza" : /pollo|alitas|tender|nugget/.test(t) ? "pollo" : /taco|burrito|baleada|pupusa|nacho/.test(t) ? "taco" : /helado|postre|pastel|malteada|frappe|crepa/.test(t) ? "dulce" : /cafe|desayuno|huevo|panqueque/.test(t) ? "cafe" : "gen";
@@ -432,17 +437,17 @@ function llvGuiaAndroid() {
     };
     const dc = cat(N(d.plato));
     const re = AF[dc] || AF.gen;
-    return items.map((p, i) => {
+    return rotarSug(items.map((p, i) => {
       const nm = N(p.pNom), ds = N(p.pDesc);
       let sc = (re.test(nm) ? 3 : 0) + (re.test(ds) ? 1 : 0) + (p.pImg ? 0.5 : 0) - (Number(p.pPrec) || 0) / 1000;
       if (dc !== "gen" && cat(nm) === dc) sc -= 4;
       return { p: p, i: i, s: sc };
-    }).sort((a, b) => b.s - a.s || a.i - b.i).map(x => x.p);
+    }).sort((a, b) => b.s - a.s || a.i - b.i).map(x => x.p));
   }
   cargarSugerenciasPlato = async function (token) {
     const d = currentDishData;
     let items = todosLosProductosCache.filter(p => p.rId === d.rId).map(p => ({ pNom: p.pNom, pDesc: p.pDesc || "", pPrec: Number(p.pPrec) || 0, pImg: p.pImg || "", pOps: p.pOps || "" }));
-    if (items.length < 2) {
+    if (true) {
       try {
         const snap = await window.llvProdsCache(d.rId);
         items = [];
