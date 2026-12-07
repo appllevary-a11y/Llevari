@@ -83,6 +83,6 @@
       }).catch(function () { hecho = false; });
     } catch (e) { hecho = false; }
   }
-  [300, 1200, 3000, 6000].forEach(function (t) { setTimeout(precargar, t); });
+  /* precarga desactivada: los productos se piden al abrir el local */
 })();
 /* /LLV-PRECARGA */
