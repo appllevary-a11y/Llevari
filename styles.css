@@ -3409,3 +3409,18 @@ html:not(.zz) .el-no:active, html:not(.zz) .llv-alert-btn:active, html:not(.zz) 
 }
 html:not(.zz) .hero-slider-wrap:hover .hero-bg-img { transform: none !important; }
 /* /LLV-SIN-ANIM-TOQUE */
+
+/* LLV-OPCIONES-COMPACTAS */
+.option-group-card { display: flex !important; flex-wrap: wrap !important; gap: 8px !important; padding: 12px !important; margin: 10px 0 !important; border-radius: 18px !important; box-shadow: none !important; }
+.option-group-card > * { box-sizing: border-box; }
+.option-group-card .opt-head { flex: 1 1 100% !important; margin: 0 !important; }
+.option-group-card .opt-head h4 { font-size: 13px !important; letter-spacing: .04em; }
+.option-group-card .opt-badge { font-size: 10px !important; padding: 3px 9px !important; box-shadow: none !important; }
+.option-group-card .opt-sub { flex: 1 1 100% !important; font-size: 11.5px !important; margin: -4px 0 2px !important; }
+.option-group-card .option-row { flex: 1 1 auto !important; display: flex !important; align-items: center !important; justify-content: center !important; gap: 6px !important; min-height: 40px !important; padding: 8px 12px !important; margin: 0 !important; border-radius: 14px !important; border: 1.5px solid rgba(124,58,237,.18) !important; box-shadow: none !important; background: transparent !important; }
+.option-group-card .option-row .opt-radio { display: none !important; }
+.option-group-card .option-row .opt-name { flex: 0 1 auto !important; font-size: 13.5px !important; }
+.option-group-card .option-row .opt-price { font-size: 11.5px !important; padding: 0 !important; background: none !important; color: #EA580C !important; }
+.option-group-card .option-row.sel { border-color: #7C3AED !important; background: rgba(124,58,237,.12) !important; }
+.option-group-card .option-row.sel .opt-name { color: #5B21B6 !important; font-weight: 800 !important; }
+/* /LLV-OPCIONES-COMPACTAS */
