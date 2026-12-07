@@ -75,10 +75,10 @@
     try {
       if (typeof db === "undefined" || !window.llvProdsCache) return;
       hecho = true;
-      db.collection("restaurantes").limit(30).get().then(function (s) {
+      db.collection("restaurantes").limit(12).get().then(function (s) {
         var i = 0;
         s.forEach(function (d) {
-          setTimeout(function () { try { window.llvProdsCache(d.id).catch(function () {}); } catch (e) {} }, 120 * i++);
+          setTimeout(function () { try { window.llvProdsCache(d.id).catch(function () {}); } catch (e) {} }, 300 * i++);
         });
       }).catch(function () { hecho = false; });
     } catch (e) { hecho = false; }

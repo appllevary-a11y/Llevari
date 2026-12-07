@@ -101,7 +101,7 @@
   try {
     var _mp = mostrarPlatoPro;
     mostrarPlatoPro = function () {
-      SEL = {}; window.llvQ = {}; try { prods(arguments[0]); } catch (e) {} var r = _mp.apply(this, arguments);
+      SEL = {}; window.llvQ = {}; try { var _rid = arguments[0]; if (_rid && typeof _rid === "object") _rid = _rid.rId; prods(_rid); } catch (e) {} var r = _mp.apply(this, arguments);
       [0, 80, 150, 300, 600, 1000, 1500, 3200, 4500, 6000, 8000, 11000, 14000].forEach(function (t) { setTimeout(seccion, t); });
       return r;
     };

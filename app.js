@@ -7706,10 +7706,10 @@ window.llvVerNotif = function (n) {
     try {
       if (typeof db === "undefined" || !window.llvProdsCache) return;
       hecho = true;
-      db.collection("restaurantes").limit(30).get().then(function (s) {
+      db.collection("restaurantes").limit(12).get().then(function (s) {
         var i = 0;
         s.forEach(function (d) {
-          setTimeout(function () { try { window.llvProdsCache(d.id).catch(function () {}); } catch (e) {} }, 120 * i++);
+          setTimeout(function () { try { window.llvProdsCache(d.id).catch(function () {}); } catch (e) {} }, 300 * i++);
         });
       }).catch(function () { hecho = false; });
     } catch (e) { hecho = false; }
@@ -7820,7 +7820,7 @@ window.llvVerNotif = function (n) {
   try {
     var _mp = mostrarPlatoPro;
     mostrarPlatoPro = function () {
-      SEL = {}; window.llvQ = {}; try { prods(arguments[0]); } catch (e) {} var r = _mp.apply(this, arguments);
+      SEL = {}; window.llvQ = {}; try { var _rid = arguments[0]; if (_rid && typeof _rid === "object") _rid = _rid.rId; prods(_rid); } catch (e) {} var r = _mp.apply(this, arguments);
       [0, 80, 150, 300, 600, 1000, 1500, 3200, 4500, 6000, 8000, 11000, 14000].forEach(function (t) { setTimeout(seccion, t); });
       return r;
     };
