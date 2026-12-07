@@ -102,7 +102,7 @@
     var _mp = mostrarPlatoPro;
     mostrarPlatoPro = function () {
       SEL = {}; window.llvQ = {}; var r = _mp.apply(this, arguments);
-      [80, 600, 1500, 3200].forEach(function (t) { setTimeout(seccion, t); });
+      [80, 600, 1500, 3200, 4500, 6000, 8000, 11000, 14000].forEach(function (t) { setTimeout(seccion, t); });
       return r;
     };
   } catch (e) {}
