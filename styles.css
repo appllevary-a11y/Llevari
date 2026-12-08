@@ -3480,3 +3480,10 @@ html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz):not(#zzzz):not(#zz
 /* LLV-DESLIZA */ .llv-desliza{position:absolute;right:20px;padding:4px 12px;border-radius:14px;font-size:12px;font-weight:800;letter-spacing:.3px;color:#fff;background:linear-gradient(135deg,#FF8A00,#FF3D81);box-shadow:0 0 10px rgba(255,90,60,.75),0 0 20px rgba(255,61,129,.45);pointer-events:none;z-index:6;animation:llvDesl 1.2s ease-in-out infinite;transition:opacity .3s} .llv-desliza.llv-off{opacity:0} @keyframes llvDesl{0%,100%{transform:translateX(-6px)}50%{transform:translateX(0)}}
 /* LLV-FLECHA */ .llv-flecha{position:fixed;right:12px;width:38px;height:38px;border-radius:50%;border:2px solid rgba(255,255,255,.85);padding:0;display:none;align-items:center;justify-content:center;background:linear-gradient(135deg,#FF8A00,#FF3D81);box-shadow:0 0 6px rgba(255,90,60,.9),0 0 16px rgba(255,61,129,.7),0 6px 14px rgba(0,0,0,.35);z-index:2147483000;cursor:pointer;-webkit-tap-highlight-color:transparent;animation:llvFl 1.1s ease-in-out infinite} @keyframes llvFl{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
 
+
+/* LLV-FONDO-ANIM */
+html:not(#z):not(#zz):not(#zzz):not(#zzzz):not(#zzzzz):not(#zzzzzz) #layoutAnimacion {
+  background: radial-gradient(circle at 50% 40%, #1E3A5F, #0F172A 70%) !important;
+}
+html:not(#z):not(#zz):not(#zzz):not(#zzzz):not(#zzzzz):not(#zzzzzz) #layoutAnimacion h1, html:not(#z):not(#zz):not(#zzz):not(#zzzz):not(#zzzzz):not(#zzzzzz) #layoutAnimacion h2, html:not(#z):not(#zz):not(#zzz):not(#zzzz):not(#zzzzz):not(#zzzzzz) #layoutAnimacion h3 { color: #FFFFFF !important; }
+html:not(#z):not(#zz):not(#zzz):not(#zzzz):not(#zzzzz):not(#zzzzzz) #layoutAnimacion p { color: #CBD5E1 !important; }
