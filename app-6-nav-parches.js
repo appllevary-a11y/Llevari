@@ -98,6 +98,7 @@
     if (vis("layoutSeguimiento")) L.push({ id: "seg", cerrar: cerrarSeguimiento });
     if (vis("modalPlatoPro")) L.push({ id: "plato", cerrar: () => clic("btnCloseModalPlato") });
     if (vis("modalSelectorUbicaciones")) L.push({ id: "ubis", cerrar: () => clic("btnModalCerrarUbi") });
+    const np = $("llvNotifPanel"); if (np && !np.classList.contains("hidden")) L.push({ id: "notifs", cerrar: () => np.classList.add("hidden") });
     const aj = $("modalAjustes");
     if (aj && !aj.classList.contains("hidden")) {
       L.push({ id: "ajustes", cerrar: () => aj.classList.add("hidden") });
