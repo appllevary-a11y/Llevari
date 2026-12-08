@@ -128,34 +128,28 @@
   function agendar() { if (tSync) return; tSync = setTimeout(() => { tSync = null; sync(); }, 0); }
 
   function sync() {
-    const L = capas();
-    const ids = L.map(x => x.id);
+    /* LLV-ATRAS-V2 */
+    const ids = capas().map(x => x.id);
     if (ids.indexOf("seg") >= 0 && idsPrev.indexOf("seg") < 0) V.tabAntesSeg = tabIdx();
     idsPrev = ids;
-    if (esperando) return;
-    const n = L.length;
-    if (n > histDepth) {
-      for (let i = histDepth; i < n; i++) history.pushState({ llv: i + 1 }, "");
-      histDepth = n;
-    } else if (n < histDepth) {
-      const k = histDepth - n;
-      esperando = true;
-      histDepth = n;
-      history.go(-k);
-      setTimeout(() => { if (esperando) { esperando = false; sync(); } }, 700);
-    }
   }
 
-  window.addEventListener("popstate", e => {
-    const d = (e.state && typeof e.state.llv === "number") ? e.state.llv : 0;
-    if (esperando) { esperando = false; histDepth = d; agendar(); return; }
+  function reservar(e) {
+    if (!e.isTrusted) return;
+    esperando = false;
+    let d = (history.state && history.state.llv) || 0;
+    while (d < 12) history.pushState({ llv: ++d }, "");
     histDepth = d;
-    let veces = capas().length - d;
-    while (veces-- > 0) {
-      const L = capas();
-      if (!L.length) break;
-      cerrarCapa(L[L.length - 1]);
-    }
+  }
+  window.addEventListener("click", reservar, true);
+  window.addEventListener("touchend", reservar, true);
+
+  window.addEventListener("popstate", e => {
+    histDepth = (e.state && e.state.llv) || 0;
+    if (esperando) { esperando = false; return; }
+    const L = capas();
+    if (L.length) cerrarCapa(L[L.length - 1]);
+    else if (histDepth > 0) { esperando = true; history.go(-histDepth); }
     agendar();
   });
 
