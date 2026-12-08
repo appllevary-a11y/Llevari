@@ -73,6 +73,10 @@
     });
   }
   function agregar(i) {
+    /* LLV-SIN-VISTA */
+    if (i.closest('#layoutAnimacion, [id*="oader"], [class*="loader"], [id*="plash"], [class*="splash"]')) return;
+    var s = i.getAttribute("src") || "";
+    if (!/^(https?|data):/.test(s) && /logo/i.test(s)) return;
     if (i.dataset.llvv || i.closest("#llvVista") || i.closest(".hero-slider-wrap")) return;
     var padre = i.closest(".sug-row") || i.closest(".product-row-card") || i.parentElement; if (!padre) return;
     i.dataset.llvv = "1";
