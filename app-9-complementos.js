@@ -180,6 +180,18 @@
 /* LLV-RECIENTES */
 (function () {
   var K = "llvRecientes";
+  function fotoDe(id) {
+    return restaurantesRapido().then(function (s) {
+      var d = s.docs.find(function (x) { return x.id === id; });
+      var x = d ? d.data() : {};
+      var ks = Object.keys(x).filter(function (k) {
+        return /imagen|foto|portada|banner|img|logo/i.test(k) &&
+          typeof x[k] === "string" && x[k].length > 10;
+      });
+      ks.sort(function (a, b) { return /logo/i.test(a) - /logo/i.test(b); });
+      return ks.length ? formatearImagen(x[ks[0]]) : "";
+    }).catch(function () { return ""; });
+  }
   function leer() {
     try { return JSON.parse(localStorage.getItem(K)) || []; }
     catch (e) { return []; }
@@ -200,15 +212,15 @@
     box.id = K;
     box.appendChild(el("b", "font-size:15px", "Vistos hace poco"));
     var fila = el("div", "display:flex;gap:12px;overflow-x:auto;padding:10px 0 4px");
-    L.forEach(function (a) {
-      var b = el("div", "flex:0 0 72px;text-align:center;cursor:pointer");
+    L.slice(0, 4).forEach(function (a) {
+      var b = el("div", "flex:0 0 calc(25% - 9px);min-width:0;text-align:center;cursor:pointer");
       var aro = el("div", "width:68px;height:68px;margin:0 auto;padding:3px;box-sizing:border-box;border-radius:50%;background:linear-gradient(45deg,#F97316,#7C3AED)");
       var foto = el("div", "width:100%;height:100%;border-radius:50%;border:2px solid #fff;box-sizing:border-box;overflow:hidden;background:#eee;display:flex;align-items:center;justify-content:center;font-size:24px", "🍽️");
-      if (a[4]) {
+      fotoDe(a[0]).then(function (src) { if (src) {
         var im = el("img", "width:100%;height:100%;object-fit:cover");
         im.onload = function () { foto.textContent = ""; foto.appendChild(im); };
-        im.src = a[4];
-      }
+        im.src = src;
+      } });
       aro.appendChild(foto);
       b.appendChild(aro);
       b.appendChild(el("div", "font-size:11px;font-weight:700;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis", a[1]));
@@ -225,9 +237,9 @@
     var ahora = document.getElementById("listMenuPlatos");
     if (ahora && ahora !== antes) {
       var img = logo && logo.length < 150000 ? logo : "";
-      var L = leer().filter(function (a) { return a[0] !== id; });
-      L.unshift([id, nom, lat, lon, img]);
-      try { localStorage.setItem(K, JSON.stringify(L.slice(0, 10))); } catch (e) {}
+      var L = leer();
+      if (!L.some(function (a) { return a[0] === id; })) L.unshift([id, nom, lat, lon, img]);
+      try { localStorage.setItem(K, JSON.stringify(L.slice(0, 4))); } catch (e) {}
     }
     return r;
   };
