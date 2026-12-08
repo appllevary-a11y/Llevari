@@ -1,36 +1,45 @@
 
-/* LLV-DESLIZA: pista "Desliza" en las filas que se deslizan de lado (v2) */
+/* LLV-DESLIZA: pista "Desliza" sobre las filas que se deslizan (v3, a nivel de pagina) */
 (function () {
-  var raf = 0;
-  function pista(fila) {
-    var p = fila.parentElement; if (p == null) return;
-    var h = p.querySelector(".llv-desliza");
-    var sobra = fila.clientWidth > 0 && fila.scrollWidth > fila.clientWidth + 8;
-    if (sobra === false || fila.dataset.llvVisto === "1") { if (h) h.remove(); return; }
+  function crear(fila) {
+    var e = document.createElement("div");
+    e.className = "llv-desliza";
+    e.textContent = "Desliza ›";
+    e.style.position = "fixed";
+    e.style.right = "16px";
+    e.style.left = "auto";
+    e.style.zIndex = "2147483000";
+    e._f = fila;
+    document.body.appendChild(e);
+    return e;
+  }
+  function una(fila) {
+    var r = fila.getBoundingClientRect();
+    var e = fila._llvHint;
+    var sobra = fila.clientWidth > 0 && fila.scrollWidth > fila.clientWidth + 8 && fila.dataset.llvVisto !== "1";
+    var visible = r.height > 0 && r.top > 100 && r.top < window.innerHeight - 220;
+    if (sobra === false || visible === false) { if (e) e.style.display = "none"; return; }
     if (fila.dataset.llvEsc == null) {
       fila.dataset.llvEsc = "1";
       fila.addEventListener("scroll", function () {
         if (fila.scrollLeft < 12) return;
         fila.dataset.llvVisto = "1";
-        var x = p.querySelector(".llv-desliza");
-        if (x) { x.classList.add("llv-off"); setTimeout(function () { if (x.parentNode) x.remove(); }, 300); }
+        if (fila._llvHint) { fila._llvHint.remove(); fila._llvHint = null; }
       }, { passive: true });
     }
-    if (h == null) {
-      if (getComputedStyle(p).position === "static") p.style.position = "relative";
-      h = document.createElement("div"); h.className = "llv-desliza"; h.textContent = "Desliza ›";
-      p.appendChild(h);
-    }
-    h.style.top = (fila.offsetTop + 2) + "px";
+    if (e == null || e.isConnected === false) { e = crear(fila); fila._llvHint = e; }
+    e.style.display = "";
+    e.style.top = Math.max(110, r.top - 34) + "px";
   }
   function revisar() {
-    raf = 0;
-    document.querySelectorAll(".comp-fila").forEach(pista);
+    document.querySelectorAll(".llv-desliza").forEach(function (e) {
+      if (e.parentElement !== document.body || e._f == null || e._f.isConnected === false) e.remove();
+    });
+    document.querySelectorAll(".comp-fila").forEach(una);
   }
-  function pedir() { if (raf === 0) raf = requestAnimationFrame(revisar); }
-  try { new MutationObserver(pedir).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] }); } catch (e) {}
-  window.addEventListener("resize", pedir);
-  setInterval(pedir, 800);
-  setTimeout(pedir, 800);
+  setInterval(revisar, 400);
+  document.addEventListener("scroll", revisar, true);
+  window.addEventListener("resize", revisar);
+  setTimeout(revisar, 600);
 })();
 /* /LLV-DESLIZA */
