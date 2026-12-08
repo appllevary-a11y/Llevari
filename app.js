@@ -7996,7 +7996,7 @@ window.llvVerNotif = function (n) {
 
   /* ---- boton en las imagenes ---- */
   var lista = [], raf = 0;
-  var ICONO = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>';
+  var ICONO = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
   function grande(i) { return i.src && !i.classList.contains("hidden") && i.offsetWidth >= 70 && i.offsetHeight >= 70; }
   function sincronizar() {
     lista = lista.filter(function (p) {
@@ -8012,7 +8012,7 @@ window.llvVerNotif = function (n) {
     if (getComputedStyle(padre).position === "static") padre.style.position = "relative";
     var b = document.createElement("button");
     b.type = "button"; b.className = "llvv-btn"; b._i = i; b.setAttribute("aria-label", "Ver imagen"); b.innerHTML = ICONO;
-    b.style.cssText = "position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;border:0;padding:0;background:rgba(15,10,30,.55);display:none;align-items:center;justify-content:center;z-index:5;cursor:pointer;-webkit-tap-highlight-color:transparent";
+    b.style.cssText = "position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:12px;border:1px solid rgba(255,255,255,.35);padding:0;background:rgba(20,12,40,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 2px 8px rgba(0,0,0,.3);display:none;align-items:center;justify-content:center;z-index:5;cursor:pointer;-webkit-tap-highlight-color:transparent";
     ["click", "touchstart", "touchend", "pointerdown", "pointerup", "mousedown", "mouseup"].forEach(function (ev) {
       b.addEventListener(ev, function (e) { e.stopPropagation(); if (ev === "click") { e.preventDefault(); abrir(i.currentSrc || i.src); } }, ev === "touchstart" ? { passive: true } : false);
     });
