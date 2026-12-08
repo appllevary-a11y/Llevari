@@ -1506,7 +1506,7 @@ function llvGuiaAndroid() {
 (function () {
   const RD = {};
   let tCam = null;
-  window.llvLocalesCambiaron = function () { clearTimeout(tCam); tCam = setTimeout(function () { try { sincronizar(); } catch (e) {} if (window.llvRefrescarUI) window.llvRefrescarUI(); }, 600); };
+  window.llvLocalesCambiaron = function () { clearTimeout(tCam); tCam = setTimeout(function () { try { sincronizar(); } catch (e) {} }, 600); };
   const norm = s => String(s || "").trim().toLowerCase();
 
   function poblar(snap, parcial) {
