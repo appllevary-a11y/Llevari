@@ -3468,3 +3468,8 @@ html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz):not(#zzzz):not(#zz
 html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz):not(#zzzz):not(#zzzzz):not(#zzzzzz):not(#zzzzzzz) #searchRow{border-radius:28px!important;background:var(--nm-bg,#E8ECF4)!important;box-shadow:var(--nm-inset,inset 4px 4px 9px rgba(0,0,0,.28),inset -3px -3px 8px rgba(255,255,255,.05))!important;border:0!important}
 html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz):not(#zzzz):not(#zzzzz):not(#zzzzzz):not(#zzzzzzz) #searchRow .search-icon-badge{background:linear-gradient(135deg,#FFB020,#FF4F00)!important;box-shadow:0 4px 12px rgba(255,79,0,.4)!important}
 /* /LLV-HEADER-APP */
+
+/* LLV-SALUDO-FIX */
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz):not(#zzzz):not(#zzzzz):not(#zzzzzz):not(#zzzzzzz):not(#zzzzzzzz) #colUbi{flex:1 1 auto!important;min-width:0!important}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz):not(#zzzz):not(#zzzzz):not(#zzzzzz):not(#zzzzzzz):not(#zzzzzzzz) #colUbi .saludo-text{display:inline-block!important;max-width:100%!important;padding:2px 8px 4px 0!important;line-height:1.25!important;white-space:normal!important;overflow:visible!important;transition:opacity .25s ease!important}
+/* /LLV-SALUDO-FIX */
