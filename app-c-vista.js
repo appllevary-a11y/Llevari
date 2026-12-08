@@ -2,12 +2,12 @@
 (function () {
   var histOn = false, ov = null, im = null;
   window.llvAbrirVista = function (s) { abrir(s); };
+  window.llvCerrarVista = function () { limpiar(); };
   var S = 1, TX = 0, TY = 0, mode = "", d0 = 0, s0 = 1, px = 0, py = 0, mov = 0, lastTap = 0, tapT = 0;
   function aplicar() { if (im) im.style.transform = "translate(" + TX + "px," + TY + "px) scale(" + S + ")"; }
   function reset() { S = 1; TX = 0; TY = 0; aplicar(); }
   function limpiar() { clearTimeout(tapT); if (ov) { ov.remove(); ov = null; im = null; } }
   function cerrar() { if (!ov) return; limpiar(); if (histOn) { histOn = false; try { history.back(); } catch (e) {} } }
-  window.addEventListener("popstate", function () { if (ov) { histOn = false; limpiar(); } });
   function dist(a, b) { return Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY); }
   function abrir(src) {
     if (!src || ov) return;
@@ -59,7 +59,6 @@
     }, { passive: false });
     ov.appendChild(im); ov.appendChild(x);
     document.body.appendChild(ov);
-    try { history.pushState({ llvVista: 1 }, ""); histOn = true; } catch (e) {}
   }
 
   /* ---- boton en las imagenes ---- */

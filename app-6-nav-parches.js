@@ -111,6 +111,7 @@
       const card = al.querySelector(".llv-alert-card");
       if (!(card && card.style.animation)) L.push({ id: "alerta", cerrar: () => clic("llvAlertBtn") });
     }
+    if ($("llvVista")) L.push({ id: "foto", cerrar: () => window.llvCerrarVista() });
     return L;
   }
 
