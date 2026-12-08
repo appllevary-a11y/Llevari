@@ -6,7 +6,7 @@
   window.llvSelGet = function () { return SEL; };
   var selTotal = function () { var t = 0; for (var k in SEL) t += Number(SEL[k]) || 0; return t; };
   try { var _ae = actualizarExtrasPlato; actualizarExtrasPlato = function () { var r = _ae.apply(this, arguments); try { currentDishExtra = (Number(currentDishExtra) || 0) + selTotal(); } catch (e) {} return r; }; } catch (e) {}
-  try { var _oe = opcionesElegidasTexto; opcionesElegidasTexto = function () { var t = _oe.apply(this, arguments), n = Object.keys(SEL).map(function (k) { return (window.llvQ && window.llvQ[k] > 1 ? window.llvQ[k] + "x " : "") + k; }).join(", "); return n ? (t ? t + ", " + n : n) : t; }; } catch (e) {}
+  try { var _oe = opcionesElegidasTexto; opcionesElegidasTexto = function () { var t = _oe.apply(this, arguments), n = Object.keys(window.llvSinBeb ? {} : SEL).map(function (k) { return (window.llvQ && window.llvQ[k] > 1 ? window.llvQ[k] + "x " : "") + k; }).join(", "); return n ? (t ? t + ", " + n : n) : t; }; } catch (e) {}
   var fijarPrecio = function () {
     try {
       var el = document.getElementById("modalDishPrice"), st = selTotal();

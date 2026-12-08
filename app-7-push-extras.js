@@ -367,7 +367,7 @@ function llvGuiaAndroid() {
 
   function pedirAhora() {
     const d = currentDishData, r = totales();
-    const ops = opcionesElegidasTexto();
+    window.llvSinBeb = 1; const ops = opcionesElegidasTexto(); window.llvSinBeb = 0;
     const lineas = [currentDishQty + "x " + d.plato + (ops ? " (" + ops + ")" : "")];
     const descs = [String(d.desc || "").replace(/\n/g, " ")];
     combos.forEach(c => {
@@ -375,6 +375,7 @@ function llvGuiaAndroid() {
       lineas.push(c.qty + "x " + c.s.pNom + (o ? " (" + o + ")" : ""));
       descs.push(String(c.s.pDesc || "").replace(/\n/g, " "));
     });
+    Object.keys(window.llvSelGet()).forEach(k => { lineas.push(((window.llvQ || {})[k] || 1) + "x " + k); descs.push(""); });
     carritoRestPendiente = null;
     restIdSeleccionadoTemp = d.rId;
     rNombreTemp = d.rNom;
