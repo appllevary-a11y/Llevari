@@ -5536,7 +5536,8 @@ function llvGuiaAndroid() {
   }
 
   // Total de productos (con el aumento de las reglas) para una suma cruda dada
-  function extrasMain() { return currentDishExtra * currentDishQty; }
+  function beb() { return Object.values(window.llvSelGet()).reduce((a, v) => a + Number(v), 0); }
+  function extrasMain() { return (currentDishExtra - beb()) * currentDishQty + beb(); }
   function T(raw, ext) {
     const d = currentDishData;
     const sub = Math.round(raw);
@@ -5545,7 +5546,7 @@ function llvGuiaAndroid() {
   }
 
   function totales() {
-    const mainSub = (currentDishBasePrice + currentDishExtra) * currentDishQty;
+    const mainSub = currentDishBasePrice * currentDishQty + extrasMain();
     let raw = mainSub, ext = extrasMain();
     combos.forEach(c => { raw += unit(c) * c.qty; ext += unit(c) * c.qty; });
     const f = T(raw, ext);
@@ -5560,7 +5561,7 @@ function llvGuiaAndroid() {
   const r2 = x => Math.round(x * 100) / 100;
 
   function repartir() {
-    const mainSub = (currentDishBasePrice + currentDishExtra) * currentDishQty;
+    const mainSub = currentDishBasePrice * currentDishQty + extrasMain();
     const mainE = extrasMain();
     const mainT = T(mainSub, mainE).totProd;
     const items = [{ raw: mainSub, c: null, solo: mainT, mostrado: mainT }];
@@ -5616,7 +5617,7 @@ function llvGuiaAndroid() {
       (detalle ? '<small>' + esc(detalle).replace(/ \/ /g, '<br>') + '</small>' : '') +
       '</div><span class="res-precio">' + money(precio) + '</span></div>';
     let h = '<div class="res-title">🧾 Esto es lo que vas a pedir</div><div class="res-lista">';
-    h += fila(currentDishQty, d.plato, opcionesElegidasTexto(), rp.items[0].mostrado - Object.values(window.llvSelGet()).reduce((a, v) => a + Number(v), 0) * currentDishQty);
+    h += fila(currentDishQty, d.plato, opcionesElegidasTexto(), rp.items[0].mostrado - beb());
     combos.forEach((c, i) => { h += fila(c.qty, c.s.pNom, textoOps(c), rp.items[i + 1].mostrado); });
     h += '</div><div class="res-sep"></div>';
     h += '<div class="res-tot"><span>Productos</span><span>' + money(r.totProd) + '</span></div>';
@@ -5686,14 +5687,15 @@ function llvGuiaAndroid() {
     const d = currentDishData;
     try {
       descCarritoTemp = String(d.desc || "");
-      extraCarritoTemp = extrasMain();
-      agregarAlCarrito(d.rId, d.rNom, currentDishQty + "x " + d.plato, (currentDishBasePrice + currentDishExtra) * currentDishQty, opcionesElegidasTexto(), d.imgD, d.rLat, d.rLon);
+      extraCarritoTemp = extrasMain() - beb(); window.llvSinBeb = 1;
+      agregarAlCarrito(d.rId, d.rNom, currentDishQty + "x " + d.plato, currentDishBasePrice * currentDishQty + extrasMain() - beb(), opcionesElegidasTexto(), d.imgD, d.rLat, d.rLon);
       combos.forEach(c => {
         descCarritoTemp = String(c.s.pDesc || "");
         extraCarritoTemp = extraDe(c) * c.qty;
         agregarAlCarrito(d.rId, d.rNom, c.qty + "x " + c.s.pNom, unit(c) * c.qty, textoOps(c), c.s.pImg, d.rLat, d.rLon);
       });
-    } finally { extraCarritoTemp = 0; }
+      Object.entries(window.llvSelGet()).forEach(([k, v]) => { descCarritoTemp = ""; extraCarritoTemp = Number(v); agregarAlCarrito(d.rId, d.rNom, ((window.llvQ || {})[k] || 1) + "x " + k, Number(v), "", d.imgD, d.rLat, d.rLon); });
+    } finally { extraCarritoTemp = 0; window.llvSinBeb = 0; }
     $("modalPlatoPro").classList.add("hidden");
   }
 
