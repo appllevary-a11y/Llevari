@@ -250,3 +250,45 @@
     return r;
   };
 })();
+
+/* LLV-POSICION */
+(function () {
+  var guardado = null, t = 0;
+  function enInicio(e) {
+    var c = document.getElementById("contRestaurantes");
+    if (!c || document.getElementById("listMenuPlatos")) return null;
+    return !e || c.contains(e.target) ? c : null;
+  }
+  function filas(c) {
+    var n = {};
+    return Array.prototype.filter.call(c.querySelectorAll("*"), function (x) {
+      return x.scrollWidth > x.clientWidth + 20;
+    }).map(function (x) {
+      n[x.className] = (n[x.className] || 0) + 1;
+      return { k: x.className + "#" + n[x.className], x: x };
+    });
+  }
+  document.addEventListener("touchstart", function (e) {
+    if (enInicio(e)) guardado = null;
+  }, true);
+  document.addEventListener("click", function (e) {
+    var c = enInicio(e);
+    if (!c) return;
+    guardado = {};
+    filas(c).forEach(function (f) { guardado[f.k] = f.x.scrollLeft; });
+  }, true);
+  function reponer() {
+    t = 0;
+    var c = enInicio();
+    if (!c || !guardado) return;
+    filas(c).forEach(function (f) {
+      if (guardado[f.k] > 5 && f.x.scrollLeft < 5) {
+        f.x.style.scrollBehavior = "auto";
+        f.x.scrollLeft = guardado[f.k];
+      }
+    });
+  }
+  new MutationObserver(function () {
+    if (!t) t = setTimeout(reponer, 60);
+  }).observe(document.body, { childList: true, subtree: true });
+})();
