@@ -1,6 +1,6 @@
-/* LLV-VISTA-PREVIA: vista previa de imagenes con zoom */
+/* LLV-VISTA-PREVIA: boton en las imagenes + zoom + boton atras */
 (function () {
-  var histOn = false, ov = null, im = null, flag = 0, t = 0, sx = 0, sy = 0;
+  var histOn = false, ov = null, im = null;
   var S = 1, TX = 0, TY = 0, mode = "", d0 = 0, s0 = 1, px = 0, py = 0, mov = 0, lastTap = 0, tapT = 0;
   function aplicar() { if (im) im.style.transform = "translate(" + TX + "px," + TY + "px) scale(" + S + ")"; }
   function reset() { S = 1; TX = 0; TY = 0; aplicar(); }
@@ -60,35 +60,42 @@
     document.body.appendChild(ov);
     try { history.pushState({ llvVista: 1 }, ""); histOn = true; } catch (e) {}
   }
-  function imgDe(e) {
-    var i = e.target && e.target.closest ? e.target.closest("img") : null;
-    if (!i || !i.src || i.closest("#llvVista")) return null;
-    return i;
+
+  /* ---- boton en las imagenes ---- */
+  var lista = [], raf = 0;
+  var ICONO = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>';
+  function grande(i) { return i.src && !i.classList.contains("hidden") && i.offsetWidth >= 70 && i.offsetHeight >= 70; }
+  function sincronizar() {
+    lista = lista.filter(function (p) {
+      if (!p.i.isConnected) { p.b.remove(); return false; }
+      p.b.style.display = grande(p.i) ? "flex" : "none";
+      return true;
+    });
   }
-  document.addEventListener("touchstart", function (e) {
-    var i = imgDe(e); if (!i) return;
-    var p = e.touches[0]; sx = p.clientX; sy = p.clientY;
-    clearTimeout(t);
-    t = setTimeout(function () { flag = Date.now(); abrir(i.currentSrc || i.src); }, 450);
-  }, { passive: true });
-  document.addEventListener("touchmove", function (e) {
-    var p = e.touches[0];
-    if (Math.abs(p.clientX - sx) > 10 || Math.abs(p.clientY - sy) > 10) clearTimeout(t);
-  }, { passive: true });
-  ["touchend", "touchcancel"].forEach(function (ev) { document.addEventListener(ev, function () { clearTimeout(t); }, { passive: true }); });
-  document.addEventListener("contextmenu", function (e) { if (imgDe(e)) e.preventDefault(); });
-  document.addEventListener("click", function (e) {
-    if (Date.now() - flag < 800) { e.stopPropagation(); e.preventDefault(); flag = 0; return; }
-    if (ov) return;
-    var hero = document.getElementById("modalHeroImg");
-    if (!hero || hero.classList.contains("hidden") || !hero.src) return;
-    var md = document.getElementById("modalPlatoPro");
-    if (!md || md.classList.contains("hidden")) return;
-    var cont = hero.parentElement;
-    if (!cont || !cont.contains(e.target)) return;
-    if (e.target.closest("button,a,.circle-btn,[onclick]")) return;
-    abrir(hero.currentSrc || hero.src);
-  }, true);
+  function agregar(i) {
+    if (i.dataset.llvv || i.closest("#llvVista")) return;
+    var padre = i.parentElement; if (!padre) return;
+    i.dataset.llvv = "1";
+    if (getComputedStyle(padre).position === "static") padre.style.position = "relative";
+    var b = document.createElement("button");
+    b.type = "button"; b.setAttribute("aria-label", "Ver imagen"); b.innerHTML = ICONO;
+    b.style.cssText = "position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;border:0;padding:0;background:rgba(15,10,30,.55);display:none;align-items:center;justify-content:center;z-index:5;cursor:pointer;-webkit-tap-highlight-color:transparent";
+    ["click", "touchstart", "touchend", "pointerdown", "pointerup", "mousedown", "mouseup"].forEach(function (ev) {
+      b.addEventListener(ev, function (e) { e.stopPropagation(); if (ev === "click") { e.preventDefault(); abrir(i.currentSrc || i.src); } }, ev === "touchstart" ? { passive: true } : false);
+    });
+    padre.appendChild(b);
+    lista.push({ i: i, b: b });
+    i.addEventListener("load", sincronizar);
+  }
+  function revisar() {
+    raf = 0;
+    document.querySelectorAll("img").forEach(function (i) { if (!i.dataset.llvv && !i.closest("#llvVista") && (i.offsetWidth >= 70 || !i.complete)) agregar(i); });
+    sincronizar();
+  }
+  function pedir() { if (!raf) raf = requestAnimationFrame(revisar); }
+  try { new MutationObserver(pedir).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "src"] }); } catch (e) {}
+  window.addEventListener("load", pedir);
+  setTimeout(pedir, 600);
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") cerrar(); });
 })();
 /* /LLV-VISTA-PREVIA */
