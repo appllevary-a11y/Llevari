@@ -7905,6 +7905,68 @@ document.addEventListener("click", function (e) {
   } catch (e) {}
 })();
 /* /LLV-SUG-REINTENTO */
+
+/* LLV-RECIENTES */
+(function () {
+  var K = "llvRecientes";
+  function leer() {
+    try { return JSON.parse(localStorage.getItem(K)) || []; }
+    catch (e) { return []; }
+  }
+  function el(tag, css, txt) {
+    var x = document.createElement(tag);
+    x.style.cssText = css;
+    if (txt) x.textContent = txt;
+    return x;
+  }
+  function pintar() {
+    var cont = document.getElementById("contRestaurantes");
+    var L = leer();
+    if (!cont || !L.length) return;
+    var viejo = document.getElementById(K);
+    if (viejo) viejo.remove();
+    var box = el("div", "padding:12px 16px 0");
+    box.id = K;
+    box.appendChild(el("b", "font-size:15px", "Vistos hace poco"));
+    var fila = el("div", "display:flex;gap:12px;overflow-x:auto;padding:10px 0 4px");
+    L.forEach(function (a) {
+      var b = el("div", "flex:0 0 72px;text-align:center;cursor:pointer");
+      var aro = el("div", "width:68px;height:68px;margin:0 auto;padding:3px;box-sizing:border-box;border-radius:50%;background:linear-gradient(45deg,#F97316,#7C3AED)");
+      var foto = el("div", "width:100%;height:100%;border-radius:50%;border:2px solid #fff;box-sizing:border-box;overflow:hidden;background:#eee;display:flex;align-items:center;justify-content:center;font-size:24px", "🍽️");
+      if (a[4]) {
+        var im = el("img", "width:100%;height:100%;object-fit:cover");
+        im.onload = function () { foto.textContent = ""; foto.appendChild(im); };
+        im.src = a[4];
+      }
+      aro.appendChild(foto);
+      b.appendChild(aro);
+      b.appendChild(el("div", "font-size:11px;font-weight:700;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis", a[1]));
+      b.onclick = function () { abrirMenuRestaurante.apply(null, a); };
+      fila.appendChild(b);
+    });
+    box.appendChild(fila);
+    cont.prepend(box);
+  }
+  var _menu = abrirMenuRestaurante;
+  abrirMenuRestaurante = async function (id, nom, lat, lon, logo) {
+    var antes = document.getElementById("listMenuPlatos");
+    var r = await _menu.apply(this, arguments);
+    var ahora = document.getElementById("listMenuPlatos");
+    if (ahora && ahora !== antes) {
+      var img = logo && logo.length < 150000 ? logo : "";
+      var L = leer().filter(function (a) { return a[0] !== id; });
+      L.unshift([id, nom, lat, lon, img]);
+      try { localStorage.setItem(K, JSON.stringify(L.slice(0, 10))); } catch (e) {}
+    }
+    return r;
+  };
+  var _ini = cargarInicioPrincipal;
+  cargarInicioPrincipal = async function () {
+    var r = await _ini.apply(this, arguments);
+    pintar();
+    return r;
+  };
+})();
 /* LLV-LOADER-PLATO: aviso de carga mientras salen bebidas y sugerencias */
 (function () {
   try {
