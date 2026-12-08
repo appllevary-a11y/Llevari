@@ -1,6 +1,7 @@
 /* LLV-VISTA-PREVIA: boton en las imagenes + zoom + boton atras */
 (function () {
   var histOn = false, ov = null, im = null;
+  window.llvAbrirVista = function (s) { abrir(s); };
   var S = 1, TX = 0, TY = 0, mode = "", d0 = 0, s0 = 1, px = 0, py = 0, mov = 0, lastTap = 0, tapT = 0;
   function aplicar() { if (im) im.style.transform = "translate(" + TX + "px," + TY + "px) scale(" + S + ")"; }
   function reset() { S = 1; TX = 0; TY = 0; aplicar(); }
@@ -78,7 +79,7 @@
     i.dataset.llvv = "1";
     if (getComputedStyle(padre).position === "static") padre.style.position = "relative";
     var b = document.createElement("button");
-    b.type = "button"; b.setAttribute("aria-label", "Ver imagen"); b.innerHTML = ICONO;
+    b.type = "button"; b.className = "llvv-btn"; b._i = i; b.setAttribute("aria-label", "Ver imagen"); b.innerHTML = ICONO;
     b.style.cssText = "position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;border:0;padding:0;background:rgba(15,10,30,.55);display:none;align-items:center;justify-content:center;z-index:5;cursor:pointer;-webkit-tap-highlight-color:transparent";
     ["click", "touchstart", "touchend", "pointerdown", "pointerup", "mousedown", "mouseup"].forEach(function (ev) {
       b.addEventListener(ev, function (e) { e.stopPropagation(); if (ev === "click") { e.preventDefault(); abrir(i.currentSrc || i.src); } }, ev === "touchstart" ? { passive: true } : false);
@@ -99,3 +100,17 @@
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") cerrar(); });
 })();
 /* /LLV-VISTA-PREVIA */
+
+/* LLV-VISTA-BOTON-PRIORIDAD: el boton gana el toque en tarjetas de locales */
+(function () {
+  function btnDe(e) { return e.target && e.target.closest ? e.target.closest(".llvv-btn") : null; }
+  ["pointerdown", "pointerup", "mousedown", "mouseup", "touchstart", "touchend"].forEach(function (ev) {
+    window.addEventListener(ev, function (e) { if (btnDe(e)) e.stopImmediatePropagation(); }, { capture: true, passive: true });
+  });
+  window.addEventListener("click", function (e) {
+    var b = btnDe(e); if (!b || !b._i) return;
+    e.stopImmediatePropagation(); e.preventDefault();
+    if (window.llvAbrirVista) window.llvAbrirVista(b._i.currentSrc || b._i.src);
+  }, true);
+})();
+/* /LLV-VISTA-BOTON-PRIORIDAD */
