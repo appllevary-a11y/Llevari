@@ -5616,7 +5616,7 @@ function llvGuiaAndroid() {
       (detalle ? '<small>' + esc(detalle).replace(/ \/ /g, '<br>') + '</small>' : '') +
       '</div><span class="res-precio">' + money(precio) + '</span></div>';
     let h = '<div class="res-title">🧾 Esto es lo que vas a pedir</div><div class="res-lista">';
-    h += fila(currentDishQty, d.plato, opcionesElegidasTexto(), rp.items[0].mostrado);
+    h += fila(currentDishQty, d.plato, opcionesElegidasTexto(), rp.items[0].mostrado - Object.values(window.llvSelGet()).reduce((a, v) => a + Number(v), 0) * currentDishQty);
     combos.forEach((c, i) => { h += fila(c.qty, c.s.pNom, textoOps(c), rp.items[i + 1].mostrado); });
     h += '</div><div class="res-sep"></div>';
     h += '<div class="res-tot"><span>Productos</span><span>' + money(r.totProd) + '</span></div>';
