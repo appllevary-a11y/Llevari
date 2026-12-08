@@ -3445,11 +3445,11 @@ html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz):not(#zzzz):not(#zz
 html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz):not(#zzzz):not(#zzzzz):not(#zzzzzz) #modalDishOptions .option-row.sel .opt-name{color:var(--c-text)!important;font-weight:800!important}
 /* /LLV-OPCIONES-V4 */
 
-/* LLV-TARJETAS-VIDA */
-html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz):not(#zzzz) .rest-card-body h4{background:linear-gradient(90deg,#8B5CF6,#EC4899 60%,#F97316)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:transparent!important;font-size:15px!important;font-weight:800!important;letter-spacing:.2px}
-html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz):not(#zzzz) .rest-card-body .sub-muted{display:inline-flex!important;align-items:center!important;gap:4px!important;margin-top:5px!important;padding:3px 10px!important;border-radius:999px!important;background:rgba(249,115,22,.16)!important;color:#F97316!important;font-size:12px!important;font-weight:800!important}
-html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz):not(#zzzz) .rest-card-grid .badge-status{font-weight:800!important}
-html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz):not(#zzzz) .rest-card-grid:has(.badge-status.cerrado) .rest-card-body{opacity:.6!important}
-html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz):not(#zzzz) .rest-card-grid:has(.badge-status.cerrado) .rest-card-body h4{background:none!important;-webkit-text-fill-color:currentColor!important;color:var(--c-muted,#94A3B8)!important}
-html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz):not(#zzzz) .rest-card-grid:has(.badge-status.cerrado) .rest-card-body .sub-muted{background:rgba(148,163,184,.18)!important;color:var(--c-muted,#94A3B8)!important}
-/* /LLV-TARJETAS-VIDA */
+
+/* LLV-TARJETAS-V2 */
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz):not(#zzzz):not(#zzzzz) .rest-card-body h4{background:none!important;-webkit-text-fill-color:currentColor!important;color:var(--c-text,#1F2440)!important;font-size:15px!important;font-weight:800!important}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz):not(#zzzz):not(#zzzzz) .rest-card-body .sub-muted{display:inline-flex!important;align-items:center!important;gap:4px!important;margin-top:6px!important;padding:4px 11px!important;border-radius:999px!important;background:linear-gradient(135deg,#F97316,#EA580C)!important;color:#fff!important;font-size:12px!important;font-weight:800!important;box-shadow:0 3px 8px rgba(234,88,12,.35)!important}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz):not(#zzzz):not(#zzzzz) .rest-card-grid:has(.badge-status.cerrado) .rest-card-body{opacity:1!important}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz):not(#zzzz):not(#zzzzz) .rest-card-grid:has(.badge-status.cerrado) .rest-card-body h4{color:#94A3B8!important}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz):not(#zzzz):not(#zzzzz) .rest-card-grid:has(.badge-status.cerrado) .rest-card-body .sub-muted{background:#64748B!important;color:#fff!important;box-shadow:none!important}
+/* /LLV-TARJETAS-V2 */
