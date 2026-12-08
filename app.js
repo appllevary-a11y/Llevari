@@ -8009,12 +8009,13 @@ window.llvVerNotif = function (n) {
   }
   function agregar(i) {
     if (i.dataset.llvv || i.closest("#llvVista") || i.closest(".hero-slider-wrap")) return;
-    var padre = i.parentElement; if (!padre) return;
+    var padre = i.closest(".sug-row") || i.parentElement; if (!padre) return;
     i.dataset.llvv = "1";
     if (getComputedStyle(padre).position === "static") padre.style.position = "relative";
     var b = document.createElement("button");
     b.type = "button"; b.className = "llvv-btn"; b._i = i; b.setAttribute("aria-label", "Ver imagen"); b.innerHTML = ICONO;
     b.style.cssText = "position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:12px;border:1px solid rgba(255,255,255,.35);padding:0;background:rgba(20,12,40,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 2px 8px rgba(0,0,0,.3);display:none;align-items:center;justify-content:center;z-index:5;cursor:pointer;-webkit-tap-highlight-color:transparent";
+    if (padre.classList.contains("sug-row")) { b.style.top = "6px"; b.style.left = "6px"; b.style.right = "auto"; }
     ["click", "touchstart", "touchend", "pointerdown", "pointerup", "mousedown", "mouseup"].forEach(function (ev) {
       b.addEventListener(ev, function (e) { e.stopPropagation(); if (ev === "click") { e.preventDefault(); abrir(i.currentSrc || i.src); } }, ev === "touchstart" ? { passive: true } : false);
     });
