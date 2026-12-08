@@ -718,7 +718,7 @@ function _vSnapMarca(snap) {
 firmaRest = function (snap) {
   return snap.docs.map(d => {
     const x = d.data() || {};
-    return [d.id, x.nombre, x.estado, x.latitud, x.longitud, x.marca_id, String(x.logoUrl || "").length].join(":");
+    return [d.id, x.nombre, x.latitud, x.longitud, x.marca_id, String(x.logoUrl || "").length].join(":");
   }).sort().join("|");
 };
 
