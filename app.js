@@ -8148,41 +8148,40 @@ window.llvVerNotif = function (n) {
 })();
 /* /LLV-UBI-ANIM */
 
-/* LLV-DESLIZA: pista "Desliza" sobre las filas que se deslizan (v3, a nivel de pagina) */
+/* LLV-DESLIZA v4: flecha al borde de la fila; al tocarla, la fila se desliza */
 (function () {
-  function crear(fila) {
-    var e = document.createElement("div");
-    e.className = "llv-desliza";
-    e.textContent = "Desliza ›";
-    e.style.position = "fixed";
-    e.style.right = "16px";
-    e.style.left = "auto";
-    e.style.zIndex = "2147483000";
-    e._f = fila;
-    document.body.appendChild(e);
-    return e;
+  function flecha(fila) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "llv-flecha";
+    b.setAttribute("aria-label", "Ver más");
+    b.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>';
+    ["touchstart", "pointerdown", "mousedown"].forEach(function (ev) {
+      b.addEventListener(ev, function (e) { e.stopPropagation(); }, ev === "touchstart" ? { passive: true } : false);
+    });
+    b.addEventListener("click", function (e) {
+      e.stopPropagation(); e.preventDefault();
+      var paso = Math.round(fila.clientWidth * 0.75);
+      try { fila.scrollBy({ left: paso, behavior: "smooth" }); } catch (x) { fila.scrollLeft += paso; }
+    });
+    b._f = fila;
+    document.body.appendChild(b);
+    return b;
   }
   function una(fila) {
     var r = fila.getBoundingClientRect();
-    var e = fila._llvHint;
-    var sobra = fila.clientWidth > 0 && fila.scrollWidth > fila.clientWidth + 8 && fila.dataset.llvVisto !== "1";
-    var visible = r.height > 0 && r.top > 100 && r.top < window.innerHeight - 220;
-    if (sobra === false || visible === false) { if (e) e.style.display = "none"; return; }
-    if (fila.dataset.llvEsc == null) {
-      fila.dataset.llvEsc = "1";
-      fila.addEventListener("scroll", function () {
-        if (fila.scrollLeft < 12) return;
-        fila.dataset.llvVisto = "1";
-        if (fila._llvHint) { fila._llvHint.remove(); fila._llvHint = null; }
-      }, { passive: true });
-    }
-    if (e == null || e.isConnected === false) { e = crear(fila); fila._llvHint = e; }
-    e.style.display = "";
-    e.style.top = Math.max(110, r.top - 34) + "px";
+    var hay = fila.clientWidth > 0 && fila.scrollWidth - fila.clientWidth - fila.scrollLeft > 12;
+    var c = r.top + r.height / 2;
+    var ver = r.height > 0 && c > 120 && c < window.innerHeight - 230;
+    var e = fila._llvF;
+    if (hay === false || ver === false) { if (e) e.style.display = "none"; return; }
+    if (e == null || e.isConnected === false) { e = flecha(fila); fila._llvF = e; }
+    e.style.display = "flex";
+    e.style.top = Math.round(c - 23) + "px";
   }
   function revisar() {
-    document.querySelectorAll(".llv-desliza").forEach(function (e) {
-      if (e.parentElement !== document.body || e._f == null || e._f.isConnected === false) e.remove();
+    document.querySelectorAll(".llv-flecha, .llv-desliza").forEach(function (e) {
+      if (e.className.indexOf("llv-desliza") >= 0 || e._f == null || e._f.isConnected === false) e.remove();
     });
     document.querySelectorAll(".comp-fila").forEach(una);
   }
