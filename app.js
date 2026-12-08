@@ -2879,10 +2879,11 @@ function refrescarPorTarifas() {
 
 function escucharTarifas() {
   let timer = null;
+try { const c = localStorage.getItem("llv_tarifas"); if (c) aplicarTarifasWeb(JSON.parse(c)); } catch (e) {}
   db.collection("configuracion").doc("tarifas").onSnapshot(doc => {
     if (!doc.exists) return;
     const antes = firmaTarifasWeb();
-    aplicarTarifasWeb(doc.data());
+    aplicarTarifasWeb(doc.data()); try { localStorage.setItem("llv_tarifas", JSON.stringify(doc.data())); } catch (e) {}
     if (antes !== firmaTarifasWeb()) {
       clearTimeout(timer);
       timer = setTimeout(refrescarPorTarifas, 400);
