@@ -8177,7 +8177,7 @@ window.llvVerNotif = function (n) {
     if (hay === false || ver === false) { if (e) e.style.display = "none"; return; }
     if (e == null || e.isConnected === false) { e = flecha(fila); fila._llvF = e; }
     e.style.display = "flex";
-    e.style.top = Math.max(120, Math.round(r.top - 46)) + "px";
+    e.style.top = Math.max(120, Math.round(r.top - 15)) + "px";
   }
   function revisar() {
     document.querySelectorAll(".llv-flecha, .llv-desliza").forEach(function (e) {
