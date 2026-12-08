@@ -12,17 +12,38 @@
   function low(s) { return String(s || "").trim().toLowerCase(); }
   function hora(p) { return p.timestamp ? p.timestamp.toMillis() : 0; }
 
-  async function repetir() {
+  var cache = null, t = 0;
+  async function traer() {
     var s = await db.collection("clientes").doc(miTelefono)
-      .collection("mis_pedidos").get();
-    var p = s.docs.map(function (d) { return d.data(); })
-      .sort(function (x, y) { return hora(y) - hora(x); })[0];
+      .collection("mis_pedidos").orderBy("timestamp", "desc").limit(1).get();
+    if (s.empty) return {};
+    var p = s.docs[0].data();
+    var res = await Promise.all([
+      db.collection("restaurantes").doc(p.rId).get(),
+      window.llvProdsCache(p.rId)
+    ]);
+    return { p: p, rd: res[0].data() || {}, snap: res[1] };
+  }
+  function preparar() {
+    if (cache && Date.now() - t < 60000) return cache;
+    t = Date.now();
+    cache = traer();
+    cache.catch(function () { cache = null; });
+    return cache;
+  }
+  new IntersectionObserver(function (e) {
+    if (e[e.length - 1].isIntersecting) preparar().catch(function () {});
+    else cache = null;
+  }).observe(b);
+
+  async function repetir() {
+    var D = await preparar();
+    var p = D.p, rd = D.rd;
     if (!p) return alert("Aún no tienes pedidos.");
-    var rd = (await db.collection("restaurantes").doc(p.rId).get()).data() || {};
     if (String(rd.estado || "").toUpperCase() === "CERRADO")
       return alert(p.restaurante_nombre + " está cerrado ahora.");
     var prods = {};
-    (await window.llvProdsCache(p.rId)).forEach(function (d) {
+    D.snap.forEach(function (d) {
       var x = d.data();
       prods[low(x.nombre)] = x;
     });
@@ -55,9 +76,9 @@
   }
 
   b.onclick = function () {
-    b.disabled = true;
+    b.disabled = true; b.textContent = "⏳ Preparando tu pedido...";
     repetir().catch(function () {
       alert("No se pudo repetir el pedido. Intenta de nuevo.");
-    }).then(function () { b.disabled = false; });
+    }).then(function () { b.disabled = false; b.textContent = "🔁 Repetir mi último pedido"; });
   };
 })();
