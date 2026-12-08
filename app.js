@@ -8007,7 +8007,7 @@ window.llvVerNotif = function (n) {
     });
   }
   function agregar(i) {
-    if (i.dataset.llvv || i.closest("#llvVista")) return;
+    if (i.dataset.llvv || i.closest("#llvVista") || i.closest(".hero-slider-wrap")) return;
     var padre = i.parentElement; if (!padre) return;
     i.dataset.llvv = "1";
     if (getComputedStyle(padre).position === "static") padre.style.position = "relative";
