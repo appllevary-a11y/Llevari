@@ -906,6 +906,7 @@ function dibujarCarrito() {
 
 // 13. ELECCIÓN DE SERVICIO
 function abrirPantallaTipoServicio() {
+  window.llvDesdePlato = 0;
   document.getElementById("layoutAppMain").classList.add("hidden");
   document.getElementById("layoutTipoServicio").classList.remove("hidden");
   document.getElementById("svNombreRest").textContent = rNombreTemp;

@@ -906,6 +906,7 @@ function dibujarCarrito() {
 
 // 13. ELECCIÓN DE SERVICIO
 function abrirPantallaTipoServicio() {
+  window.llvDesdePlato = 0;
   document.getElementById("layoutAppMain").classList.add("hidden");
   document.getElementById("layoutTipoServicio").classList.remove("hidden");
   document.getElementById("svNombreRest").textContent = rNombreTemp;
@@ -5678,7 +5679,7 @@ function llvGuiaAndroid() {
     restauranteLatTemp = (d.rLat && d.rLon) ? d.rLat : (miLat + 0.003);
     restauranteLonTemp = (d.rLat && d.rLon) ? d.rLon : (miLon + 0.003);
     $("modalPlatoPro").classList.add("hidden");
-    abrirPantallaTipoServicio();
+    abrirPantallaTipoServicio(); window.llvDesdePlato = 1;
     const nom = $("svItemNombre");
     if (nom) nom.style.whiteSpace = "pre-line";
   }
@@ -7634,6 +7635,16 @@ window.llvVerNotif = function (n) {
   } catch (e) {}
 };
 /* /LLV-NOTIF-DET */
+
+/* LLV-ATRAS-PLATO */
+document.addEventListener("click", function (e) {
+  if (!window.llvDesdePlato) return;
+  if (!e.target.closest("#btnVolverServicio")) return;
+  window.llvDesdePlato = 0;
+  setTimeout(function () {
+    document.getElementById("modalPlatoPro").classList.remove("hidden");
+  }, 0);
+}, true);
 
 /* LLV-ESTADO-RAPIDO: abierto/cerrado en tarjetas, al instante */
 (function () {
