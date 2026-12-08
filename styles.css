@@ -3453,3 +3453,9 @@ html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz):not(#zzzz):not(#zz
 html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz):not(#zzzz):not(#zzzzz) .rest-card-grid:has(.badge-status.cerrado) .rest-card-body h4{color:#94A3B8!important}
 html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz):not(#zzzz):not(#zzzzz) .rest-card-grid:has(.badge-status.cerrado) .rest-card-body .sub-muted{background:#64748B!important;color:#fff!important;box-shadow:none!important}
 /* /LLV-TARJETAS-V2 */
+
+/* LLV-TARJETAS-CENTRO */
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz):not(#zzzz):not(#zzzzz):not(#zzzzzz) .rest-card-grid .rest-card-body{text-align:center!important}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz):not(#zzzz):not(#zzzzz):not(#zzzzzz) .rest-card-grid .rest-card-body h4{text-align:center!important}
+html:is(:root,.is-ios,.is-android):not(#z):not(#zz):not(#zzz):not(#zzzz):not(#zzzzz):not(#zzzzzz) .rest-card-grid .rest-card-body .sub-muted{display:flex!important;width:fit-content!important;margin:6px auto 0!important;justify-content:center!important}
+/* /LLV-TARJETAS-CENTRO */
