@@ -7932,11 +7932,13 @@ window.llvVerNotif = function (n) {
 /* /LLV-LOADER-PLATO */
 /* LLV-VISTA-PREVIA: vista previa de imagenes con zoom */
 (function () {
-  var ov = null, im = null, flag = 0, t = 0, sx = 0, sy = 0;
+  var histOn = false, ov = null, im = null, flag = 0, t = 0, sx = 0, sy = 0;
   var S = 1, TX = 0, TY = 0, mode = "", d0 = 0, s0 = 1, px = 0, py = 0, mov = 0, lastTap = 0, tapT = 0;
   function aplicar() { if (im) im.style.transform = "translate(" + TX + "px," + TY + "px) scale(" + S + ")"; }
   function reset() { S = 1; TX = 0; TY = 0; aplicar(); }
-  function cerrar() { clearTimeout(tapT); if (ov) { ov.remove(); ov = null; im = null; } }
+  function limpiar() { clearTimeout(tapT); if (ov) { ov.remove(); ov = null; im = null; } }
+  function cerrar() { if (!ov) return; limpiar(); if (histOn) { histOn = false; try { history.back(); } catch (e) {} } }
+  window.addEventListener("popstate", function () { if (ov) { histOn = false; limpiar(); } });
   function dist(a, b) { return Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY); }
   function abrir(src) {
     if (!src || ov) return;
@@ -7988,6 +7990,7 @@ window.llvVerNotif = function (n) {
     }, { passive: false });
     ov.appendChild(im); ov.appendChild(x);
     document.body.appendChild(ov);
+    try { history.pushState({ llvVista: 1 }, ""); histOn = true; } catch (e) {}
   }
   function imgDe(e) {
     var i = e.target && e.target.closest ? e.target.closest("img") : null;
