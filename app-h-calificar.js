@@ -40,7 +40,7 @@
     var c = nuevo("div", "background:#fff;color:#14102E;border-radius:22px;padding:20px;width:100%;max-width:340px;text-align:center;font-family:system-ui,sans-serif");
     c.appendChild(nuevo("div", "font-size:20px;font-weight:800", "¡Pedido entregado! 🎉"));
     var loc = estrellas(c, p.restaurante_nombre || "El restaurante");
-    var rep = p.tipo_servicio === "PICKUP" ? null : estrellas(c, "Tu repartidor " + (p.repartidor_nombre || ""));
+    var rep = null;
     var t = nuevo("textarea", "width:100%;box-sizing:border-box;margin:14px 0;padding:10px;border-radius:12px;border:1px solid #CBD5E1;background:#fff;color:#111;font-size:14px");
     t.maxLength = 200;
     t.placeholder = "Comentario (opcional)";
@@ -51,7 +51,7 @@
       ok.disabled = true;
       var d = { calif_local: loc.n, calif_comentario: t.value.trim() };
       if (rep) d.calif_repartidor = rep.n;
-      ref.update(d).then(window.llvCerrarCalif).catch(function () {
+      window.llvGuardarCalif(ref, d).then(window.llvCerrarCalif).catch(function () {
         ok.disabled = false;
         alert("No se pudo enviar. Intenta de nuevo.");
       });
@@ -74,4 +74,40 @@
     else if (/ENTREGAD|FINALIZAD|COMPLETAD/.test(es) && !document.getElementById("llvCalif")) mostrar(ref, p);
   }
   setInterval(function () { revisar().catch(function () {}); }, 15000);
+})();
+
+/* LLV-ESTRELLAS */
+;(function () {
+  window.llvGuardarCalif = function (ref, d) {
+    var inc = firebase.firestore.FieldValue.increment;
+    var b = db.batch();
+    b.update(ref, d);
+    b.update(ref.parent.parent, { calif_suma: inc(d.calif_local), calif_total: inc(1) });
+    return b.commit();
+  };
+  var t = 0;
+  async function pintar() {
+    t = 0;
+    var c = document.getElementById("contRestaurantes");
+    if (!c) return;
+    var s = await restaurantesRapido(), notas = {};
+    s.docs.forEach(function (doc) {
+      var x = doc.data();
+      if (x.calif_total > 0 && x.nombre)
+        notas[x.nombre.trim()] = "⭐ " + (x.calif_suma / x.calif_total).toFixed(1) + " (" + x.calif_total + ")";
+    });
+    c.querySelectorAll("h2,h3,h4,h5,b,strong,div,span,p").forEach(function (e) {
+      if (e.children.length || e.dataset.llvc || e.closest("#llvRecientes, .hero-slider-wrap")) return;
+      var n = notas[e.textContent.trim()];
+      if (!n) return;
+      e.dataset.llvc = "1";
+      var v = document.createElement("div");
+      v.textContent = n;
+      v.style.cssText = "font-size:13px;font-weight:800;color:#B45309;margin:2px 0";
+      e.after(v);
+    });
+  }
+  new MutationObserver(function () {
+    if (!t) t = setTimeout(function () { pintar().catch(function () {}); }, 300);
+  }).observe(document.body, { childList: true, subtree: true });
 })();
