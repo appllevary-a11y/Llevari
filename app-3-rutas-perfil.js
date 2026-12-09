@@ -97,7 +97,7 @@ function refrescarPorRutas() {
 
 const _abrirMenuOrig = abrirMenuRestaurante;
 abrirMenuRestaurante = async function (rId, rNom, rLat, rLon, logoUrl) {
-  if (rLat && rLon) { try { await precargarRutasWeb([{ lat: rLat, lon: rLon }], 2500); } catch (e) {} }
+  if (rLat && rLon) { try { await precargarRutasWeb([{ lat: rLat, lon: rLon }], 500); } catch (e) {} }
   return _abrirMenuOrig(rId, rNom, rLat, rLon, logoUrl);
 };
 
