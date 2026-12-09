@@ -595,9 +595,9 @@ async function cargarInicioPrincipal() {
   bigRow.style.gap = "12px";
   bigRow.style.padding = "10px 16px 0";
   bigRow.innerHTML = `
-    <div class="cat-big" style="background: linear-gradient(135deg, #FFF1DC, #FFD6A0);" onclick="alert('Súper pronto ✨')">
-      <div class="cat-big-icon-wrap">🛒</div>
-      <span style="font-weight:700; margin-top:8px">Súper</span>
+    <div class="cat-big" style="background: linear-gradient(135deg, #FFF1DC, #FFD6A0);" onclick="alert('Farmacia pronto ✨')">
+      <div class="cat-big-icon-wrap">💊</div>
+      <span style="font-weight:700; margin-top:8px">Farmacia</span>
     </div>
     <div class="cat-big" style="background: linear-gradient(135deg, #EDE9FE, #D2C2FA);" onclick="verTodosLosRestaurantes()">
       <div class="cat-big-icon-wrap">🍔</div>
