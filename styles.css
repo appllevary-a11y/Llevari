@@ -3504,3 +3504,10 @@ html body *, html body *::before, html body *::after {
   backdrop-filter: none !important;
 }
 /* /LLV-SIN-BLUR */
+
+/* LLV-MENU-LIGERO */
+#listMenuPlatos .product-row-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 120px;
+}
+/* /LLV-MENU-LIGERO */
