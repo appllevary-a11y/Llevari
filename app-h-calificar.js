@@ -120,7 +120,7 @@
     });
   }
   new MutationObserver(function () {
-    if (!t) t = setTimeout(function () { pintar().catch(function () {}); }, 300);
+    if (!t) t = setTimeout(function () { pintar().catch(function () {}); }, 900);
   }).observe(document.body, { childList: true, subtree: true });
 })();
 

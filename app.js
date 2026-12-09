@@ -8005,7 +8005,7 @@ document.addEventListener("click", function (e) {
   }, true);
   setInterval(function () {
     var c = document.getElementById("contRestaurantes");
-    if (!c || Date.now() - dedo < 600) return;
+    if (!c || Date.now() > (window.llvReponer || 0) || Date.now() - dedo < 600) return;
     c.querySelectorAll("div").forEach(function (x) {
       if (x.scrollLeft > 5 || x.scrollWidth <= x.clientWidth + 20) return;
       var v = pos[clave(x)];
@@ -8016,6 +8016,13 @@ document.addEventListener("click", function (e) {
     });
   }, 250);
 })();
+
+/* LLV-OPTI */
+;["click", "popstate"].forEach(function (ev) {
+  window.addEventListener(ev, function () {
+    window.llvReponer = Date.now() + 5000;
+  }, true);
+});
 /* LLV-REPETIR */
 ;(function () {
   var lista = document.getElementById("listContHistorial");
@@ -8634,7 +8641,7 @@ document.addEventListener("click", function (e) {
     });
   }
   new MutationObserver(function () {
-    if (!t) t = setTimeout(function () { pintar().catch(function () {}); }, 300);
+    if (!t) t = setTimeout(function () { pintar().catch(function () {}); }, 900);
   }).observe(document.body, { childList: true, subtree: true });
 })();
 
