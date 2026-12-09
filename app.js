@@ -8665,7 +8665,7 @@ window.llvBadge = function (e, v) {
 };
 /* LLV-FILTROS-MENU */
 ;(function () {
-  var orden = "", foto = false, lista = null, busy = false, t = 0;
+  var orden = "", lista = null, busy = false, t = 0;
 
   function precio(r) {
     var p = r.querySelector(".product-price");
@@ -8686,30 +8686,36 @@ window.llvBadge = function (e, v) {
       else if (orden === "mayor") d = precio(b) - precio(a);
       return d || (a.dataset.llvi - b.dataset.llvi);
     });
-    rows.forEach(function (r) {
-      var sin = foto && !r.querySelector(".product-thumb-box img");
-      if (sin) { r.style.display = "none"; r.dataset.llvh = "1"; }
-      else if (r.dataset.llvh) { r.style.display = ""; delete r.dataset.llvh; }
-      l.appendChild(r);
-    });
+    rows.forEach(function (r) { l.appendChild(r); });
     setTimeout(function () { busy = false; }, 0);
+  }
+
+  function estilo(b, on) {
+    var s = {
+      "flex": "0 0 auto", "border": "0", "border-radius": "20px", "padding": "8px 14px",
+      "font-size": "14px", "font-weight": "700", "white-space": "nowrap", "outline": "none",
+      "box-shadow": "none", "transform": "none", "filter": "none", "min-width": "0",
+      "-webkit-tap-highlight-color": "transparent", "touch-action": "manipulation",
+      "background": on ? "#5B21B6" : "#EDE9FE", "color": on ? "#fff" : "#5B21B6"
+    };
+    for (var k in s) b.style.setProperty(k, s[k], "important");
   }
 
   function chips(bar) {
     bar.innerHTML = "";
-    function chip(txt, on, fn) {
+    [["", "Todos"], ["menor", "💲 Precio menor"], ["mayor", "💰 Precio mayor"]].forEach(function (c) {
       var b = document.createElement("button");
       b.type = "button";
-      b.textContent = txt;
-      b.style.cssText = "flex:0 0 auto;border:0;border-radius:20px;padding:8px 14px;font-size:14px;font-weight:700;white-space:nowrap;" +
-        (on ? "background:#5B21B6;color:#fff" : "background:#EDE9FE;color:#5B21B6");
-      b.onclick = fn;
+      b.textContent = c[1];
+      estilo(b, orden === c[0]);
+      b.onclick = function () {
+        orden = c[0];
+        b.blur();
+        chips(bar);
+        aplicar();
+      };
       bar.appendChild(b);
-    }
-    [["", "Todos"], ["menor", "💲 Precio menor"], ["mayor", "💰 Precio mayor"]].forEach(function (c) {
-      chip(c[1], orden === c[0], function () { orden = c[0]; chips(bar); aplicar(); });
     });
-    chip("📷 Con foto", foto, function () { foto = !foto; chips(bar); aplicar(); });
   }
 
   function revisar() {
@@ -8721,14 +8727,13 @@ window.llvBadge = function (e, v) {
       if (viejo) viejo.remove();
       lista = l;
       orden = "";
-      foto = false;
       var bar = document.createElement("div");
       bar.id = "llvFiltrosMenu";
       bar.style.cssText = "display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px";
       l.parentNode.insertBefore(bar, l);
       chips(bar);
     }
-    if (orden || foto) aplicar();
+    if (orden) aplicar();
   }
 
   new MutationObserver(function () {
