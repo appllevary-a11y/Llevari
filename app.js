@@ -8663,6 +8663,13 @@ window.llvBadge = function (e, v) {
     e.after(v);
   }
 };
+
+/* LLV-BADGE2: estrellas debajo del nombre, sin tapar nada */
+window.llvBadge = function (e, v) {
+  var centro = getComputedStyle(e).textAlign === "center";
+  v.style.cssText = "display:table;width:max-content;margin:4px " + (centro ? "auto" : "0") + " 2px;padding:3px 11px;border-radius:12px;background:linear-gradient(135deg,#FDE047,#F59E0B);color:#422006;font-size:13px;font-weight:900;line-height:1.3;box-shadow:0 2px 6px rgba(180,83,9,.35);white-space:nowrap";
+  e.after(v);
+};
 /* LLV-FILTROS-MENU */
 ;(function () {
   var orden = "", lista = null, busy = false, t = 0;
@@ -8936,7 +8943,7 @@ window.llvBadge = function (e, v) {
   function pill(txt, bg, fg) {
     var s = document.createElement("span");
     s.textContent = txt;
-    s.style.cssText = "display:inline-block;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:800;line-height:1.3;background:" + bg + ";color:" + fg;
+    s.style.cssText = "display:inline-block;padding:3px 10px;border-radius:12px;font-size:12px;font-weight:800;line-height:1.3;background:" + bg + ";color:" + fg;
     return s;
   }
 
@@ -8949,21 +8956,13 @@ window.llvBadge = function (e, v) {
       c.dataset.llvt = "1";
       var g = tags[key(h.textContent)];
       if (!g) return;
+      var centro = getComputedStyle(h).textAlign === "center";
       var f = document.createElement("div");
       f.className = "llvt-row";
-      f.style.cssText = "display:flex;gap:6px;flex-wrap:wrap;margin:0 0 5px";
+      f.style.cssText = "display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 2px;justify-content:" + (centro ? "center" : "flex-start");
       if (g.p) f.appendChild(pill("🔥 Popular", "#FFEDD5", "#C2410C"));
       if (g.n) f.appendChild(pill("🆕 Nuevo", "#DCFCE7", "#166534"));
-      var b = c.querySelector(".badge-status");
-      var cover = b && b.parentNode;
-      if (cover) {
-        if (getComputedStyle(cover).position === "static") cover.style.position = "relative";
-        f.style.cssText = "position:absolute;z-index:3;display:flex;gap:6px;flex-wrap:wrap;left:" + (b.offsetLeft || 22) + "px;top:" + ((b.offsetTop || 22) + (b.offsetHeight || 34) + 6) + "px";
-        Array.prototype.forEach.call(f.children, function (s) { s.style.boxShadow = "0 2px 8px rgba(0,0,0,.35)"; });
-        cover.appendChild(f);
-      } else {
-        h.parentNode.insertBefore(f, h);
-      }
+      h.after(f);
     });
   }
 

@@ -141,3 +141,10 @@ window.llvBadge = function (e, v) {
     e.after(v);
   }
 };
+
+/* LLV-BADGE2: estrellas debajo del nombre, sin tapar nada */
+window.llvBadge = function (e, v) {
+  var centro = getComputedStyle(e).textAlign === "center";
+  v.style.cssText = "display:table;width:max-content;margin:4px " + (centro ? "auto" : "0") + " 2px;padding:3px 11px;border-radius:12px;background:linear-gradient(135deg,#FDE047,#F59E0B);color:#422006;font-size:13px;font-weight:900;line-height:1.3;box-shadow:0 2px 6px rgba(180,83,9,.35);white-space:nowrap";
+  e.after(v);
+};
