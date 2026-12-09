@@ -3487,3 +3487,13 @@ html:not(#z):not(#zz):not(#zzz):not(#zzzz):not(#zzzzz):not(#zzzzzz) #layoutAnima
 }
 html:not(#z):not(#zz):not(#zzz):not(#zzzz):not(#zzzzz):not(#zzzzzz) #layoutAnimacion h1, html:not(#z):not(#zz):not(#zzz):not(#zzzz):not(#zzzzz):not(#zzzzzz) #layoutAnimacion h2, html:not(#z):not(#zz):not(#zzz):not(#zzzz):not(#zzzzz):not(#zzzzzz) #layoutAnimacion h3 { color: #FFFFFF !important; }
 html:not(#z):not(#zz):not(#zzz):not(#zzzz):not(#zzzzz):not(#zzzzzz) #layoutAnimacion p { color: #CBD5E1 !important; }
+
+/* LLV-TOQUE-LIGERO */
+html:not(#z):not(#zz):not(#zzz):not(#zzzz):not(#zzzzz):not(#zzzzzz) :is(.rest-card-big, .rest-card-grid) { transition: transform .08s ease-out !important; }
+html:not(#z):not(#zz):not(#zzz):not(#zzzz):not(#zzzzz):not(#zzzzzz) :is(.rest-card-big, .rest-card-grid):active {
+  transform: scale(.98) !important;
+  animation: none !important;
+  filter: none !important;
+}
+html:not(#z):not(#zz):not(#zzz):not(#zzzz):not(#zzzzz):not(#zzzzzz) :is(.rest-card-big, .rest-card-grid):active::before, html:not(#z):not(#zz):not(#zzz):not(#zzzz):not(#zzzzz):not(#zzzzzz) :is(.rest-card-big, .rest-card-grid):active::after { animation: none !important; }
+/* /LLV-TOQUE-LIGERO */
