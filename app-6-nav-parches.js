@@ -112,6 +112,7 @@
       if (!(card && card.style.animation)) L.push({ id: "alerta", cerrar: () => clic("llvAlertBtn") });
     }
     if ($("llvVista")) L.push({ id: "foto", cerrar: () => window.llvCerrarVista() });
+    if ($("llvCalif")) L.push({ id: "calif", cerrar: () => window.llvCerrarCalif() });
     return L;
   }
 
