@@ -8584,17 +8584,30 @@ document.addEventListener("click", function (e) {
     fondo.appendChild(c);
     document.body.appendChild(fondo);
   }
-  async function revisar() {
+  var oyendo = "", parar = null;
+  function escuchar() {
     var x = JSON.parse(localStorage.getItem(K) || "null");
-    if (!x || document.hidden || document.getElementById("llvCalif")) return;
+    var id = x ? x.p : "";
+    if (id === oyendo) return;
+    if (parar) parar();
+    parar = null;
+    oyendo = id;
+    if (!x) return;
     var ref = db.collection("restaurantes").doc(x.r).collection("pedidos").doc(x.p);
-    var p = (await ref.get()).data();
-    if (!p) return;
-    var es = String(p.estado || "").toUpperCase();
-    if (/CANCEL|RECHAZ/.test(es)) localStorage.removeItem(K);
-    else if (/ENTREGAD|FINALIZAD|COMPLETAD/.test(es) && !document.getElementById("llvCalif")) mostrar(ref, p);
+    parar = ref.onSnapshot(function (doc) {
+      var p = doc.data();
+      if (!p) return;
+      var es = String(p.estado || "").toUpperCase();
+      if (/CANCEL|RECHAZ/.test(es) || p.calif_local) {
+        if (!document.getElementById("llvCalif")) localStorage.removeItem(K);
+      } else if (/ENTREGAD|FINALIZAD|COMPLETAD/.test(es) && !document.getElementById("llvCalif")) {
+        mostrar(ref, p);
+      }
+    }, function () {
+      setTimeout(function () { oyendo = ""; }, 15000);
+    });
   }
-  setInterval(function () { revisar().catch(function () {}); }, 15000);
+  setInterval(escuchar, 1000);
 })();
 
 /* LLV-ESTRELLAS */
