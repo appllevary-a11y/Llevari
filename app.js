@@ -7982,46 +7982,39 @@ document.addEventListener("click", function (e) {
   };
 })();
 
-/* LLV-POSICION */
-(function () {
-  var guardado = null, t = 0;
-  function enInicio(e) {
+
+/* LLV-POS-V2 */
+;(function () {
+  var pos = {}, dedo = 0;
+  function clave(x) {
     var c = document.getElementById("contRestaurantes");
-    if (!c || document.getElementById("listMenuPlatos")) return null;
-    return !e || c.contains(e.target) ? c : null;
-  }
-  function filas(c) {
-    var n = {};
-    return Array.prototype.filter.call(c.querySelectorAll("*"), function (x) {
-      return x.scrollWidth > x.clientWidth + 20;
-    }).map(function (x) {
-      n[x.className] = (n[x.className] || 0) + 1;
-      return { k: x.className + "#" + n[x.className], x: x };
+    if (!c || !c.contains(x) || document.getElementById("listMenuPlatos")) return "";
+    var iguales = Array.prototype.filter.call(c.getElementsByTagName(x.tagName), function (y) {
+      return y.className === x.className;
     });
+    return x.tagName + "." + x.className + "#" + iguales.indexOf(x);
   }
-  document.addEventListener("touchstart", function (e) {
-    if (enInicio(e)) guardado = null;
+  document.addEventListener("touchstart", function () { dedo = Date.now(); }, true);
+  document.addEventListener("scroll", function (e) {
+    var x = e.target;
+    if (!x.tagName || Date.now() - dedo > 1500) return;
+    var k = clave(x);
+    if (!k || x.scrollWidth <= x.clientWidth + 20) return;
+    dedo = Date.now();
+    pos[k] = x.scrollLeft;
   }, true);
-  document.addEventListener("click", function (e) {
-    var c = enInicio(e);
-    if (!c) return;
-    guardado = {};
-    filas(c).forEach(function (f) { guardado[f.k] = f.x.scrollLeft; });
-  }, true);
-  function reponer() {
-    t = 0;
-    var c = enInicio();
-    if (!c || !guardado) return;
-    filas(c).forEach(function (f) {
-      if (guardado[f.k] > 5 && f.x.scrollLeft < 5) {
-        f.x.style.scrollBehavior = "auto";
-        f.x.scrollLeft = guardado[f.k];
+  setInterval(function () {
+    var c = document.getElementById("contRestaurantes");
+    if (!c || Date.now() - dedo < 600) return;
+    c.querySelectorAll("div").forEach(function (x) {
+      if (x.scrollLeft > 5 || x.scrollWidth <= x.clientWidth + 20) return;
+      var v = pos[clave(x)];
+      if (v > 5) {
+        x.style.scrollBehavior = "auto";
+        x.scrollLeft = v;
       }
     });
-  }
-  new MutationObserver(function () {
-    if (!t) t = setTimeout(reponer, 60);
-  }).observe(document.body, { childList: true, subtree: true });
+  }, 250);
 })();
 /* LLV-REPETIR */
 ;(function () {
