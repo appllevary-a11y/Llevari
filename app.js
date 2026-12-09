@@ -8139,7 +8139,7 @@ document.addEventListener("click", function (e) {
   };
 })();
 
-/* LLV-NOTA-VISIBLE */
+/* LLV-NOTA-V3 */
 ;(function () {
   var t = document.getElementById("llvNota");
   if (!t) return;
@@ -8149,12 +8149,29 @@ document.addEventListener("click", function (e) {
       if (i > 0) el.style.setProperty(r.slice(0, i), r.slice(i + 1), "important");
     });
   }
-  var h = document.createElement("div");
-  h.textContent = "📝 ¿Alguna indicación? (opcional)";
-  css(h, "margin:18px 16px 8px;font-size:17px;font-weight:800;color:#C2410C");
-  t.parentNode.insertBefore(h, t);
-  t.placeholder = "Toca aquí: sin cebolla, tocar el portón...";
-  css(t, "margin:0 auto 14px;border:2px solid #F97316;background:#FFF7ED;color:#111;box-shadow:0 4px 14px rgba(249,115,22,.3)");
+  function nuevo(tag, s, txt) {
+    var x = document.createElement(tag);
+    css(x, s);
+    if (txt) x.textContent = txt;
+    return x;
+  }
+  var caja = nuevo("div", "margin:14px 16px;padding:16px;border-radius:22px;background:#fff;box-shadow:0 8px 24px rgba(76,29,149,.16)");
+  t.parentNode.insertBefore(caja, t);
+  caja.appendChild(nuevo("div", "font-size:17px;font-weight:800;color:#14102E", "✍️ Nota para tu pedido"));
+  caja.appendChild(nuevo("div", "font-size:13px;color:#6B6890;margin:2px 0 10px", "Opcional. Toca una o escribe la tuya."));
+  var fila = nuevo("div", "display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px");
+  ["Sin cebolla", "Sin chile", "Llamar al llegar", "Tocar el portón"].forEach(function (op) {
+    var b = nuevo("button", "border:0;border-radius:20px;padding:8px 13px;background:#EDE9FE;color:#5B21B6;font-size:13px;font-weight:700", "+ " + op);
+    b.type = "button";
+    b.onclick = function () {
+      if (t.value.indexOf(op) < 0) t.value = (t.value ? t.value + ", " : "") + op;
+    };
+    fila.appendChild(b);
+  });
+  caja.appendChild(fila);
+  caja.appendChild(t);
+  t.placeholder = "Ej.: casa azul, frente a la pulpería";
+  css(t, "width:100%;margin:0;border:2px solid #C4B5FD;border-radius:14px;background:#FAF9FF;color:#14102E;box-shadow:none");
 })();
 /* LLV-LOADER-PLATO: aviso de carga mientras salen bebidas y sugerencias */
 (function () {
