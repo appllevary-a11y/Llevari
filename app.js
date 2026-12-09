@@ -8652,13 +8652,12 @@ window.llvBadge = function (e, v) {
   var info = e.parentElement;
   var foto = info.previousElementSibling;
   if (foto && foto.offsetHeight >= 90) {
-    info.style.position = "relative";
-    info.style.overflow = "visible";
+    if (getComputedStyle(foto).position === "static") foto.style.position = "relative";
     v.style.position = "absolute";
     v.style.left = "12px";
-    v.style.top = "-18px";
+    v.style.bottom = "10px"; v.style.padding = "4px 11px"; v.style.fontSize = "14px";
     v.style.zIndex = "4";
-    info.appendChild(v);
+    foto.appendChild(v);
   } else {
     v.style.margin = "4px 0";
     e.after(v);
@@ -8955,7 +8954,16 @@ window.llvBadge = function (e, v) {
       f.style.cssText = "display:flex;gap:6px;flex-wrap:wrap;margin:0 0 5px";
       if (g.p) f.appendChild(pill("🔥 Popular", "#FFEDD5", "#C2410C"));
       if (g.n) f.appendChild(pill("🆕 Nuevo", "#DCFCE7", "#166534"));
-      h.parentNode.insertBefore(f, h);
+      var b = c.querySelector(".badge-status");
+      var cover = b && b.parentNode;
+      if (cover) {
+        if (getComputedStyle(cover).position === "static") cover.style.position = "relative";
+        f.style.cssText = "position:absolute;z-index:3;display:flex;gap:6px;flex-wrap:wrap;left:" + (b.offsetLeft || 22) + "px;top:" + ((b.offsetTop || 22) + (b.offsetHeight || 34) + 6) + "px";
+        Array.prototype.forEach.call(f.children, function (s) { s.style.boxShadow = "0 2px 8px rgba(0,0,0,.35)"; });
+        cover.appendChild(f);
+      } else {
+        h.parentNode.insertBefore(f, h);
+      }
     });
   }
 

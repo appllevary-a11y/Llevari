@@ -130,13 +130,12 @@ window.llvBadge = function (e, v) {
   var info = e.parentElement;
   var foto = info.previousElementSibling;
   if (foto && foto.offsetHeight >= 90) {
-    info.style.position = "relative";
-    info.style.overflow = "visible";
+    if (getComputedStyle(foto).position === "static") foto.style.position = "relative";
     v.style.position = "absolute";
     v.style.left = "12px";
-    v.style.top = "-18px";
+    v.style.bottom = "10px"; v.style.padding = "4px 11px"; v.style.fontSize = "14px";
     v.style.zIndex = "4";
-    info.appendChild(v);
+    foto.appendChild(v);
   } else {
     v.style.margin = "4px 0";
     e.after(v);
