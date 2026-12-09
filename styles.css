@@ -3511,3 +3511,13 @@ html body *, html body *::before, html body *::after {
   contain-intrinsic-size: auto 120px;
 }
 /* /LLV-MENU-LIGERO */
+
+/* LLV-CENTRAR-NOMBRES */
+html:not(#z):not(#zz):not(#zzz):not(#zzzz):not(#zzzzz):not(#zzzzzz) .rest-card-big .rest-card-body {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+}
+html:not(#z):not(#zz):not(#zzz):not(#zzzz):not(#zzzzz):not(#zzzzzz) .rest-card-big .rest-card-body h4 { text-align: center !important; width: 100% !important; }
+/* /LLV-CENTRAR-NOMBRES */
