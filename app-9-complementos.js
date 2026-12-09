@@ -266,7 +266,7 @@
   document.addEventListener("touchstart", function () { dedo = Date.now(); }, true);
   document.addEventListener("scroll", function (e) {
     var x = e.target;
-    if (!x.tagName || Date.now() - dedo > 1500) return;
+    if (!x.tagName || Date.now() - dedo > 1500 || x.scrollWidth <= x.clientWidth + 20) return;
     var k = clave(x);
     if (!k || x.scrollWidth <= x.clientWidth + 20) return;
     dedo = Date.now();

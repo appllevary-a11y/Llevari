@@ -102,7 +102,7 @@
   async function pintar() {
     t = 0;
     var c = document.getElementById("contRestaurantes");
-    if (!c) return;
+    if (!c || document.getElementById("listMenuPlatos")) return;
     var s = await restaurantesRapido(), notas = {};
     s.docs.forEach(function (doc) {
       var x = doc.data();

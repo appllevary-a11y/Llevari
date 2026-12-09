@@ -7997,7 +7997,7 @@ document.addEventListener("click", function (e) {
   document.addEventListener("touchstart", function () { dedo = Date.now(); }, true);
   document.addEventListener("scroll", function (e) {
     var x = e.target;
-    if (!x.tagName || Date.now() - dedo > 1500) return;
+    if (!x.tagName || Date.now() - dedo > 1500 || x.scrollWidth <= x.clientWidth + 20) return;
     var k = clave(x);
     if (!k || x.scrollWidth <= x.clientWidth + 20) return;
     dedo = Date.now();
@@ -8623,7 +8623,7 @@ document.addEventListener("click", function (e) {
   async function pintar() {
     t = 0;
     var c = document.getElementById("contRestaurantes");
-    if (!c) return;
+    if (!c || document.getElementById("listMenuPlatos")) return;
     var s = await restaurantesRapido(), notas = {};
     s.docs.forEach(function (doc) {
       var x = doc.data();

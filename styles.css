@@ -3497,3 +3497,10 @@ html:not(#z):not(#zz):not(#zzz):not(#zzzz):not(#zzzzz):not(#zzzzzz) :is(.rest-ca
 }
 html:not(#z):not(#zz):not(#zzz):not(#zzzz):not(#zzzzz):not(#zzzzzz) :is(.rest-card-big, .rest-card-grid):active::before, html:not(#z):not(#zz):not(#zzz):not(#zzzz):not(#zzzzz):not(#zzzzzz) :is(.rest-card-big, .rest-card-grid):active::after { animation: none !important; }
 /* /LLV-TOQUE-LIGERO */
+
+/* LLV-SIN-BLUR */
+html body *, html body *::before, html body *::after {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+/* /LLV-SIN-BLUR */
