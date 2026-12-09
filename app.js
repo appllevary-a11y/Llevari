@@ -7803,11 +7803,11 @@ document.addEventListener("click", function (e) {
       wrap.id = "dishComp";
       var tt = document.createElement("div");
       tt.className = "sug-title";
-      tt.textContent = "¿Algo para tomar? 🥤";
+      tt.textContent = "Complementa tu pedido 🍟";
       wrap.appendChild(tt); var rowsC = document.createElement("div"); rowsC.className = "comp-fila"; wrap.appendChild(rowsC);
       items.slice(0, 4).forEach(function (s) {
         var row = document.createElement("div"); row.className = "sug-row";
-        var th = document.createElement("div"); th.className = "sug-thumb"; th.textContent = "🥤";
+        var th = document.createElement("div"); th.className = "sug-thumb"; th.textContent = "🍟";
         if (s.pImg) { var im = document.createElement("img"); im.onerror = function () { im.remove(); }; im.src = s.pImg; th.appendChild(im); }
         var info = document.createElement("div"); info.className = "sug-info";
         var nb = document.createElement("b"); nb.textContent = s.pNom;
@@ -8193,7 +8193,7 @@ document.addEventListener("click", function (e) {
         box.id = "dishCargando";
         var sp = document.createElement("i");
         var tx = document.createElement("span");
-        tx.textContent = "Cargando bebidas y sugerencias…";
+        tx.textContent = "Cargando complementos y sugerencias…";
         box.appendChild(sp); box.appendChild(tx);
         cont.appendChild(box);
         var t0 = Date.now(), visto = 0;

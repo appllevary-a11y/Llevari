@@ -16,7 +16,7 @@
         box.id = "dishCargando";
         var sp = document.createElement("i");
         var tx = document.createElement("span");
-        tx.textContent = "Cargando bebidas y sugerencias…";
+        tx.textContent = "Cargando complementos y sugerencias…";
         box.appendChild(sp); box.appendChild(tx);
         cont.appendChild(box);
         var t0 = Date.now(), visto = 0;
