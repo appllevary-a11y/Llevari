@@ -8686,7 +8686,18 @@ window.llvBadge = function (e, v) {
       else if (orden === "mayor") d = precio(b) - precio(a);
       return d || (a.dataset.llvi - b.dataset.llvi);
     });
-    rows.forEach(function (r) { l.appendChild(r); });
+    l.style.minHeight = l.offsetHeight + "px";
+    var cur = Array.prototype.slice.call(l.querySelectorAll(":scope > .product-row-card"));
+    rows.forEach(function (r, i) {
+      r.style.setProperty("animation", "none", "important");
+      r.style.setProperty("transition", "none", "important");
+      if (cur[i] !== r) {
+        l.insertBefore(r, cur[i]);
+        cur.splice(cur.indexOf(r), 1);
+        cur.splice(i, 0, r);
+      }
+    });
+    requestAnimationFrame(function () { l.style.minHeight = ""; });
     setTimeout(function () { busy = false; }, 0);
   }
 
@@ -8714,6 +8725,8 @@ window.llvBadge = function (e, v) {
         chips(bar);
         aplicar();
       };
+      if (!bar.firstChild) b.style.setProperty("margin-left", "auto", "important");
+      if (c[0] === "mayor") b.style.setProperty("margin-right", "auto", "important");
       bar.appendChild(b);
     });
   }
