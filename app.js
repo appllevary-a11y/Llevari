@@ -8117,7 +8117,7 @@ document.addEventListener("click", function (e) {
   t.maxLength = 150;
   t.rows = 2;
   t.placeholder = "📝 Nota (opcional): sin cebolla, tocar el portón...";
-  t.style.cssText = "display:block;box-sizing:border-box;width:calc(100% - 32px);margin:12px auto;padding:12px;border-radius:14px;border:1px solid #CBD5E1;background:#fff;color:#111;font:500 15px system-ui,sans-serif;resize:none";
+  t.style.cssText = "display:block;box-sizing:border-box;width:calc(100% - 32px);margin:12px auto;padding:12px;border-radius:14px;border:1px solid #CBD5E1;background:#fff;color:#111;font:500 16px system-ui,sans-serif;resize:none";
   card.parentNode.insertBefore(t, card.nextSibling);
 
   var rest = "";
@@ -8563,7 +8563,7 @@ document.addEventListener("click", function (e) {
     c.appendChild(nuevo("div", "font-size:20px;font-weight:800", "¡Pedido entregado! 🎉"));
     var loc = estrellas(c, p.restaurante_nombre || "El restaurante");
     var rep = null;
-    var t = nuevo("textarea", "width:100%;box-sizing:border-box;margin:14px 0;padding:10px;border-radius:12px;border:1px solid #CBD5E1;background:#fff;color:#111;font-size:14px");
+    var t = nuevo("textarea", "width:100%;box-sizing:border-box;margin:14px 0;padding:10px;border-radius:12px;border:1px solid #CBD5E1;background:#fff;color:#111;font-size:16px");
     t.maxLength = 200;
     t.placeholder = "Comentario (opcional)";
     var ok = nuevo("button", "width:100%;border:0;border-radius:14px;padding:13px;background:#5B21B6;color:#fff;font-weight:800;font-size:16px", "Enviar calificación");

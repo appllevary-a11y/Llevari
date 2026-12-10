@@ -7,7 +7,7 @@
   t.maxLength = 150;
   t.rows = 2;
   t.placeholder = "📝 Nota (opcional): sin cebolla, tocar el portón...";
-  t.style.cssText = "display:block;box-sizing:border-box;width:calc(100% - 32px);margin:12px auto;padding:12px;border-radius:14px;border:1px solid #CBD5E1;background:#fff;color:#111;font:500 15px system-ui,sans-serif;resize:none";
+  t.style.cssText = "display:block;box-sizing:border-box;width:calc(100% - 32px);margin:12px auto;padding:12px;border-radius:14px;border:1px solid #CBD5E1;background:#fff;color:#111;font:500 16px system-ui,sans-serif;resize:none";
   card.parentNode.insertBefore(t, card.nextSibling);
 
   var rest = "";
