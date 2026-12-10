@@ -37,15 +37,15 @@
   function mostrar(ref, p) {
     var fondo = nuevo("div", "position:fixed;top:0;left:0;right:0;bottom:0;z-index:100001;background:rgba(15,23,42,.75);display:flex;align-items:center;justify-content:center;padding:18px");
     fondo.id = "llvCalif";
-    var c = nuevo("div", "background:#fff;color:#14102E;border-radius:22px;padding:20px;width:100%;max-width:340px;text-align:center;font-family:system-ui,sans-serif");
+    var c = nuevo("div", (matchMedia("(prefers-color-scheme: dark)").matches ? "background:#1F1A30;color:#F5F3FF;" : "background:#fff;color:#14102E;") + "border-radius:22px;padding:20px;width:100%;max-width:340px;text-align:center;font-family:system-ui,sans-serif");
     c.appendChild(nuevo("div", "font-size:20px;font-weight:800", "¡Pedido entregado! 🎉"));
     var loc = estrellas(c, p.restaurante_nombre || "El restaurante");
     var rep = null;
-    var t = nuevo("textarea", "width:100%;box-sizing:border-box;margin:14px 0;padding:10px;border-radius:12px;border:1px solid #CBD5E1;background:#fff;color:#111;font-size:16px");
+    var t = nuevo("textarea", "width:100%;box-sizing:border-box;margin:14px 0;padding:10px;border-radius:12px;border:1px solid #CBD5E1;" + (matchMedia("(prefers-color-scheme: dark)").matches ? "background:#2D2646;color:#F5F3FF;" : "background:#fff;color:#111;") + "font-size:16px");
     t.maxLength = 200;
     t.placeholder = "Comentario (opcional)";
     var ok = nuevo("button", "width:100%;border:0;border-radius:14px;padding:13px;background:#5B21B6;color:#fff;font-weight:800;font-size:16px", "Enviar calificación");
-    var no = nuevo("button", "border:0;background:none;color:#6B6890;margin-top:10px;font-size:14px", "Ahora no");
+    var no = nuevo("button", "border:0;background:none;color:inherit;opacity:.65;margin-top:10px;font-size:14px", "Ahora no");
     ok.onclick = function () {
       if (!loc.n || (rep && !rep.n)) return alert("Toca las estrellas para calificar.");
       ok.disabled = true;

@@ -65,3 +65,24 @@
   t.placeholder = "Ej.: casa azul, frente a la pulpería";
   css(t, "width:100%;margin:0;border:2px solid #C4B5FD;border-radius:14px;background:#FAF9FF;color:#14102E;box-shadow:none");
 })();
+
+/* LLV-NOTA-OSCURO */
+;(function () {
+  if (!matchMedia("(prefers-color-scheme: dark)").matches) return;
+  var t = document.getElementById("llvNota");
+  if (!t || !t.parentNode) return;
+  function f(el, s) {
+    for (var k in s) el.style.setProperty(k, s[k], "important");
+  }
+  var caja = t.parentNode;
+  f(caja, { "background": "#1F1A30", "color": "#F5F3FF", "border": "1px solid #3B3358", "box-shadow": "0 8px 24px rgba(0,0,0,.4)" });
+  if (caja.children[0]) f(caja.children[0], { "color": "#F5F3FF" });
+  if (caja.children[1]) f(caja.children[1], { "color": "#A8A3C7" });
+  caja.querySelectorAll("button").forEach(function (b) {
+    f(b, { "background": "#2D2646", "color": "#C4B5FD" });
+  });
+  f(t, { "background": "#2D2646", "color": "#F5F3FF", "border-color": "#5B4B8A" });
+  var st = document.createElement("style");
+  st.textContent = "#llvNota::placeholder{color:#8F89B0!important;opacity:1}";
+  document.head.appendChild(st);
+})();
