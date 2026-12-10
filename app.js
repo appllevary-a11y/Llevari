@@ -9358,11 +9358,24 @@ window.llvBadge = function (e, v) {
     inicio();
   }
   var SVG='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13v-1a9 9 0 0 1 18 0v1"/><path d="M21 15a2 2 0 0 1-2 2h-1v-5h1a2 2 0 0 1 2 2z"/><path d="M3 15a2 2 0 0 0 2 2h1v-5H5a2 2 0 0 0-2 2z"/><path d="M21 17v1a3 3 0 0 1-3 3h-4"/></svg>';
+  function ajustar(){
+    var b=document.getElementById("llvAyudaBtn"); if(!b) return;
+    if(document.getElementById("llvAyuda")) return;
+    var tab=document.getElementById("tabInicio"), nav=document.getElementById("navBar"), ok=false;
+    if(tab && nav && tab.classList.contains("active")){
+      var r=nav.getBoundingClientRect();
+      if(r.height>0){
+        var el=document.elementFromPoint(r.left+r.width/2, r.top+r.height/2);
+        if(el && nav.contains(el)){ ok=true; b.style.bottom=Math.round(window.innerHeight-r.top+12)+"px"; }
+      }
+    }
+    b.style.display = ok ? "flex" : "none";
+  }
   function montar(){
     if(document.getElementById("llvAyudaBtn")) return;
     var b=document.createElement("button");
     b.id="llvAyudaBtn"; b.type="button"; b.setAttribute("aria-label","Ayuda"); b.innerHTML=SVG;
-    b.addEventListener("click",abrir);
+    b.addEventListener("click",abrir); b.style.display="none"; setInterval(ajustar,500);
     document.body.appendChild(b);
   }
   if(document.body) montar(); else document.addEventListener("DOMContentLoaded",montar);
