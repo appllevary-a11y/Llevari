@@ -9120,6 +9120,20 @@ window.llvBadge = function (e, v) {
     msg("Inicia sesión para usar el soporte"); return true;
   }
 
+  function listo(){
+    return new Promise(function(ok){
+      try{
+        if(typeof auth==="undefined" || auth.currentUser) return ok();
+        var u=null, t=setTimeout(function(){ try{ if(u) u(); }catch(e){} ok(); },8000);
+        u=auth.onAuthStateChanged(function(user){ if(user){ clearTimeout(t); try{ u(); }catch(e){} ok(); } });
+      }catch(e){ ok(); }
+    });
+  }
+  function leer(fn){
+    return listo().then(fn).catch(function(){
+      return new Promise(function(r){ setTimeout(r,1500); }).then(listo).then(fn);
+    });
+  }
   function inicio(){
     var b=vista("Centro de soporte",null);
     sub(b,"¿En qué podemos ayudarte?");
@@ -9168,7 +9182,7 @@ window.llvBadge = function (e, v) {
     var b=vista("Pedidos recientes",reportar);
     var info=sub(b,"Buscando...");
     if(sinServidor()) return;
-    db.collection("clientes").doc(miTelefono).collection("mis_pedidos").get().then(function(snap){
+    leer(function(){ return db.collection("clientes").doc(miTelefono).collection("mis_pedidos").get(); }).then(function(snap){
       var ds=snap.docs.slice().sort(function(x,y){ return ord(y)-ord(x); }).slice(0,5);
       info.textContent = ds.length ? "Elige el pedido:" : "Aún no tienes pedidos.";
       ds.forEach(function(d){
@@ -9188,7 +9202,7 @@ window.llvBadge = function (e, v) {
     var b=vista("Mis reportes",reportar);
     var info=sub(b,"Cargando...");
     if(sinServidor()) return;
-    db.collection("reportes").where("cliente_telefono","==",miTelefono).get().then(function(snap){
+    leer(function(){ return db.collection("reportes").where("cliente_telefono","==",miTelefono).get(); }).then(function(snap){
       info.textContent = snap.empty ? "Aún no has enviado reportes." : "Toca un reporte para abrir el chat:";
       snap.docs.forEach(function(d){
         var m=d.data(), tipo=m.tipo||"Reporte", ult=m.ultimo_mensaje||m.mensaje||"";
@@ -9206,7 +9220,7 @@ window.llvBadge = function (e, v) {
     if(sinServidor()) return;
     var pm=pedido?pedido.data():null, pid=pm?(pm.pId||pedido.id):null;
     msg("Abriendo chat...");
-    db.collection("reportes").where("cliente_telefono","==",miTelefono).get().then(function(snap){
+    leer(function(){ return db.collection("reportes").where("cliente_telefono","==",miTelefono).get(); }).then(function(snap){
       if(!card) return;
       var abierto=null, mejor=-1;
       snap.docs.forEach(function(d){
@@ -9292,9 +9306,17 @@ window.llvBadge = function (e, v) {
       var v=p.exists?p.data().vaciado_cliente_ts:0; corte=Number(v)||0; pintar();
     },function(){});
     var u2=h.ref.collection("mensajes").orderBy("ts").onSnapshot({includeMetadataChanges:true},function(s){
-      docs=s.docs; pintar(); lista.scrollTop=lista.scrollHeight;
-    },function(e){ lista.textContent="No se pudo cargar el chat ("+((e&&e.code)||"error")+")"; });
-    unsub=function(){ u1(); u2(); };
+      h.reint=0; docs=s.docs; pintar(); lista.scrollTop=lista.scrollHeight;
+    },function(e){
+      if(unsub!==mia) return;
+      if(!h.reint){
+        h.reint=1; lista.textContent="Reconectando...";
+        listo().then(function(){ setTimeout(function(){ if(unsub===mia && card) chat(titulo,h,atras); },1200); });
+        return;
+      }
+      lista.textContent="No se pudo cargar el chat ("+((e&&e.code)||"error")+")";
+    });
+    unsub=function(){ u1(); u2(); }; var mia=unsub;
     var topb=card.querySelector(".ay-top"), tr=document.createElement("button");
     tr.type="button"; tr.className="ay-back"; tr.textContent="🗑"; tr.setAttribute("aria-label","Vaciar chat");
     topb.insertBefore(tr, card.querySelector(".ay-x"));
