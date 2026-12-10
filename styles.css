@@ -3521,3 +3521,13 @@ html:not(#z):not(#zz):not(#zzz):not(#zzzz):not(#zzzzz):not(#zzzzzz) .rest-card-b
 }
 html:not(#z):not(#zz):not(#zzz):not(#zzzz):not(#zzzzz):not(#zzzzzz) .rest-card-big .rest-card-body h4 { text-align: center !important; width: 100% !important; }
 /* /LLV-CENTRAR-NOMBRES */
+
+/* LLV-BANNER-BOTON */
+html:not(#z):not(#zz):not(#zzz):not(#zzzz):not(#zzzzz):not(#zzzzzz) .hero-cta {
+  background: #FFFFFF !important;
+  color: #5B21B6 !important;
+  box-shadow: 0 6px 16px rgba(0,0,0,.28) !important;
+  border: 0 !important;
+}
+html:not(#z):not(#zz):not(#zzz):not(#zzzz):not(#zzzzz):not(#zzzzzz) .hero-cta * { color: #5B21B6 !important; }
+/* /LLV-BANNER-BOTON */
