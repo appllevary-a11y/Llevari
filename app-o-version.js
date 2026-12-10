@@ -62,3 +62,42 @@
     if (!document.hidden) setTimeout(revisar, 800);
   });
 })();
+
+/* LLV-ACTUALIZAR-REAL */
+(function(){
+  async function actualizarReal(btn){
+    try{ if(btn){ btn.textContent="Actualizando…"; btn.style.opacity=".7"; btn.style.pointerEvents="none"; } }catch(e){}
+    try{
+      if(navigator.serviceWorker && navigator.serviceWorker.getRegistrations){
+        var regs = await navigator.serviceWorker.getRegistrations();
+        for(var i=0;i<regs.length;i++){ try{ await regs[i].unregister(); }catch(e){} }
+      }
+    }catch(e){}
+    try{
+      if(window.caches && caches.keys){
+        var ks = await caches.keys();
+        for(var j=0;j<ks.length;j++){ try{ await caches.delete(ks[j]); }catch(e){} }
+      }
+    }catch(e){}
+    try{
+      var base = location.href.split("#")[0].split("?")[0];
+      var r = await fetch(base, {cache:"reload"});
+      var html = await r.text();
+      var urls = [];
+      var re = /(?:src|href)=["']([^"']*(?:app\.js|styles\.css)[^"']*)["']/g, m;
+      while((m = re.exec(html))){ urls.push(new URL(m[1], base).href); }
+      for(var k=0;k<urls.length;k++){ try{ await fetch(urls[k], {cache:"reload"}); }catch(e){} }
+    }catch(e){}
+    location.reload();
+  }
+  document.addEventListener("click", function(ev){
+    var t = ev.target && ev.target.closest ? ev.target.closest("button,a,div,span") : null;
+    if(!t) return;
+    var txt = (t.textContent||"").trim();
+    if(txt === "Actualizar ahora"){
+      ev.stopImmediatePropagation();
+      ev.preventDefault();
+      actualizarReal(t);
+    }
+  }, true);
+})();
