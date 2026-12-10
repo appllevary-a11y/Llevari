@@ -4698,6 +4698,7 @@ if (window.MutationObserver) {
     if ($("llvVista")) L.push({ id: "foto", cerrar: () => window.llvCerrarVista() });
     if ($("llvCalif")) L.push({ id: "calif", cerrar: () => window.llvCerrarCalif() });
     if ($("llvConfirm")) L.push({ id: "conf", cerrar: () => window.llvCerrarConfirm() });
+    if ($("llvVersion")) L.push({ id: "vers", cerrar: () => window.llvCerrarVersion() });
     return L;
   }
 
@@ -8922,30 +8923,42 @@ window.llvBadge = function (e, v) {
   if (!m) return;
   var actual = m[1], avisado = "", verificando = false;
 
+  function el(tag, css, txt) {
+    var x = document.createElement(tag);
+    x.style.cssText = css;
+    if (txt) x.textContent = txt;
+    return x;
+  }
+
+  window.llvCerrarVersion = function () {
+    var v = document.getElementById("llvVersion");
+    if (v) v.remove();
+  };
+
   function aviso(nueva) {
     if (document.getElementById("llvVersion")) return;
     avisado = nueva;
-    var b = document.createElement("div");
-    b.id = "llvVersion";
-    b.style.cssText = "position:fixed;z-index:100001;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 10px);display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:18px;background:linear-gradient(135deg,#7C3AED,#5B21B6);color:#fff;font-family:system-ui,sans-serif;box-shadow:0 10px 28px rgba(76,29,149,.45)";
-    var t = document.createElement("div");
-    t.style.cssText = "flex:1;min-width:0;font-size:14px;font-weight:700;line-height:1.3";
-    t.textContent = "🔄 Hay una versión nueva de Llevari";
-    var ok = document.createElement("button");
+    var osc = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches;
+    var fondo = el("div", "position:fixed;top:0;left:0;right:0;bottom:0;z-index:100001;background:rgba(15,23,42,.68);display:flex;align-items:center;justify-content:center;padding:22px;opacity:0;transition:opacity .2s ease");
+    fondo.id = "llvVersion";
+    var c = el("div", "width:100%;max-width:340px;box-sizing:border-box;padding:28px 22px 20px;border-radius:28px;text-align:center;font-family:system-ui,sans-serif;transform:scale(.92);transition:transform .25s cubic-bezier(.2,1.2,.4,1);box-shadow:0 22px 56px rgba(0,0,0,.4);background:" + (osc ? "#1F1A30;color:#F5F3FF" : "#fff;color:#14102E"));
+    c.appendChild(el("div", "width:76px;height:76px;margin:0 auto 16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:38px;background:linear-gradient(135deg,#7C3AED,#5B21B6);box-shadow:0 10px 24px rgba(91,33,182,.45)", "🚀"));
+    c.appendChild(el("div", "font-size:22px;font-weight:800;margin-bottom:8px", "¡Nueva versión disponible!"));
+    c.appendChild(el("div", "font-size:15px;line-height:1.45;opacity:.75;margin-bottom:22px", "Actualiza ahora para tener las últimas mejoras de Llevari."));
+    var ok = el("button", "display:block;width:100%;border:0;border-radius:16px;padding:15px;font-size:16px;font-weight:800;color:#fff;outline:none;-webkit-tap-highlight-color:transparent;background:linear-gradient(135deg,#7C3AED,#5B21B6);box-shadow:0 8px 20px rgba(91,33,182,.4)", "Actualizar ahora");
     ok.type = "button";
-    ok.textContent = "Actualizar";
-    ok.style.cssText = "flex:0 0 auto;border:0;border-radius:12px;padding:9px 14px;background:#fff;color:#5B21B6;font-size:14px;font-weight:800";
-    ok.onclick = function () { location.reload(); };
-    var x = document.createElement("button");
-    x.type = "button";
-    x.textContent = "✕";
-    x.setAttribute("aria-label", "Después");
-    x.style.cssText = "flex:0 0 auto;border:0;background:none;color:#fff;opacity:.75;font-size:16px;padding:6px";
-    x.onclick = function () { b.remove(); };
-    b.appendChild(t);
-    b.appendChild(ok);
-    b.appendChild(x);
-    document.body.appendChild(b);
+    ok.onclick = function () { ok.textContent = "Actualizando…"; location.reload(); };
+    var no = el("button", "display:block;width:100%;margin-top:6px;border:0;background:none;padding:12px;font-size:14px;font-weight:700;opacity:.6;color:inherit", "Ahora no");
+    no.type = "button";
+    no.onclick = window.llvCerrarVersion;
+    c.appendChild(ok);
+    c.appendChild(no);
+    fondo.appendChild(c);
+    document.body.appendChild(fondo);
+    requestAnimationFrame(function () {
+      fondo.style.opacity = "1";
+      c.style.transform = "none";
+    });
   }
 
   function revisar() {

@@ -114,6 +114,7 @@
     if ($("llvVista")) L.push({ id: "foto", cerrar: () => window.llvCerrarVista() });
     if ($("llvCalif")) L.push({ id: "calif", cerrar: () => window.llvCerrarCalif() });
     if ($("llvConfirm")) L.push({ id: "conf", cerrar: () => window.llvCerrarConfirm() });
+    if ($("llvVersion")) L.push({ id: "vers", cerrar: () => window.llvCerrarVersion() });
     return L;
   }
 
