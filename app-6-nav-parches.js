@@ -115,6 +115,7 @@
     if ($("llvCalif")) L.push({ id: "calif", cerrar: () => window.llvCerrarCalif() });
     if ($("llvConfirm")) L.push({ id: "conf", cerrar: () => window.llvCerrarConfirm() });
     if ($("llvVersion")) L.push({ id: "vers", cerrar: () => window.llvCerrarVersion() });
+  if(document.getElementById("llvAyuda")) L.push({id:"ayuda",cerrar:function(){window.llvCerrarAyuda&&window.llvCerrarAyuda();}});
     return L;
   }
 
