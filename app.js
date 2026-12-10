@@ -9055,10 +9055,17 @@ window.llvBadge = function (e, v) {
   var old=document.getElementById("llvAyudaCss"); if(old) old.remove();
   var css=document.createElement("style"); css.id="llvAyudaCss";
   css.textContent=
-    "#llvAyudaBtn{position:fixed;left:14px;bottom:96px;width:46px;height:46px;border-radius:50%;border:none;background:#5B21B6;color:#fff;font-size:22px;font-weight:800;box-shadow:0 4px 14px rgba(91,33,182,.45);z-index:900;display:flex;align-items:center;justify-content:center;cursor:pointer}"+
+    "#llvAyudaBtn{position:fixed;left:14px;bottom:96px;width:46px;height:46px;border-radius:50%;border:none;background:linear-gradient(135deg,#8B2BFF,#5A12D6);color:#fff;font-size:22px;font-weight:800;box-shadow:0 4px 14px rgba(91,33,182,.45);z-index:900;display:flex;align-items:center;justify-content:center;cursor:pointer}"+
     "#llvAyuda{position:fixed;inset:0;background:rgba(10,12,30,.55);z-index:10000;display:flex;align-items:flex-end;justify-content:center}"+
     "#llvAyuda .ay-card{width:100%;max-width:520px;max-height:85vh;overflow:auto;background:#fff;color:#1f2433;border-radius:22px 22px 0 0;padding:14px 14px 20px;box-shadow:0 -8px 30px rgba(0,0,0,.25);display:flex;flex-direction:column}"+
+    "#llvAyuda .ay-card{position:relative}"+
     "#llvAyuda .ay-card.alto{height:85vh}"+
+    "#llvAyuda .ay-conf{position:absolute;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;border-radius:22px 22px 0 0;z-index:5}"+
+    "#llvAyuda .ay-conf-c{background:#fff;color:#1f2433;border-radius:18px;padding:18px;width:84%;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}"+
+    "#llvAyuda .ay-conf-c p{margin:0 0 14px;font-size:15px;line-height:1.4}"+
+    "#llvAyuda .ay-conf-c button{border:none;border-radius:12px;padding:11px 16px;margin:0 5px;font-size:15px;font-weight:700;background:rgba(120,120,140,.2);color:inherit}"+
+    "#llvAyuda .ay-conf-c button.si{background:#E11D48;color:#fff}"+
+    "#llvAyuda.oscuro .ay-conf-c{background:#2d3140;color:#eef0ff}"+
     "#llvAyuda .ay-top{display:flex;align-items:center;gap:8px;margin-bottom:8px}"+
     "#llvAyuda .ay-top b{flex:1;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"+
     "#llvAyuda .ay-x,#llvAyuda .ay-back{border:none;background:rgba(120,120,140,.18);color:inherit;width:36px;height:36px;border-radius:50%;font-size:17px;flex:none}"+
@@ -9169,7 +9176,7 @@ window.llvBadge = function (e, v) {
         var t=(m.restaurante_nombre||"Pedido")+"\n"+(m.nombre_plato||"")+"\nL. "+(m.total!=null?m.total:"");
         op(b,"🧾",t,function(){ motivos(d); });
       });
-    }).catch(function(){ info.textContent="No se pudieron cargar tus pedidos."; });
+    }).catch(function(e){ info.textContent="No se pudieron cargar tus pedidos ("+((e&&e.code)||"error")+")"; });
   }
   function motivos(pedido){
     var b=vista("¿Qué pasó?",recientes);
@@ -9189,7 +9196,7 @@ window.llvBadge = function (e, v) {
           chat(tipo,{ref:d.ref,datos:{},nuevo:false,previo:m.mensaje||null},misReportes);
         });
       });
-    }).catch(function(){ info.textContent="No se pudieron cargar tus reportes."; });
+    }).catch(function(e){ info.textContent="No se pudieron cargar tus reportes ("+((e&&e.code)||"error")+")"; });
   }
   function chatAdmin(){
     if(sinServidor()) return;
@@ -9220,7 +9227,7 @@ window.llvBadge = function (e, v) {
         if(pm){ h.datos.pedido_id=pid; h.datos.rest_id=pm.rId||""; h.datos.restaurante_nombre=pm.restaurante_nombre||""; }
       }
       chat(tipo,h,atras);
-    }).catch(function(){ msg("No se pudo abrir el chat. Intenta de nuevo."); atras(); });
+    }).catch(function(e){ msg("No se pudo abrir el chat ("+((e&&e.code)||"error")+")"); atras(); });
   }
   function enviar(h,texto,imagen){
     var t=Date.now(), eraNuevo=h.nuevo;
@@ -9233,7 +9240,7 @@ window.llvBadge = function (e, v) {
     lote.set(h.ref,padre,{merge:true});
     lote.set(h.ref.collection("mensajes").doc(),m);
     h.nuevo=false;
-    lote.commit().catch(function(){ h.nuevo=eraNuevo; msg("No se pudo enviar el mensaje"); });
+    lote.commit().catch(function(e){ h.nuevo=eraNuevo; msg("No se pudo enviar ("+((e&&e.code)||"error")+")"); });
   }
   function comprimir(file,cb){
     var fr=new FileReader();
@@ -9286,8 +9293,22 @@ window.llvBadge = function (e, v) {
     },function(){});
     var u2=h.ref.collection("mensajes").orderBy("ts").onSnapshot({includeMetadataChanges:true},function(s){
       docs=s.docs; pintar(); lista.scrollTop=lista.scrollHeight;
-    },function(){ lista.textContent="No se pudo cargar el chat."; });
+    },function(e){ lista.textContent="No se pudo cargar el chat ("+((e&&e.code)||"error")+")"; });
     unsub=function(){ u1(); u2(); };
+    var topb=card.querySelector(".ay-top"), tr=document.createElement("button");
+    tr.type="button"; tr.className="ay-back"; tr.textContent="🗑"; tr.setAttribute("aria-label","Vaciar chat");
+    topb.insertBefore(tr, card.querySelector(".ay-x"));
+    tr.onclick=function(){
+      var ult=0;
+      docs.forEach(function(d){ var m=d.data(), t=Number(m.ts)||0; if(t>corte && m.oculto_cliente!==true && t>ult) ult=t; });
+      if(!ult){ msg("No hay mensajes para borrar"); return; }
+      if(card.querySelector(".ay-conf")) return;
+      var c=document.createElement("div"); c.className="ay-conf";
+      c.innerHTML='<div class="ay-conf-c"><p>¿Vaciar este chat? Los mensajes se quitarán de tu vista.</p><div><button type="button" class="no">Cancelar</button><button type="button" class="si">Sí, vaciar</button></div></div>';
+      card.appendChild(c);
+      c.querySelector(".no").onclick=function(){ c.remove(); };
+      c.querySelector(".si").onclick=function(){ c.remove(); h.ref.set({vaciado_cliente_ts:ult},{merge:true}).catch(function(e){ msg("No se pudo vaciar ("+((e&&e.code)||"error")+")"); }); };
+    };
     function mandar(){
       var t=ta.value.trim(); if(!t) return;
       ta.value=""; enviar(h,t,null);
@@ -9314,10 +9335,11 @@ window.llvBadge = function (e, v) {
     try{ history.pushState({llvAyuda:1},"",location.href); }catch(e){}
     inicio();
   }
+  var SVG='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13v-1a9 9 0 0 1 18 0v1"/><path d="M21 15a2 2 0 0 1-2 2h-1v-5h1a2 2 0 0 1 2 2z"/><path d="M3 15a2 2 0 0 0 2 2h1v-5H5a2 2 0 0 0-2 2z"/><path d="M21 17v1a3 3 0 0 1-3 3h-4"/></svg>';
   function montar(){
     if(document.getElementById("llvAyudaBtn")) return;
     var b=document.createElement("button");
-    b.id="llvAyudaBtn"; b.type="button"; b.setAttribute("aria-label","Ayuda"); b.textContent="?";
+    b.id="llvAyudaBtn"; b.type="button"; b.setAttribute("aria-label","Ayuda"); b.innerHTML=SVG;
     b.addEventListener("click",abrir);
     document.body.appendChild(b);
   }
