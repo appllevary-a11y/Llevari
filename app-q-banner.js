@@ -1,33 +1,35 @@
-/* LLV-BANNER-MEMORIA : el banner recuerda lista y posicion al volver */
+/* LLV-BANNER-MEMORIA-V2 : el banner de app-7 recuerda donde iba al volver */
 (function () {
-  var salv = null, reusar = false, restoI = null;
-  var armarOrig = _bnArmar, mostrarOrig = _bnMostrar, iniciarOrig = iniciarSliderPublicitario;
+  var S = null;
+  try { S = window._cbDbg && window._cbDbg.S; } catch (e) {}
+  if (!S || typeof iniciarSliderPublicitario !== "function") return;
+  var iniciarOrig = iniciarSliderPublicitario, snap = null;
 
-  _bnArmar = function () {
-    if (reusar) {
-      reusar = false;
-      if (salv && salv.lista && salv.lista.length) {
-        restoI = salv.i >= 0 ? salv.i : 0;
-        return salv.lista.slice();
-      }
+  function deslizar(wrap) {
+    var r = wrap.getBoundingClientRect();
+    var x = (r.left + r.width / 2) || 200, y = (r.top + r.height / 2) || 200;
+    function ev(t, dx) {
+      return new PointerEvent(t, { bubbles: true, cancelable: true, clientX: x + dx, clientY: y, pointerId: 1, pointerType: "touch", isPrimary: true });
     }
-    return armarOrig.apply(this, arguments);
-  };
-
-  _bnMostrar = function (wrap, i, dir) {
-    if (restoI !== null && i === 0) {
-      i = Math.min(restoI, Math.max(0, _bn.lista.length - 1));
-      restoI = null;
-    }
-    var r = mostrarOrig.call(this, wrap, i, dir);
-    try { if (_bn.lista.length) salv = { lista: _bn.lista.slice(), i: _bn.i, t: Date.now() }; } catch (e) {}
-    return r;
-  };
+    wrap.dispatchEvent(ev("pointerdown", 0));
+    wrap.dispatchEvent(ev("pointermove", -60));
+    wrap.dispatchEvent(ev("pointermove", -140));
+    wrap.dispatchEvent(ev("pointerup", -140));
+  }
 
   iniciarSliderPublicitario = function () {
-    reusar = !!(salv && Date.now() - salv.t < 600000);
-    restoI = null;
-    if (reusar) setTimeout(function () { reusar = false; }, 20000);
-    return iniciarOrig.apply(this, arguments);
+    try {
+      if (S.hist && S.hist.length && S.idx >= 0) snap = { hist: S.hist.slice(), idx: S.idx, t: Date.now() };
+    } catch (e) {}
+    var r = iniciarOrig.apply(this, arguments);
+    try {
+      var wrap = document.querySelector(".hero-slider-wrap");
+      if (wrap && snap && Date.now() - snap.t < 600000 && snap.hist.length) {
+        S.hist = snap.hist.slice();
+        S.idx = snap.idx - 1;
+        deslizar(wrap);
+      }
+    } catch (e) {}
+    return r;
   };
 })();
