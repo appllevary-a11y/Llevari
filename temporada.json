@@ -1,0 +1,10 @@
+{
+  "modo": "auto",
+  "temporadas": [
+    {"id": "navidad", "desde": "12-01", "hasta": "01-06", "efecto": "caer", "cantidad": 26, "emojis": ["❄️", "❄️", "❄️", "✨"]},
+    {"id": "halloween", "desde": "10-15", "hasta": "11-01", "efecto": "flotar", "cantidad": 16, "emojis": ["🦇", "🎃", "👻", "🕸️"]},
+    {"id": "amor", "desde": "02-07", "hasta": "02-14", "efecto": "caer", "cantidad": 18, "emojis": ["❤️", "💗", "💕"]},
+    {"id": "madre", "desde": "05-03", "hasta": "05-10", "efecto": "caer", "cantidad": 18, "emojis": ["🌸", "🌷", "💐"]},
+    {"id": "independencia", "desde": "09-10", "hasta": "09-15", "efecto": "caer", "cantidad": 20, "emojis": ["🇭🇳", "💙", "🤍"]}
+  ]
+}
