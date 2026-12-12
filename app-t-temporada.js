@@ -62,7 +62,6 @@
   function iniciar(t) {
     parar();
     if (!t || !t.emojis || !t.emojis.length) return;
-    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     actual = t;
     sube = t.efecto === "flotar";
     dpr = Math.min(window.devicePixelRatio || 1, 2);
