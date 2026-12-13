@@ -37,7 +37,7 @@
   }
   function frame(ts) {
     raf = requestAnimationFrame(frame);
-    if (!cv || ts - ult < 32) return;
+    if (!cv) return;
     var dt = Math.min(0.1, (ts - ult) / 1000);
     ult = ts;
     var w = innerWidth, h = innerHeight;
