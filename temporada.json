@@ -1,5 +1,5 @@
 {
-  "modo": "apagado",
+  "modo": "auto",
   "temporadas": [
     {"id": "navidad", "desde": "12-01", "hasta": "01-06", "efecto": "caer", "cantidad": 26, "emojis": ["❄️", "❄️", "❄️"]},
     {"id": "halloween", "desde": "10-15", "hasta": "11-01", "efecto": "flotar", "cantidad": 16, "emojis": ["🦇", "🎃", "👻", "🕸️"]},
