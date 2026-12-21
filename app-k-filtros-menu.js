@@ -42,7 +42,7 @@
       "font-size": "14px", "font-weight": "700", "white-space": "nowrap", "outline": "none",
       "box-shadow": "none", "transform": "none", "filter": "none", "min-width": "0",
       "-webkit-tap-highlight-color": "transparent", "touch-action": "manipulation",
-      "background": on ? "#5B21B6" : "#EDE9FE", "color": on ? "#fff" : "#5B21B6"
+      "background": on ? "#001FC4" : "#E6EAFF", "color": on ? "#fff" : "#001FC4"
     };
     for (var k in s) b.style.setProperty(k, s[k], "important");
   }

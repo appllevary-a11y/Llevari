@@ -599,7 +599,7 @@ async function cargarInicioPrincipal() {
       <div class="cat-big-icon-wrap">💊</div>
       <span style="font-weight:700; margin-top:8px">Farmacia</span>
     </div>
-    <div class="cat-big" style="background: linear-gradient(135deg, #EDE9FE, #D2C2FA);" onclick="verTodosLosRestaurantes()">
+    <div class="cat-big" style="background: linear-gradient(135deg, #E6EAFF, #CCD5FF);" onclick="verTodosLosRestaurantes()">
       <div class="cat-big-icon-wrap">🍔</div>
       <span style="font-weight:700; margin-top:8px">Restaurantes</span>
     </div>
@@ -608,7 +608,7 @@ async function cargarInicioPrincipal() {
 
   const secHead = document.createElement("div");
   secHead.className = "section-header";
-  secHead.innerHTML = `<h3>Los mejores restaurantes</h3><span class="section-link" onclick="verTodosLosRestaurantes()">Ver todo ➔</span>`;
+  secHead.innerHTML = `<h3>Los mejores restaurantes</h3><span class="section-link" onclick="verTodosLosRestaurantes()">Ver todo</span>`;
   cont.appendChild(secHead);
 
   const bestRow = document.createElement("div");
@@ -639,14 +639,14 @@ async function cargarInicioPrincipal() {
     card.className = "rest-card-big";
     card.innerHTML = `
       <div class="rest-card-cover">
-        ${logoSrc ? `<img src="${logoSrc}" class="img-fill" />` : '🍽️'}
-        <span class="badge-status ${cerrado ? 'cerrado' : 'abierto'}">${cerrado ? '🛑 CERRADO' : '🟢 ABIERTO'}</span>
-        <span class="badge-fee">🛵 L. ${envio}</span>
+        ${logoSrc ? `<img src="${logoSrc}" class="img-fill" />` : '<svg class="ph-svg" viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#9AA3B2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6a2 2 0 0 0 2 2h3zM21 15v7"/></svg>'}
+        <span class="badge-status ${cerrado ? 'cerrado' : 'abierto'}">${cerrado ? 'Cerrado' : 'Abierto'}</span>
+        <span class="badge-fee">Envío L.${envio}</span>
       </div>
       <div class="rest-card-body">
         <div style="flex:1">
           <h4 style="font-size:16px; font-weight:700">${esc(r.nombre)}</h4>
-          <span class="sub-muted">${cerrado ? 'No disponible' : '⏱ 20-35 min • 🛵 L. ' + envio}</span>
+          <span class="sub-muted">${cerrado ? 'No disponible' : '20-35 min · Envío L.' + envio}</span>
         </div>
       </div>
     `;
@@ -695,8 +695,8 @@ function verTodosLosRestaurantes() {
       card.className = "rest-card-grid";
       card.innerHTML = `
         <div class="rest-card-cover">
-          ${logoSrc ? `<img src="${logoSrc}" class="img-fill" />` : '🍽️'}
-          <span class="badge-status ${cerrado ? 'cerrado' : 'abierto'}">${cerrado ? '🛑 CERRADO' : '🟢 ABIERTO'}</span>
+          ${logoSrc ? `<img src="${logoSrc}" class="img-fill" />` : '<svg class="ph-svg" viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#9AA3B2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6a2 2 0 0 0 2 2h3zM21 15v7"/></svg>'}
+          <span class="badge-status ${cerrado ? 'cerrado' : 'abierto'}">${cerrado ? 'Cerrado' : 'Abierto'}</span>
         </div>
         <div class="rest-card-body">
           <h4>${esc(r.nombre)}</h4>
@@ -776,7 +776,7 @@ async function abrirMenuRestaurante(rId, rNom, rLat, rLon, logoUrl) {
         <div class="product-price">L. ${finalPrice.toFixed(2)}</div>
       </div>
       <div class="product-thumb-box">
-        ${imgSrc ? `<img src="${imgSrc}" class="img-fill" />` : '🍽️'}
+        ${imgSrc ? `<img src="${imgSrc}" class="img-fill" />` : '<svg class="ph-svg" viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#9AA3B2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6a2 2 0 0 0 2 2h3zM21 15v7"/></svg>'}
         <button class="btn-plus-abs">+</button>
       </div>
     `;
@@ -1252,7 +1252,7 @@ function filtrarResultados(q) {
         <div class="product-price">L. ${finalPrice.toFixed(2)}</div>
       </div>
       <div class="product-thumb-box">
-        ${p.pImg ? `<img src="${p.pImg}" class="img-fill" />` : '🍽️'}
+        ${p.pImg ? `<img src="${p.pImg}" class="img-fill" />` : '<svg class="ph-svg" viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#9AA3B2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6a2 2 0 0 0 2 2h3zM21 15v7"/></svg>'}
         <button type="button" class="btn-plus-abs">+</button>
       </div>
     `;

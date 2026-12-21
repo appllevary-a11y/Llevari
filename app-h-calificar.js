@@ -44,7 +44,7 @@
     var t = nuevo("textarea", "width:100%;box-sizing:border-box;margin:14px 0;padding:10px;border-radius:12px;border:1px solid #CBD5E1;" + (matchMedia("(prefers-color-scheme: dark)").matches ? "background:#2D2646;color:#F5F3FF;" : "background:#fff;color:#111;") + "font-size:16px");
     t.maxLength = 200;
     t.placeholder = "Comentario (opcional)";
-    var ok = nuevo("button", "width:100%;border:0;border-radius:14px;padding:13px;background:#5B21B6;color:#fff;font-weight:800;font-size:16px", "Enviar calificación");
+    var ok = nuevo("button", "width:100%;border:0;border-radius:14px;padding:13px;background:#001FC4;color:#fff;font-weight:800;font-size:16px", "Enviar calificación");
     var no = nuevo("button", "border:0;background:none;color:inherit;opacity:.65;margin-top:10px;font-size:14px", "Ahora no");
     ok.onclick = function () {
       if (!loc.n || (rep && !rep.n)) return alert("Toca las estrellas para calificar.");

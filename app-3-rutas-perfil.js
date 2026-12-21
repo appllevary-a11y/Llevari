@@ -283,7 +283,7 @@ function crearMapaSeguimiento() {
   mapTracking.on("load", () => {
     mapTracking.addSource("route", { type: "geojson", data: { type: "Feature", geometry: { type: "LineString", coordinates: [] } } });
     mapTracking.addLayer({ id: "route-casing", type: "line", source: "route", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#ffffff", "line-width": 11, "line-opacity": 0.95 } });
-    mapTracking.addLayer({ id: "route-line", type: "line", source: "route", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#7C3AED", "line-width": 6 } });
+    mapTracking.addLayer({ id: "route-line", type: "line", source: "route", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#0028FF", "line-width": 6 } });
     segMapListo = true;
     if (segPend) { const p = segPend; segPend = null; setLineaRuta(p[0], p[1]); }
   });
@@ -389,7 +389,7 @@ function abrirPantallaSeguimientoEnVivo() {
       const mE = Math.max(2, Math.round(dKm * 3 + 2));
       iniciarTimerSeg(mE * 60, tieneGps ? rN : rN + " • 📡 sin señal GPS");
     } else {
-      stEl.textContent = "Pedido en proceso"; stEl.style.color = "#7C3AED";
+      stEl.textContent = "Pedido en proceso"; stEl.style.color = "#0028FF";
       infEl.textContent = "Estado: " + es;
       detenerTimerSeg();
     }

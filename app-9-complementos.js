@@ -214,7 +214,7 @@
     var fila = el("div", "display:flex;gap:12px;overflow-x:auto;padding:10px 0 4px");
     L.slice(0, 4).forEach(function (a) {
       var b = el("div", "flex:0 0 calc(25% - 9px);min-width:0;text-align:center;cursor:pointer");
-      var aro = el("div", "width:68px;height:68px;margin:0 auto;padding:3px;box-sizing:border-box;border-radius:50%;background:linear-gradient(45deg,#F97316,#7C3AED)");
+      var aro = el("div", "width:68px;height:68px;margin:0 auto;padding:3px;box-sizing:border-box;border-radius:50%;background:linear-gradient(45deg,#F97316,#0028FF)");
       var foto = el("div", "width:100%;height:100%;border-radius:50%;border:2px solid #fff;box-sizing:border-box;overflow:hidden;background:#eee;display:flex;align-items:center;justify-content:center;font-size:24px", "🍽️");
       fotoDe(a[0]).then(function (src) { if (src) {
         var im = el("img", "width:100%;height:100%;object-fit:cover");

@@ -42,11 +42,11 @@
     var tinta = osc ? "#F5F3FF" : "#14102E";
     var suave = osc ? "#2D2646" : "#F3F0FF";
     var r = et.getBoundingClientRect();
-    caja = el("div", "position:fixed;z-index:99990;left:14px;right:14px;top:" + (r.bottom + 10) + "px;box-sizing:border-box;padding:12px 10px 8px;border-radius:24px;max-height:62vh;overflow-y:auto;opacity:0;transform:translateY(-8px);transition:opacity .16s ease,transform .16s ease;box-shadow:0 14px 36px rgba(76,29,149,.28);border:1px solid " + (osc ? "#3B3358" : "#EDE9FE") + ";background:" + (osc ? "#1F1A30" : "#fff") + ";color:" + tinta);
+    caja = el("div", "position:fixed;z-index:99990;left:14px;right:14px;top:" + (r.bottom + 10) + "px;box-sizing:border-box;padding:12px 10px 8px;border-radius:24px;max-height:62vh;overflow-y:auto;opacity:0;transform:translateY(-8px);transition:opacity .16s ease,transform .16s ease;box-shadow:0 14px 36px rgba(76,29,149,.28);border:1px solid " + (osc ? "#3B3358" : "#E6EAFF") + ";background:" + (osc ? "#1F1A30" : "#fff") + ";color:" + tinta);
 
     var enc = el("div", "display:flex;justify-content:space-between;align-items:center;padding:2px 8px 8px");
     enc.appendChild(el("b", "font-size:15px;font-weight:800", "Búsquedas recientes"));
-    var tod = el("span", "font-size:13px;font-weight:800;color:#7C3AED;padding:6px 10px;border-radius:12px;background:" + suave, "Borrar todo");
+    var tod = el("span", "font-size:13px;font-weight:800;color:#0028FF;padding:6px 10px;border-radius:12px;background:" + suave, "Borrar todo");
     tod.onpointerdown = function (e) { e.preventDefault(); guardar([]); quitar(); };
     enc.appendChild(tod);
     caja.appendChild(enc);

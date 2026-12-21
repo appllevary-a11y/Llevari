@@ -599,7 +599,7 @@ async function cargarInicioPrincipal() {
       <div class="cat-big-icon-wrap">💊</div>
       <span style="font-weight:700; margin-top:8px">Farmacia</span>
     </div>
-    <div class="cat-big" style="background: linear-gradient(135deg, #EDE9FE, #D2C2FA);" onclick="verTodosLosRestaurantes()">
+    <div class="cat-big" style="background: linear-gradient(135deg, #E6EAFF, #CCD5FF);" onclick="verTodosLosRestaurantes()">
       <div class="cat-big-icon-wrap">🍔</div>
       <span style="font-weight:700; margin-top:8px">Restaurantes</span>
     </div>
@@ -608,7 +608,7 @@ async function cargarInicioPrincipal() {
 
   const secHead = document.createElement("div");
   secHead.className = "section-header";
-  secHead.innerHTML = `<h3>Los mejores restaurantes</h3><span class="section-link" onclick="verTodosLosRestaurantes()">Ver todo ➔</span>`;
+  secHead.innerHTML = `<h3>Los mejores restaurantes</h3><span class="section-link" onclick="verTodosLosRestaurantes()">Ver todo</span>`;
   cont.appendChild(secHead);
 
   const bestRow = document.createElement("div");
@@ -639,14 +639,14 @@ async function cargarInicioPrincipal() {
     card.className = "rest-card-big";
     card.innerHTML = `
       <div class="rest-card-cover">
-        ${logoSrc ? `<img src="${logoSrc}" class="img-fill" />` : '🍽️'}
-        <span class="badge-status ${cerrado ? 'cerrado' : 'abierto'}">${cerrado ? '🛑 CERRADO' : '🟢 ABIERTO'}</span>
-        <span class="badge-fee">🛵 L. ${envio}</span>
+        ${logoSrc ? `<img src="${logoSrc}" class="img-fill" />` : '<svg class="ph-svg" viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#9AA3B2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6a2 2 0 0 0 2 2h3zM21 15v7"/></svg>'}
+        <span class="badge-status ${cerrado ? 'cerrado' : 'abierto'}">${cerrado ? 'Cerrado' : 'Abierto'}</span>
+        <span class="badge-fee">Envío L.${envio}</span>
       </div>
       <div class="rest-card-body">
         <div style="flex:1">
           <h4 style="font-size:16px; font-weight:700">${esc(r.nombre)}</h4>
-          <span class="sub-muted">${cerrado ? 'No disponible' : '⏱ 20-35 min • 🛵 L. ' + envio}</span>
+          <span class="sub-muted">${cerrado ? 'No disponible' : '20-35 min · Envío L.' + envio}</span>
         </div>
       </div>
     `;
@@ -695,8 +695,8 @@ function verTodosLosRestaurantes() {
       card.className = "rest-card-grid";
       card.innerHTML = `
         <div class="rest-card-cover">
-          ${logoSrc ? `<img src="${logoSrc}" class="img-fill" />` : '🍽️'}
-          <span class="badge-status ${cerrado ? 'cerrado' : 'abierto'}">${cerrado ? '🛑 CERRADO' : '🟢 ABIERTO'}</span>
+          ${logoSrc ? `<img src="${logoSrc}" class="img-fill" />` : '<svg class="ph-svg" viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#9AA3B2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6a2 2 0 0 0 2 2h3zM21 15v7"/></svg>'}
+          <span class="badge-status ${cerrado ? 'cerrado' : 'abierto'}">${cerrado ? 'Cerrado' : 'Abierto'}</span>
         </div>
         <div class="rest-card-body">
           <h4>${esc(r.nombre)}</h4>
@@ -776,7 +776,7 @@ async function abrirMenuRestaurante(rId, rNom, rLat, rLon, logoUrl) {
         <div class="product-price">L. ${finalPrice.toFixed(2)}</div>
       </div>
       <div class="product-thumb-box">
-        ${imgSrc ? `<img src="${imgSrc}" class="img-fill" />` : '🍽️'}
+        ${imgSrc ? `<img src="${imgSrc}" class="img-fill" />` : '<svg class="ph-svg" viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#9AA3B2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6a2 2 0 0 0 2 2h3zM21 15v7"/></svg>'}
         <button class="btn-plus-abs">+</button>
       </div>
     `;
@@ -1252,7 +1252,7 @@ function filtrarResultados(q) {
         <div class="product-price">L. ${finalPrice.toFixed(2)}</div>
       </div>
       <div class="product-thumb-box">
-        ${p.pImg ? `<img src="${p.pImg}" class="img-fill" />` : '🍽️'}
+        ${p.pImg ? `<img src="${p.pImg}" class="img-fill" />` : '<svg class="ph-svg" viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#9AA3B2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6a2 2 0 0 0 2 2h3zM21 15v7"/></svg>'}
         <button type="button" class="btn-plus-abs">+</button>
       </div>
     `;
@@ -2443,7 +2443,7 @@ function crearMapaSeguimiento() {
   mapTracking.on("load", () => {
     mapTracking.addSource("route", { type: "geojson", data: { type: "Feature", geometry: { type: "LineString", coordinates: [] } } });
     mapTracking.addLayer({ id: "route-casing", type: "line", source: "route", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#ffffff", "line-width": 11, "line-opacity": 0.95 } });
-    mapTracking.addLayer({ id: "route-line", type: "line", source: "route", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#7C3AED", "line-width": 6 } });
+    mapTracking.addLayer({ id: "route-line", type: "line", source: "route", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#0028FF", "line-width": 6 } });
     segMapListo = true;
     if (segPend) { const p = segPend; segPend = null; setLineaRuta(p[0], p[1]); }
   });
@@ -2549,7 +2549,7 @@ function abrirPantallaSeguimientoEnVivo() {
       const mE = Math.max(2, Math.round(dKm * 3 + 2));
       iniciarTimerSeg(mE * 60, tieneGps ? rN : rN + " • 📡 sin señal GPS");
     } else {
-      stEl.textContent = "Pedido en proceso"; stEl.style.color = "#7C3AED";
+      stEl.textContent = "Pedido en proceso"; stEl.style.color = "#0028FF";
       infEl.textContent = "Estado: " + es;
       detenerTimerSeg();
     }
@@ -7948,7 +7948,7 @@ document.addEventListener("click", function (e) {
     var fila = el("div", "display:flex;gap:12px;overflow-x:auto;padding:10px 0 4px");
     L.slice(0, 4).forEach(function (a) {
       var b = el("div", "flex:0 0 calc(25% - 9px);min-width:0;text-align:center;cursor:pointer");
-      var aro = el("div", "width:68px;height:68px;margin:0 auto;padding:3px;box-sizing:border-box;border-radius:50%;background:linear-gradient(45deg,#F97316,#7C3AED)");
+      var aro = el("div", "width:68px;height:68px;margin:0 auto;padding:3px;box-sizing:border-box;border-radius:50%;background:linear-gradient(45deg,#F97316,#0028FF)");
       var foto = el("div", "width:100%;height:100%;border-radius:50%;border:2px solid #fff;box-sizing:border-box;overflow:hidden;background:#eee;display:flex;align-items:center;justify-content:center;font-size:24px", "🍽️");
       fotoDe(a[0]).then(function (src) { if (src) {
         var im = el("img", "width:100%;height:100%;object-fit:cover");
@@ -8202,7 +8202,7 @@ document.addEventListener("click", function (e) {
 (function () {
   try {
     var st = document.createElement("style");
-    st.textContent = "@keyframes llvSpin{to{transform:rotate(360deg)}}#dishCargando{display:flex;align-items:center;gap:12px;margin:18px 4px;padding:14px 16px;border-radius:18px;font-weight:700;font-size:15px;color:var(--c-primary,#6D28D9);background:rgba(124,58,237,.08)}#dishCargando i{width:22px;height:22px;flex:none;border-radius:50%;border:3px solid rgba(124,58,237,.25);border-top-color:#7C3AED;animation:llvSpin .8s linear infinite}";
+    st.textContent = "@keyframes llvSpin{to{transform:rotate(360deg)}}#dishCargando{display:flex;align-items:center;gap:12px;margin:18px 4px;padding:14px 16px;border-radius:18px;font-weight:700;font-size:15px;color:var(--c-primary,#6D28D9);background:rgba(0,40,255,.08)}#dishCargando i{width:22px;height:22px;flex:none;border-radius:50%;border:3px solid rgba(0,40,255,.25);border-top-color:#0028FF;animation:llvSpin .8s linear infinite}";
     document.head.appendChild(st);
     var o = mostrarPlatoPro;
     mostrarPlatoPro = function () {
@@ -8589,7 +8589,7 @@ document.addEventListener("click", function (e) {
     var t = nuevo("textarea", "width:100%;box-sizing:border-box;margin:14px 0;padding:10px;border-radius:12px;border:1px solid #CBD5E1;" + (matchMedia("(prefers-color-scheme: dark)").matches ? "background:#2D2646;color:#F5F3FF;" : "background:#fff;color:#111;") + "font-size:16px");
     t.maxLength = 200;
     t.placeholder = "Comentario (opcional)";
-    var ok = nuevo("button", "width:100%;border:0;border-radius:14px;padding:13px;background:#5B21B6;color:#fff;font-weight:800;font-size:16px", "Enviar calificación");
+    var ok = nuevo("button", "width:100%;border:0;border-radius:14px;padding:13px;background:#001FC4;color:#fff;font-weight:800;font-size:16px", "Enviar calificación");
     var no = nuevo("button", "border:0;background:none;color:inherit;opacity:.65;margin-top:10px;font-size:14px", "Ahora no");
     ok.onclick = function () {
       if (!loc.n || (rep && !rep.n)) return alert("Toca las estrellas para calificar.");
@@ -8737,7 +8737,7 @@ window.llvBadge = function (e, v) {
       "font-size": "14px", "font-weight": "700", "white-space": "nowrap", "outline": "none",
       "box-shadow": "none", "transform": "none", "filter": "none", "min-width": "0",
       "-webkit-tap-highlight-color": "transparent", "touch-action": "manipulation",
-      "background": on ? "#5B21B6" : "#EDE9FE", "color": on ? "#fff" : "#5B21B6"
+      "background": on ? "#001FC4" : "#E6EAFF", "color": on ? "#fff" : "#001FC4"
     };
     for (var k in s) b.style.setProperty(k, s[k], "important");
   }
@@ -8828,11 +8828,11 @@ window.llvBadge = function (e, v) {
     var tinta = osc ? "#F5F3FF" : "#14102E";
     var suave = osc ? "#2D2646" : "#F3F0FF";
     var r = et.getBoundingClientRect();
-    caja = el("div", "position:fixed;z-index:99990;left:14px;right:14px;top:" + (r.bottom + 10) + "px;box-sizing:border-box;padding:12px 10px 8px;border-radius:24px;max-height:62vh;overflow-y:auto;opacity:0;transform:translateY(-8px);transition:opacity .16s ease,transform .16s ease;box-shadow:0 14px 36px rgba(76,29,149,.28);border:1px solid " + (osc ? "#3B3358" : "#EDE9FE") + ";background:" + (osc ? "#1F1A30" : "#fff") + ";color:" + tinta);
+    caja = el("div", "position:fixed;z-index:99990;left:14px;right:14px;top:" + (r.bottom + 10) + "px;box-sizing:border-box;padding:12px 10px 8px;border-radius:24px;max-height:62vh;overflow-y:auto;opacity:0;transform:translateY(-8px);transition:opacity .16s ease,transform .16s ease;box-shadow:0 14px 36px rgba(76,29,149,.28);border:1px solid " + (osc ? "#3B3358" : "#E6EAFF") + ";background:" + (osc ? "#1F1A30" : "#fff") + ";color:" + tinta);
 
     var enc = el("div", "display:flex;justify-content:space-between;align-items:center;padding:2px 8px 8px");
     enc.appendChild(el("b", "font-size:15px;font-weight:800", "Búsquedas recientes"));
-    var tod = el("span", "font-size:13px;font-weight:800;color:#7C3AED;padding:6px 10px;border-radius:12px;background:" + suave, "Borrar todo");
+    var tod = el("span", "font-size:13px;font-weight:800;color:#0028FF;padding:6px 10px;border-radius:12px;background:" + suave, "Borrar todo");
     tod.onpointerdown = function (e) { e.preventDefault(); guardar([]); quitar(); };
     enc.appendChild(tod);
     caja.appendChild(enc);
@@ -8909,12 +8909,12 @@ window.llvBadge = function (e, v) {
     var fondo = el("div", "position:fixed;top:0;left:0;right:0;bottom:0;z-index:100002;background:rgba(15,23,42,.62);display:flex;align-items:center;justify-content:center;padding:20px");
     fondo.id = "llvConfirm";
     var c = el("div", "width:100%;max-width:340px;box-sizing:border-box;padding:26px 20px 18px;border-radius:26px;text-align:center;font-family:system-ui,sans-serif;box-shadow:0 20px 50px rgba(0,0,0,.35);background:" + (osc ? "#1F1A30;color:#F5F3FF" : "#fff;color:#14102E"));
-    c.appendChild(el("div", "width:68px;height:68px;margin:0 auto 14px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;background:" + (p.rojo ? "linear-gradient(135deg,#FEE2E2,#FECACA)" : "linear-gradient(135deg,#EDE9FE,#DDD6FE)"), p.i));
+    c.appendChild(el("div", "width:68px;height:68px;margin:0 auto 14px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;background:" + (p.rojo ? "linear-gradient(135deg,#FEE2E2,#FECACA)" : "linear-gradient(135deg,#E6EAFF,#DDD6FE)"), p.i));
     c.appendChild(el("div", "font-size:20px;font-weight:800;margin-bottom:8px", p.t));
     c.appendChild(el("div", "font-size:15px;line-height:1.45;opacity:.75;margin-bottom:22px", msg));
     var fila = el("div", "display:flex;gap:10px");
-    var no = el("button", "flex:1;border:0;border-radius:15px;padding:14px 8px;font-size:15px;font-weight:800;outline:none;-webkit-tap-highlight-color:transparent;background:" + (osc ? "#2D2646;color:#C4B5FD" : "#EDE9FE;color:#5B21B6"), p.no);
-    var si = el("button", "flex:1;border:0;border-radius:15px;padding:14px 8px;font-size:15px;font-weight:800;color:#fff;outline:none;-webkit-tap-highlight-color:transparent;background:" + (p.rojo ? "linear-gradient(135deg,#EF4444,#B91C1C)" : "linear-gradient(135deg,#7C3AED,#5B21B6)"), p.si);
+    var no = el("button", "flex:1;border:0;border-radius:15px;padding:14px 8px;font-size:15px;font-weight:800;outline:none;-webkit-tap-highlight-color:transparent;background:" + (osc ? "#2D2646;color:#99AAFF" : "#E6EAFF;color:#001FC4"), p.no);
+    var si = el("button", "flex:1;border:0;border-radius:15px;padding:14px 8px;font-size:15px;font-weight:800;color:#fff;outline:none;-webkit-tap-highlight-color:transparent;background:" + (p.rojo ? "linear-gradient(135deg,#EF4444,#B91C1C)" : "linear-gradient(135deg,#0028FF,#001FC4)"), p.si);
     no.type = si.type = "button";
     no.onclick = window.llvCerrarConfirm;
     si.onclick = function () {
@@ -8964,10 +8964,10 @@ window.llvBadge = function (e, v) {
     var fondo = el("div", "position:fixed;top:0;left:0;right:0;bottom:0;z-index:100001;background:rgba(15,23,42,.68);display:flex;align-items:center;justify-content:center;padding:22px;opacity:0;transition:opacity .2s ease");
     fondo.id = "llvVersion";
     var c = el("div", "width:100%;max-width:340px;box-sizing:border-box;padding:28px 22px 20px;border-radius:28px;text-align:center;font-family:system-ui,sans-serif;transform:scale(.92);transition:transform .25s cubic-bezier(.2,1.2,.4,1);box-shadow:0 22px 56px rgba(0,0,0,.4);background:" + (osc ? "#1F1A30;color:#F5F3FF" : "#fff;color:#14102E"));
-    c.appendChild(el("div", "width:76px;height:76px;margin:0 auto 16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:38px;background:linear-gradient(135deg,#7C3AED,#5B21B6);box-shadow:0 10px 24px rgba(91,33,182,.45)", "🚀"));
+    c.appendChild(el("div", "width:76px;height:76px;margin:0 auto 16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:38px;background:linear-gradient(135deg,#0028FF,#001FC4);box-shadow:0 10px 24px rgba(91,33,182,.45)", "🚀"));
     c.appendChild(el("div", "font-size:22px;font-weight:800;margin-bottom:8px", "¡Nueva versión disponible!"));
     c.appendChild(el("div", "font-size:15px;line-height:1.45;opacity:.75;margin-bottom:22px", "Actualiza ahora para tener las últimas mejoras de Llevari."));
-    var ok = el("button", "display:block;width:100%;border:0;border-radius:16px;padding:15px;font-size:16px;font-weight:800;color:#fff;outline:none;-webkit-tap-highlight-color:transparent;background:linear-gradient(135deg,#7C3AED,#5B21B6);box-shadow:0 8px 20px rgba(91,33,182,.4)", "Actualizar ahora");
+    var ok = el("button", "display:block;width:100%;border:0;border-radius:16px;padding:15px;font-size:16px;font-weight:800;color:#fff;outline:none;-webkit-tap-highlight-color:transparent;background:linear-gradient(135deg,#0028FF,#001FC4);box-shadow:0 8px 20px rgba(91,33,182,.4)", "Actualizar ahora");
     ok.type = "button";
     ok.onclick = function () { ok.textContent = "Actualizando…"; location.reload(); };
     var no = el("button", "display:block;width:100%;margin-top:6px;border:0;background:none;padding:12px;font-size:14px;font-weight:700;opacity:.6;color:inherit", "Ahora no");

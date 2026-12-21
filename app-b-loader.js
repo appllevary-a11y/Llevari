@@ -2,7 +2,7 @@
 (function () {
   try {
     var st = document.createElement("style");
-    st.textContent = "@keyframes llvSpin{to{transform:rotate(360deg)}}#dishCargando{display:flex;align-items:center;gap:12px;margin:18px 4px;padding:14px 16px;border-radius:18px;font-weight:700;font-size:15px;color:var(--c-primary,#6D28D9);background:rgba(124,58,237,.08)}#dishCargando i{width:22px;height:22px;flex:none;border-radius:50%;border:3px solid rgba(124,58,237,.25);border-top-color:#7C3AED;animation:llvSpin .8s linear infinite}";
+    st.textContent = "@keyframes llvSpin{to{transform:rotate(360deg)}}#dishCargando{display:flex;align-items:center;gap:12px;margin:18px 4px;padding:14px 16px;border-radius:18px;font-weight:700;font-size:15px;color:var(--c-primary,#6D28D9);background:rgba(0,40,255,.08)}#dishCargando i{width:22px;height:22px;flex:none;border-radius:50%;border:3px solid rgba(0,40,255,.25);border-top-color:#0028FF;animation:llvSpin .8s linear infinite}";
     document.head.appendChild(st);
     var o = mostrarPlatoPro;
     mostrarPlatoPro = function () {

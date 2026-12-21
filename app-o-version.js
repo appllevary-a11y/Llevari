@@ -24,10 +24,10 @@
     var fondo = el("div", "position:fixed;top:0;left:0;right:0;bottom:0;z-index:100001;background:rgba(15,23,42,.68);display:flex;align-items:center;justify-content:center;padding:22px;opacity:0;transition:opacity .2s ease");
     fondo.id = "llvVersion";
     var c = el("div", "width:100%;max-width:340px;box-sizing:border-box;padding:28px 22px 20px;border-radius:28px;text-align:center;font-family:system-ui,sans-serif;transform:scale(.92);transition:transform .25s cubic-bezier(.2,1.2,.4,1);box-shadow:0 22px 56px rgba(0,0,0,.4);background:" + (osc ? "#1F1A30;color:#F5F3FF" : "#fff;color:#14102E"));
-    c.appendChild(el("div", "width:76px;height:76px;margin:0 auto 16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:38px;background:linear-gradient(135deg,#7C3AED,#5B21B6);box-shadow:0 10px 24px rgba(91,33,182,.45)", "🚀"));
+    c.appendChild(el("div", "width:76px;height:76px;margin:0 auto 16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:38px;background:linear-gradient(135deg,#0028FF,#001FC4);box-shadow:0 10px 24px rgba(91,33,182,.45)", "🚀"));
     c.appendChild(el("div", "font-size:22px;font-weight:800;margin-bottom:8px", "¡Nueva versión disponible!"));
     c.appendChild(el("div", "font-size:15px;line-height:1.45;opacity:.75;margin-bottom:22px", "Actualiza ahora para tener las últimas mejoras de Llevari."));
-    var ok = el("button", "display:block;width:100%;border:0;border-radius:16px;padding:15px;font-size:16px;font-weight:800;color:#fff;outline:none;-webkit-tap-highlight-color:transparent;background:linear-gradient(135deg,#7C3AED,#5B21B6);box-shadow:0 8px 20px rgba(91,33,182,.4)", "Actualizar ahora");
+    var ok = el("button", "display:block;width:100%;border:0;border-radius:16px;padding:15px;font-size:16px;font-weight:800;color:#fff;outline:none;-webkit-tap-highlight-color:transparent;background:linear-gradient(135deg,#0028FF,#001FC4);box-shadow:0 8px 20px rgba(91,33,182,.4)", "Actualizar ahora");
     ok.type = "button";
     ok.onclick = function () { ok.textContent = "Actualizando…"; location.reload(); };
     var no = el("button", "display:block;width:100%;margin-top:6px;border:0;background:none;padding:12px;font-size:14px;font-weight:700;opacity:.6;color:inherit", "Ahora no");
