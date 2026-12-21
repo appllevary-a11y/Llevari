@@ -36,6 +36,7 @@
     else cache = null;
   }).observe(b);
 
+  window.llvRepetir = function () { return repetir(); };
   async function repetir() {
     var D = await preparar();
     var p = D.p, rd = D.rd;

@@ -587,6 +587,15 @@ async function cargarInicioPrincipal() {
     </div>
   `;
   cont.appendChild(heroSlider);
+  (async () => { try {
+    const s = await db.collection("clientes").doc(miTelefono).collection("mis_pedidos").orderBy("timestamp", "desc").limit(1).get();
+    if (s.empty || !heroSlider.parentNode) return;
+    const p = s.docs[0].data();
+    const c = document.createElement("div"); c.className = "llv-repetir";
+    c.innerHTML = '<div class="llv-rep-ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg></div><div class="llv-rep-txt"><small>PEDIR DE NUEVO</small><b>' + esc(p.restaurante_nombre || "") + '</b><span>' + esc(String(p.nombre_plato || "").split("\n")[0]) + '</span></div><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+    c.onclick = () => { if (window.llvRepetir) window.llvRepetir(); };
+    heroSlider.insertAdjacentElement("afterend", c);
+  } catch (e) {} })();
   iniciarSliderPublicitario();
   revisarPedidoActivo();
 
@@ -614,15 +623,30 @@ async function cargarInicioPrincipal() {
       it.onclick = () => { if (cer) { alert({ titulo: r.nombre || "Local", mensaje: "Este local está cerrado actualmente", imagen: lg }); return; } abrirMenuRestaurante(d.id, r.nombre, r.latitud || 0, r.longitud || 0, r.logoUrl); };
       fr.appendChild(it); });
     cont.appendChild(fr); }
+  { const sec = document.createElement("div"); sec.className = "llv-masped";
+    sec.innerHTML = '<h3>Lo más pedido</h3><p>Platillos que se te van a antojar</p><div class="llv-mp-row"></div>';
+    cont.appendChild(sec);
+    const row = sec.querySelector(".llv-mp-row"); let n = 0;
+    const t = setInterval(() => { n++;
+      if (!sec.isConnected || n > 25) { clearInterval(t); if (!row.children.length) sec.remove(); return; }
+      if (!todosLosProductosCache.length) return;
+      clearInterval(t);
+      todosLosProductosCache.filter(p => !p.pComp && !p.rCerrado).slice(0, 10).forEach(p => {
+        const k = document.createElement("div"); k.className = "llv-mp-card";
+        k.innerHTML = '<div class="llv-mp-img">' + (p.pImg ? '<img src="' + p.pImg + '" class="img-fill" />' : '<svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#9AA3B2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6a2 2 0 0 0 2 2h3zM21 15v7"/></svg>') + '</div><b>' + esc(p.pNom) + '</b><small>' + esc((p.rNom || "").toUpperCase()) + '</small><div class="llv-mp-pie"><strong>L. ' + p.pPrec + '</strong><span class="llv-mp-mas">+</span></div>';
+        k.onclick = () => abrirMenuRestaurante(p.rId, p.rNom, p.rLat, p.rLon, p.rLogo);
+        row.appendChild(k); });
+    }, 700); }
 
   const secHead = document.createElement("div");
   secHead.className = "section-header";
-  secHead.innerHTML = `<h3>Los mejores restaurantes</h3><span class="section-link" onclick="verTodosLosRestaurantes()">Ver todo</span>`;
+  secHead.innerHTML = `<h3>Restaurantes</h3>`;
   cont.appendChild(secHead);
 
   const bestRow = document.createElement("div");
-  bestRow.className = "horizontal-scroller";
+  bestRow.className = "horizontal-scroller llv-grid-rest";
   cont.appendChild(bestRow);
+  { const vb = document.createElement("button"); vb.type = "button"; vb.className = "llv-ver-todos"; vb.textContent = "Ver todos los restaurantes"; vb.onclick = verTodosLosRestaurantes; cont.appendChild(vb); }
 
   const _hayProd = !!window._prodP && window._prodKey === miCiudad && Date.now() - (window._prodT || 0) < 180000 && (window._prodP.n > 0 || todosLosProductosCache.length > 0);
   if (!_hayProd) { todosLosProductosCache = []; window._prodKey = miCiudad; window._prodT = Date.now(); window._prodP = { n: 0, ids: {} }; }
@@ -8073,6 +8097,7 @@ document.addEventListener("click", function (e) {
     else cache = null;
   }).observe(b);
 
+  window.llvRepetir = function () { return repetir(); };
   async function repetir() {
     var D = await preparar();
     var p = D.p, rd = D.rd;
