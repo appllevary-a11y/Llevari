@@ -2550,7 +2550,6 @@ html.is-ios #modalAjustes.aj-full,
 .llv-ndel:active{background:rgba(239,68,68,.15);color:#ef4444}
 .llv-nbtxt{background:rgba(255,255,255,.22);padding:8px 13px;border-radius:12px}
 .llv-nvacio{opacity:1;color:#6b5f8a;padding:90px 0}
-.llv-nvacio::before{content:"🔔";display:block;font-size:52px;margin-bottom:12px;opacity:.45}
 @keyframes llvNin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-color-scheme: dark){
   .llv-npanel{background:linear-gradient(180deg,#140a24 0%,#1c0f33 100%)}
