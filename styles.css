@@ -3592,3 +3592,13 @@ html:is(:root,.is-ios,.is-android):not(#z) {
 }
 html:is(:root,.is-ios,.is-android):not(#z) :is(.rest-card-big,.cat-big,.card,.section-link) { box-shadow: none !important; border: 1px solid #E2E8F0; border-radius: 14px !important; }
 html:is(:root,.is-ios,.is-android):not(#z) .cat-big { background: #F1F5F9 !important; }
+
+/* ===== Inicio igual a la app ===== */
+html:is(:root,.is-ios,.is-android):not(#z) .bn-slide { background: linear-gradient(120deg, #EA6A0A, #FB8C00) !important; }
+html:is(:root,.is-ios,.is-android):not(#z) .hero-slider-wrap.bn-wrap { background: #EA6A0A !important; border-radius: 26px !important; box-shadow: none !important; }
+.llv-fila-tit { font-size: 20px; font-weight: 800; padding: 18px 16px 8px; color: var(--c-text); }
+.llv-fila-logos { display: flex; gap: 14px; overflow-x: auto; padding: 4px 16px 10px; scrollbar-width: none; }
+.llv-fila-logos::-webkit-scrollbar { display: none; }
+.llv-logo-it { flex: 0 0 88px; text-align: center; cursor: pointer; }
+.llv-logo-box { width: 88px; height: 88px; border-radius: 22px; background: #E6EAFF; color: #0028FF; font-size: 34px; font-weight: 800; display: flex; align-items: center; justify-content: center; overflow: hidden; border: 1px solid #E2E8F0; }
+.llv-logo-it span { display: block; margin-top: 6px; font-size: 12px; font-weight: 700; color: var(--c-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

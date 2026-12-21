@@ -205,7 +205,7 @@
   function pintar() {
     var cont = document.getElementById("contRestaurantes");
     var L = leer();
-    if (!cont || !L.length) return;
+    if (true || !cont || !L.length) return;
     var viejo = document.getElementById(K);
     if (viejo) viejo.remove();
     var box = el("div", "padding:12px 16px 0");

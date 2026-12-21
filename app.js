@@ -604,7 +604,16 @@ async function cargarInicioPrincipal() {
       <span style="font-weight:700; margin-top:8px">Restaurantes</span>
     </div>
   `;
-  cont.appendChild(bigRow);
+  { const h = document.createElement("h3"); h.className = "llv-fila-tit"; h.textContent = "Restaurantes"; cont.appendChild(h);
+    const fr = document.createElement("div"); fr.className = "llv-fila-logos";
+    snapR.forEach(d => { const r = d.data();
+      if (r.ciudad && r.ciudad.toLowerCase() !== miCiudad.toLowerCase()) return;
+      const lg = formatearImagen(r.logoUrl), cer = (r.estado || "").toUpperCase() === "CERRADO";
+      const it = document.createElement("div"); it.className = "llv-logo-it";
+      it.innerHTML = '<div class="llv-logo-box">' + (lg ? '<img src="' + lg + '" class="img-fill" />' : esc((r.nombre || "?").charAt(0).toUpperCase())) + '</div><span>' + esc(r.nombre || "") + '</span>';
+      it.onclick = () => { if (cer) { alert({ titulo: r.nombre || "Local", mensaje: "Este local está cerrado actualmente", imagen: lg }); return; } abrirMenuRestaurante(d.id, r.nombre, r.latitud || 0, r.longitud || 0, r.logoUrl); };
+      fr.appendChild(it); });
+    cont.appendChild(fr); }
 
   const secHead = document.createElement("div");
   secHead.className = "section-header";
@@ -7939,7 +7948,7 @@ document.addEventListener("click", function (e) {
   function pintar() {
     var cont = document.getElementById("contRestaurantes");
     var L = leer();
-    if (!cont || !L.length) return;
+    if (true || !cont || !L.length) return;
     var viejo = document.getElementById(K);
     if (viejo) viejo.remove();
     var box = el("div", "padding:12px 16px 0");
