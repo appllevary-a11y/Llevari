@@ -623,6 +623,7 @@ async function cargarInicioPrincipal() {
       it.onclick = () => { if (cer) { alert({ titulo: r.nombre || "Local", mensaje: "Este local está cerrado actualmente", imagen: lg }); return; } abrirMenuRestaurante(d.id, r.nombre, r.latitud || 0, r.longitud || 0, r.logoUrl); };
       fr.appendChild(it); });
     cont.appendChild(fr); }
+  (function () { var f = cont.querySelector(".llv-fila-logos"); if (f) { f.scrollLeft = 0; setTimeout(function () { f.scrollLeft = 0; }, 400); setTimeout(function () { f.scrollLeft = 0; }, 1500); } })();
   { const sec = document.createElement("div"); sec.className = "llv-masped";
     sec.innerHTML = '<h3>Lo más pedido</h3><p>Platillos que se te van a antojar</p><div class="llv-mp-row"></div>';
     cont.appendChild(sec);
