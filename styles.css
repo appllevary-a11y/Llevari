@@ -3643,3 +3643,25 @@ html:is(:root,.is-ios,.is-android):not(#z) .bottom-nav { box-shadow: none !impor
 .llv-grid-rest .badge-fee { display: none !important; }
 .section-header h3::after, .section-header::after { display: none !important; }
 .llv-ver-todos { display: block; width: calc(100% - 32px); margin: 16px; padding: 14px; border: 1.5px solid #0028FF; border-radius: 16px; background: transparent; color: #0028FF; font-size: 16px; font-weight: 700; }
+
+/* ===== Limpieza: sin neomorfismo, sin animaciones, lupa, 4 restaurantes ===== */
+html:is(:root,.is-ios,.is-android):not(#z):not(#y) *:not([class*="load"]):not([class*="spin"]):not(.girando):not([class*="bn-"]):not([class*="hero"]) { animation: none !important; }
+html:is(:root,.is-ios,.is-android):not(#z):not(#y) * { box-shadow: none !important; text-shadow: none !important; }
+html:is(:root,.is-ios,.is-android):not(#z):not(#y) :is(.header-bar,#headerBar,.content-viewport,.scroll-content) { background: #fff !important; }
+html:is(:root,.is-ios,.is-android):not(#z):not(#y) :is(.circle-btn,.search-row,#searchRow,#colUbi,.ubi-text,#tvUbicacion,.nav-item,.bottom-nav) { background-image: none !important; }
+html:is(:root,.is-ios,.is-android):not(#z):not(#y) :is(.circle-btn,#searchRow,.ubi-text,#tvUbicacion) { background-color: #fff !important; border: 1px solid #E2E8F0 !important; }
+html:is(:root,.is-ios,.is-android):not(#z):not(#y) #tvSaludo, html:is(:root,.is-ios,.is-android):not(#z):not(#y) #tvSaludo * { background: none !important; -webkit-background-clip: border-box !important; background-clip: border-box !important; -webkit-text-fill-color: #0028FF !important; color: #0028FF !important; }
+/* lupa */
+html:is(:root,.is-ios,.is-android):not(#z):not(#y) #searchRow .search-icon-badge { background: #0028FF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M21 21l-4.3-4.3'/%3E%3C/svg%3E") center/22px no-repeat !important; border-radius: 50% !important; width: 46px !important; height: 46px !important; min-width: 46px; font-size: 0 !important; }
+html:is(:root,.is-ios,.is-android):not(#z):not(#y) #searchRow .search-icon-badge > * { display: none !important; }
+/* tarjetas planas */
+html:is(:root,.is-ios,.is-android):not(#z):not(#y) :is(.rest-card-big,.rest-card-grid,.llv-mp-card) { background: #fff !important; border: 1px solid #E2E8F0 !important; border-radius: 16px !important; overflow: hidden; }
+html:is(:root,.is-ios,.is-android):not(#z):not(#y) .rest-card-body { background: #fff !important; }
+html:is(:root,.is-ios,.is-android):not(#z):not(#y) .rest-card-body :is(span,.sub-muted) { background: #F1F5F9 !important; color: #6B7280 !important; border-radius: 8px !important; font-weight: 600 !important; }
+html:is(:root,.is-ios,.is-android):not(#z):not(#y) .rest-card-cover { background-image: none !important; background-color: #F1F5F9 !important; }
+html:is(:root,.is-ios,.is-android):not(#z):not(#y) .badge-status { background: #fff !important; color: #166534 !important; border: 1px solid #E2E8F0; border-radius: 8px !important; font-weight: 700; }
+html:is(:root,.is-ios,.is-android):not(#z):not(#y) .badge-status.cerrado { color: #B91C1C !important; }
+/* sin línea naranja bajo títulos */
+html:is(:root,.is-ios,.is-android):not(#z):not(#y) :is(.section-header,.section-header h3)::before, html:is(:root,.is-ios,.is-android):not(#z):not(#y) :is(.section-header,.section-header h3)::after { content: none !important; display: none !important; }
+/* solo 4 restaurantes en el inicio */
+html:is(:root,.is-ios,.is-android):not(#z):not(#y) .llv-grid-rest .rest-card-big:nth-child(n+5) { display: none !important; }
