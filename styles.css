@@ -3602,3 +3602,19 @@ html:is(:root,.is-ios,.is-android):not(#z) .hero-slider-wrap.bn-wrap { backgroun
 .llv-logo-it { flex: 0 0 88px; text-align: center; cursor: pointer; }
 .llv-logo-box { width: 88px; height: 88px; border-radius: 22px; background: #E6EAFF; color: #0028FF; font-size: 34px; font-weight: 800; display: flex; align-items: center; justify-content: center; overflow: hidden; border: 1px solid #E2E8F0; }
 .llv-logo-it span { display: block; margin-top: 6px; font-size: 12px; font-weight: 700; color: var(--c-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ===== Encabezado y buscador como la app ===== */
+html:is(:root,.is-ios,.is-android):not(#z) #btnHeaderRecargar { display: none !important; }
+html:is(:root,.is-ios,.is-android):not(#z) .saludo-text { background: none !important; -webkit-background-clip: border-box !important; -webkit-text-fill-color: #0028FF !important; color: #0028FF !important; font-weight: 800; }
+html:is(:root,.is-ios,.is-android):not(#z) .header-actions .circle-btn { background: #fff !important; border: 1px solid #E2E8F0 !important; box-shadow: none !important; border-radius: 50% !important; }
+html:is(:root,.is-ios,.is-android):not(#z) .header-location .ubi-text, html:is(:root,.is-ios,.is-android):not(#z) #colUbi > span:last-child { background: #fff !important; border: 1px solid #E2E8F0 !important; box-shadow: none !important; }
+html:is(:root,.is-ios,.is-android):not(#z) .search-row { background: #fff !important; border: 1px solid #E2E8F0 !important; box-shadow: none !important; border-radius: 30px !important; }
+html:is(:root,.is-ios,.is-android):not(#z) .search-icon-badge { background: #0028FF !important; border-radius: 50% !important; box-shadow: none !important; display: flex !important; align-items: center; justify-content: center; width: 46px !important; height: 46px !important; font-size: 0 !important; }
+
+/* ===== Barra inferior como la app ===== */
+html:is(:root,.is-ios,.is-android):not(#z) .nav-icon { opacity: 1 !important; color: #6B7280; display: flex; animation: none !important; transform: none !important; }
+html:is(:root,.is-ios,.is-android):not(#z) .nav-item.active .nav-icon { color: #0028FF; animation: none !important; transform: none !important; }
+html:is(:root,.is-ios,.is-android):not(#z) .nav-pill { box-shadow: none !important; border-radius: 16px !important; }
+html:is(:root,.is-ios,.is-android):not(#z) .nav-item.active .nav-pill { background: #E6EAFF !important; box-shadow: none !important; }
+html:is(:root,.is-ios,.is-android):not(#z) .nav-item.active .nav-label { color: #0028FF; }
+html:is(:root,.is-ios,.is-android):not(#z) .bottom-nav { box-shadow: none !important; border-top: 1px solid #E2E8F0; }

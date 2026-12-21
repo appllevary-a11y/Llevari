@@ -4,7 +4,7 @@ const _vCoincide = (texto, palabras) => { const t = _vNorm(texto); return palabr
 const _vPalabras = q => _vNorm(q).split(/\s+/).filter(Boolean);
 let _vLocales = null, _vLocalesT = 0, _vMenuId = null, _vBusqSeq = 0;
 const _vMenuItems = {};
-const _vSugerencias = ["Buscar locales y platos…", "🍔 Hamburguesas, 🍕 pizza…", "¿Qué se te antoja hoy?", "🌮 Tacos, 🍗 pollo, 🥤 bebidas…"];
+const _vSugerencias = ["Buscar locales y platos…", "Hamburguesas, pizza…", "¿Qué se te antoja hoy?", "Tacos, pollo, bebidas…"];
 let _vSugIdx = 0;
 
 function _vResaltar(texto, palabras) {
