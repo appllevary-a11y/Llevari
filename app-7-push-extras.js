@@ -1713,7 +1713,7 @@ function llvGuiaAndroid() {
       c.appendChild(el("div", "llv-ntit", n.titulo || "LLEVARI"));
       c.appendChild(el("div", "llv-ntxt", n.cuerpo || ""));
       c.appendChild(el("div", "llv-nhora", tiempo(n.ts)));
-      const d = el("button", "llv-ndel", "🗑");
+      const d = el("button", "llv-ndel", "");
       d.onclick = function (e) { e.stopPropagation(); const b = leer(); b.splice(i, 1); gl(b); };
       it.appendChild(c);
       it.appendChild(d);
@@ -1743,9 +1743,9 @@ function llvGuiaAndroid() {
       const top = el("div", "llv-ntop");
       const bt = el("button", "llv-nbtxt", "Borrar todas");
       bt.onclick = function () { gl([]); };
-      const x = el("button", "llv-nx", "✕");
+      const x = el("button", "llv-nx", "");
       x.onclick = cerrar;
-      top.appendChild(el("h3", null, "🔔 Notificaciones"));
+      top.appendChild(el("h3", null, "Notificaciones"));
       top.appendChild(bt);
       top.appendChild(x);
       const l = el("div", "llv-nlist");
