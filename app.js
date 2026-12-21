@@ -651,7 +651,7 @@ async function cargarInicioPrincipal() {
       </div>
     `;
     card.onclick = () => {
-      if (cerrado) { alert({ titulo: r.nombre || "Local", mensaje: "Este local está cerrado actualmente 🛑", imagen: logoSrc }); return; }
+      if (cerrado) { alert({ titulo: r.nombre || "Local", mensaje: "Este local está cerrado actualmente", imagen: logoSrc }); return; }
       abrirMenuRestaurante(doc.id, r.nombre, rLat, rLon, r.logoUrl);
     };
     bestRow.appendChild(card);
@@ -704,7 +704,7 @@ function verTodosLosRestaurantes() {
         </div>
       `;
       card.onclick = () => {
-        if (cerrado) { alert({ titulo: r.nombre || "Local", mensaje: "Este local está cerrado actualmente 🛑", imagen: logoSrc }); return; }
+        if (cerrado) { alert({ titulo: r.nombre || "Local", mensaje: "Este local está cerrado actualmente", imagen: logoSrc }); return; }
         abrirMenuRestaurante(doc.id, r.nombre, rLat, rLon, r.logoUrl);
       };
       grid.appendChild(card);
@@ -728,7 +728,7 @@ async function abrirMenuRestaurante(rId, rNom, rLat, rLon, logoUrl) {
         }
         alert({ 
           titulo: rData.nombre || rNom || "Local", 
-          mensaje: "Este local está cerrado actualmente 🛑", 
+          mensaje: "Este local está cerrado actualmente", 
           imagen: formatearImagen(rData.logoUrl || logoUrl) 
         });
         return; // FRENADO TOTAL: Impide por completo que se abra el menú
@@ -748,7 +748,7 @@ async function abrirMenuRestaurante(rId, rNom, rLat, rLon, logoUrl) {
       <button class="circle-btn back-btn" onclick="cargarInicioPrincipal()">❮</button>
       <div style="flex:1; margin-left: 14px">
         <h3 style="font-size:18px">${esc(rNom)}</h3>
-        <span class="sub-muted">🛵 Envío L. ${envioPara(rLat, rLon)}</span>
+        <span class="sub-muted">Envío L. ${envioPara(rLat, rLon)}</span>
       </div>
     </div>
     <div id="listMenuPlatos" style="margin-top:10px"></div>
@@ -1247,7 +1247,7 @@ function filtrarResultados(q) {
       <div class="product-info-left">
         <div>
           <h4>${p.pNom}</h4>
-          <p class="sub-muted">De: ${p.rNom} • 🛵 Envío L. ${envioPara(p.rLat, p.rLon)}</p>
+          <p class="sub-muted">De: ${p.rNom} • Envío L. ${envioPara(p.rLat, p.rLon)}</p>
         </div>
         <div class="product-price">L. ${finalPrice.toFixed(2)}</div>
       </div>
@@ -1471,7 +1471,7 @@ function mostrarPlatosPorPrecio(pO) {
   items.forEach(p => {
     const row = document.createElement("div");
     row.className = "product-row-card";
-    row.innerHTML = '<div class="product-info-left"><div><h4>' + p.pNom + '</h4><p class="sub-muted">De: ' + p.rNom + ' • 🛵 Envío L. ' + envioPara(p.rLat, p.rLon) + '</p></div><div class="product-price">L. ' + precioVisible(p.pPrec, p.rLat, p.rLon).toFixed(2) + '</div></div><div class="product-thumb-box">' + (p.pImg ? '<img src="' + p.pImg + '" class="img-fill" />' : '🍽️') + '<button type="button" class="btn-plus-abs">+</button></div>';
+    row.innerHTML = '<div class="product-info-left"><div><h4>' + p.pNom + '</h4><p class="sub-muted">De: ' + p.rNom + ' • Envío L. ' + envioPara(p.rLat, p.rLon) + '</p></div><div class="product-price">L. ' + precioVisible(p.pPrec, p.rLat, p.rLon).toFixed(2) + '</div></div><div class="product-thumb-box">' + (p.pImg ? '<img src="' + p.pImg + '" class="img-fill" />' : '🍽️') + '<button type="button" class="btn-plus-abs">+</button></div>';
     row.onclick = () => mostrarPlatoPro(p.rId, p.rNom, p.pNom, p.pDesc, p.pPrec, p.pImg, p.pOps, p.rLat, p.rLon);
     list.appendChild(row);
   });
@@ -1609,8 +1609,8 @@ function dibujarCarrito() {
     head.style.cssText = "padding:14px;margin-bottom:12px";
     head.innerHTML = '<div class="logo-box"><span>🏪</span></div>' +
       '<div style="flex:1;padding:0 10px;min-width:0"><h4 style="font-size:16px">' + esc(g.rNom) + '</h4>' +
-      '<span class="sub-muted">⏱ Recibes en 20-35 min</span><br>' +
-      '<span style="font-size:12px;font-weight:700;color:var(--c-primary-dark)">🛵 Envío L. ' + t.envio + '</span></div>' +
+      '<span class="sub-muted">Recibes en 20-35 min</span><br>' +
+      '<span style="font-size:12px;font-weight:700;color:var(--c-primary-dark)">Envío L. ' + t.envio + '</span></div>' +
       '<div class="moto-badge">🛵</div>';
     cont.appendChild(head);
 
@@ -3288,7 +3288,7 @@ function _vFilaPlato(p, conLocal, palabras) {
   row.className = "product-row-card";
   const precio = precioVisible(p.pPrec, p.rLat, p.rLon);
   const sub = conLocal
-    ? '<p class="sub-muted">De: ' + _vResaltar(p.rNom, palabras) + " • 🛵 Envío L. " + envioPara(p.rLat, p.rLon) + "</p>"
+    ? '<p class="sub-muted">De: ' + _vResaltar(p.rNom, palabras) + " • Envío L. " + envioPara(p.rLat, p.rLon) + "</p>"
     : "<p>" + _vResaltar(p.pDesc, palabras) + "</p>";
   row.innerHTML = '<div class="product-info-left"><div><h4>' + _vResaltar(p.pNom, palabras) + "</h4>" + sub + '</div><div class="product-price">L. ' + precio.toFixed(2) + '</div></div><div class="product-thumb-box">' + (p.pImg ? '<img src="' + p.pImg + '" class="img-fill" />' : "🍽️") + '<button type="button" class="btn-plus-abs">+</button></div>';
   row.onclick = () => mostrarPlatoPro(p.rId, p.rNom, p.pNom, p.pDesc, p.pPrec, p.pImg, p.pOps, p.rLat, p.rLon);
@@ -3346,7 +3346,7 @@ filtrarResultados = async function (q) {
       card.className = "rest-card-grid";
       card.innerHTML = '<div class="rest-card-cover">' + (logoSrc ? '<img src="' + logoSrc + '" class="img-fill" />' : "🍽️") + '<span class="badge-status ' + (l.cerrado ? "cerrado" : "abierto") + '">' + (l.cerrado ? "🛑 CERRADO" : "🟢 ABIERTO") + '</span></div><div class="rest-card-body"><h4>' + _vResaltar(l.nombre, palabras) + '</h4><span class="sub-muted">🛵 L. ' + envioPara(l.lat, l.lon) + "</span></div>";
       card.onclick = () => {
-        if (l.cerrado) { alert({ titulo: l.nombre || "Local", mensaje: "Este local está cerrado actualmente 🛑", imagen: logoSrc }); return; }
+        if (l.cerrado) { alert({ titulo: l.nombre || "Local", mensaje: "Este local está cerrado actualmente", imagen: logoSrc }); return; }
         abrirMenuRestaurante(l.id, l.nombre, l.lat, l.lon, l.logo);
       };
       grid.appendChild(card);
@@ -3582,7 +3582,7 @@ function _bnPintar(wrap, it, dir) {
   if (it.rest) add("bn-rest", it.rest);
   if (it.envio != null) {
     const ch = document.createElement("div"); ch.className = "bn-chips";
-    ["🛵 Envío L. " + it.envio, "⏱ 20-35 min"].forEach(t => { const c = document.createElement("span"); c.textContent = t; ch.appendChild(c); });
+    ["Envío L. " + it.envio, "⏱ 20-35 min"].forEach(t => { const c = document.createElement("span"); c.textContent = t; ch.appendChild(c); });
     body.appendChild(ch);
   }
   add("bn-cta", it.tipo === "plato" ? "Pedir ahora ➔" : it.tipo === "hasta" ? "Ver platillos ➔" : "Ver menú ➔");
@@ -4333,7 +4333,7 @@ if (window.MutationObserver) {
     const _est = (window.LLV_ESTADO || {})[rId];
     if (_est && _est.cerrado) {
       if (typeof llvHide === "function" && window.LLV) Object.keys(window.LLV.activos || {}).forEach(k => llvHide(k));
-      alert({ titulo: _est.nombre || rNom || "Local", mensaje: "Este local está cerrado actualmente 🛑", imagen: formatearImagen(_est.logo || logoUrl) });
+      alert({ titulo: _est.nombre || rNom || "Local", mensaje: "Este local está cerrado actualmente", imagen: formatearImagen(_est.logo || logoUrl) });
       return;
     }
     if (!_est) {
@@ -4341,7 +4341,7 @@ if (window.MutationObserver) {
       db.collection("restaurantes").doc(rId).get().then(function (d) {
         if (d.exists && String(d.data().estado || "").toUpperCase() === "CERRADO" && document.getElementById("listMenuPlatos") && String(restIdSeleccionadoTemp) === String(rId)) {
           const rd = d.data();
-          alert({ titulo: rd.nombre || rNom || "Local", mensaje: "Este local está cerrado actualmente 🛑", imagen: formatearImagen(rd.logoUrl || logoUrl) });
+          alert({ titulo: rd.nombre || rNom || "Local", mensaje: "Este local está cerrado actualmente", imagen: formatearImagen(rd.logoUrl || logoUrl) });
           if (window.LLVNav) window.LLVNav.atras();
         }
       }).catch(function () {});
@@ -4361,7 +4361,7 @@ if (window.MutationObserver) {
         <button class="circle-btn back-btn" onclick="cargarInicioPrincipal()">❮</button>
         <div style="flex:1; margin-left: 14px">
           <h3 style="font-size:18px">${esc(rNom)}</h3>
-          <span class="sub-muted">🛵 Envío L. ${envioPara(rLat, rLon)}</span>
+          <span class="sub-muted">Envío L. ${envioPara(rLat, rLon)}</span>
         </div>
       </div>
       <div id="listMenuPlatos" style="margin-top:10px">
@@ -4496,7 +4496,7 @@ if (window.MutationObserver) {
             </div>
           `;
           card.onclick = () => {
-            if (cerrado) { alert({ titulo: r.nombre || "Local", mensaje: "Este local está cerrado actualmente 🛑", imagen: logoSrc }); return; }
+            if (cerrado) { alert({ titulo: r.nombre || "Local", mensaje: "Este local está cerrado actualmente", imagen: logoSrc }); return; }
             abrirMenuRestaurante(r.id || r.rId, r.nombre || r.rNom, rLat, rLon, logoSrc);
           };
           frag.appendChild(card);
@@ -4520,7 +4520,7 @@ if (window.MutationObserver) {
   overlay.innerHTML = `
     <div class="llv-alert-card">
       <div class="llv-alert-icon-wrap" id="llvAlertIconWrap">
-        <div class="llv-alert-icon" id="llvAlertIcon">🔔</div>
+        <div class="llv-alert-icon" id="llvAlertIcon"></div>
       </div>
       <h3 class="llv-alert-title" id="llvAlertTitle">LLEVARI</h3>
       <p class="llv-alert-msg" id="llvAlertMsg"></p>
@@ -4565,10 +4565,10 @@ if (window.MutationObserver) {
     if (imgUrl) {
       iconWrap.innerHTML = '<img src="' + imgUrl + '" class="llv-alert-img-logo" />';
     } else {
-      iconWrap.innerHTML = '<div class="llv-alert-icon" id="llvAlertIcon">🔔</div>';
+      iconWrap.innerHTML = '<div class="llv-alert-icon" id="llvAlertIcon"></div>';
       const iconDiv = document.getElementById("llvAlertIcon");
       if (msg.includes("cerrado") || msg.includes("🛑")) {
-        iconDiv.innerHTML = "🏪<span class='badge-closed'>CERRADO</span>";
+        iconDiv.innerHTML = "<span class='badge-closed'>CERRADO</span>";
       } else if (msg.includes("❌") || /error|incorrecto|falló|completa/i.test(msg)) {
         iconDiv.innerHTML = "⚠️";
       } else if (msg.includes("✅") || msg.includes("🎉") || msg.includes("éxito")) {
@@ -5056,8 +5056,8 @@ if (window.MutationObserver) {
       const sub = Math.round(precioPlatoTemp);
       const t = calcularTarifa(kmHaciaSync(restauranteLatTemp, restauranteLonTemp), sub, extrasPlatoTemp);
       const i1 = document.getElementById("svInfo1"), i2 = document.getElementById("svInfo2");
-      if (i1) i1.textContent = modalidadDelivery ? "⏱ Recibes en 20-35 min" : "🏪 Pasas por tu pedido cuando esté listo";
-      if (i2) i2.textContent = modalidadDelivery ? "🛵 Envío L. " + t.envio : "Sin costo de envío";
+      if (i1) i1.textContent = modalidadDelivery ? "Recibes en 20-35 min" : "Pasas por tu pedido cuando esté listo";
+      if (i2) i2.textContent = modalidadDelivery ? "Envío L. " + t.envio : "Sin costo de envío";
       const im = imgPlatoTemp ? formatearImagen(imgPlatoTemp) : "";
       setImg("svImgItem", im);
       const rId = restIdSeleccionadoTemp;
@@ -6874,7 +6874,7 @@ function llvGuiaAndroid() {
     e.stopPropagation();
     e.preventDefault();
     const abrir = () => abrirMenuRestaurante(r.id, r.nombre, r.lat, r.lon, r.logo);
-    const avisar = () => alert({ titulo: r.nombre || "Local", mensaje: "Este local está cerrado actualmente 🛑", imagen: formatearImagen(r.logo) });
+    const avisar = () => alert({ titulo: r.nombre || "Local", mensaje: "Este local está cerrado actualmente", imagen: formatearImagen(r.logo) });
     if (!r.cerrado) { abrir(); return; }
     avisar();
     docServidor(r.id).then(d => {
@@ -8159,13 +8159,13 @@ document.addEventListener("click", function (e) {
     if (txt) x.textContent = txt;
     return x;
   }
-  var caja = nuevo("div", "margin:14px 16px;padding:16px;border-radius:22px;background:#fff;box-shadow:0 8px 24px rgba(76,29,149,.16)");
+  var caja = nuevo("div", "margin:14px 16px;padding:16px;border-radius:14px;background:#fff;border:1px solid #E3E5EC;box-shadow:none");
   t.parentNode.insertBefore(caja, t);
-  caja.appendChild(nuevo("div", "font-size:17px;font-weight:800;color:#14102E", "✍️ Nota para tu pedido"));
+  caja.appendChild(nuevo("div", "font-size:17px;font-weight:800;color:#14102E", "Nota para tu pedido"));
   caja.appendChild(nuevo("div", "font-size:13px;color:#6B6890;margin:2px 0 10px", "Opcional. Toca una o escribe la tuya."));
   var fila = nuevo("div", "display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px");
   ["Sin cebolla", "Sin chile", "Llamar al llegar", "Tocar el portón"].forEach(function (op) {
-    var b = nuevo("button", "border:0;border-radius:20px;padding:8px 13px;background:#EDE9FE;color:#5B21B6;font-size:13px;font-weight:700", "+ " + op);
+    var b = nuevo("button", "border:1px solid #D5D8E2;border-radius:8px;padding:8px 13px;background:transparent;color:#3A3F50;font-size:13px;font-weight:500", op);
     b.type = "button";
     b.onclick = function () {
       if (t.value.indexOf(op) < 0) t.value = (t.value ? t.value + ", " : "") + op;
@@ -8175,7 +8175,7 @@ document.addEventListener("click", function (e) {
   caja.appendChild(fila);
   caja.appendChild(t);
   t.placeholder = "Ej.: casa azul, frente a la pulpería";
-  css(t, "width:100%;margin:0;border:2px solid #C4B5FD;border-radius:14px;background:#FAF9FF;color:#14102E;box-shadow:none");
+  css(t, "width:100%;margin:0;border:1px solid #D5D8E2;border-radius:12px;background:#fff;color:#14102E;box-shadow:none");
 })();
 
 /* LLV-NOTA-OSCURO */
@@ -8187,15 +8187,15 @@ document.addEventListener("click", function (e) {
     for (var k in s) el.style.setProperty(k, s[k], "important");
   }
   var caja = t.parentNode;
-  f(caja, { "background": "#1F1A30", "color": "#F5F3FF", "border": "1px solid #3B3358", "box-shadow": "0 8px 24px rgba(0,0,0,.4)" });
+  f(caja, { "background": "#16161A", "color": "#F5F3FF", "border": "1px solid #2A2A32", "box-shadow": "none" });
   if (caja.children[0]) f(caja.children[0], { "color": "#F5F3FF" });
-  if (caja.children[1]) f(caja.children[1], { "color": "#A8A3C7" });
+  if (caja.children[1]) f(caja.children[1], { "color": "#8E93A3" });
   caja.querySelectorAll("button").forEach(function (b) {
-    f(b, { "background": "#2D2646", "color": "#C4B5FD" });
+    f(b, { "background": "transparent", "color": "#B5B9C6", "border": "1px solid #2A2A32", "border-radius": "8px" });
   });
-  f(t, { "background": "#2D2646", "color": "#F5F3FF", "border-color": "#5B4B8A" });
+  f(t, { "background": "#0F0F13", "color": "#F5F3FF", "border-color": "#2A2A32", "border-radius": "12px" });
   var st = document.createElement("style");
-  st.textContent = "#llvNota::placeholder{color:#8F89B0!important;opacity:1}";
+  st.textContent = "#llvNota::placeholder{color:#8E93A3!important;opacity:1}";
   document.head.appendChild(st);
 })();
 /* LLV-LOADER-PLATO: aviso de carga mientras salen bebidas y sugerencias */

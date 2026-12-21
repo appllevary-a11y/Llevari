@@ -338,7 +338,7 @@ if (window.MutationObserver) {
     const _est = (window.LLV_ESTADO || {})[rId];
     if (_est && _est.cerrado) {
       if (typeof llvHide === "function" && window.LLV) Object.keys(window.LLV.activos || {}).forEach(k => llvHide(k));
-      alert({ titulo: _est.nombre || rNom || "Local", mensaje: "Este local está cerrado actualmente 🛑", imagen: formatearImagen(_est.logo || logoUrl) });
+      alert({ titulo: _est.nombre || rNom || "Local", mensaje: "Este local está cerrado actualmente", imagen: formatearImagen(_est.logo || logoUrl) });
       return;
     }
     if (!_est) {
@@ -346,7 +346,7 @@ if (window.MutationObserver) {
       db.collection("restaurantes").doc(rId).get().then(function (d) {
         if (d.exists && String(d.data().estado || "").toUpperCase() === "CERRADO" && document.getElementById("listMenuPlatos") && String(restIdSeleccionadoTemp) === String(rId)) {
           const rd = d.data();
-          alert({ titulo: rd.nombre || rNom || "Local", mensaje: "Este local está cerrado actualmente 🛑", imagen: formatearImagen(rd.logoUrl || logoUrl) });
+          alert({ titulo: rd.nombre || rNom || "Local", mensaje: "Este local está cerrado actualmente", imagen: formatearImagen(rd.logoUrl || logoUrl) });
           if (window.LLVNav) window.LLVNav.atras();
         }
       }).catch(function () {});
@@ -366,7 +366,7 @@ if (window.MutationObserver) {
         <button class="circle-btn back-btn" onclick="cargarInicioPrincipal()">❮</button>
         <div style="flex:1; margin-left: 14px">
           <h3 style="font-size:18px">${esc(rNom)}</h3>
-          <span class="sub-muted">🛵 Envío L. ${envioPara(rLat, rLon)}</span>
+          <span class="sub-muted">Envío L. ${envioPara(rLat, rLon)}</span>
         </div>
       </div>
       <div id="listMenuPlatos" style="margin-top:10px">
@@ -501,7 +501,7 @@ if (window.MutationObserver) {
             </div>
           `;
           card.onclick = () => {
-            if (cerrado) { alert({ titulo: r.nombre || "Local", mensaje: "Este local está cerrado actualmente 🛑", imagen: logoSrc }); return; }
+            if (cerrado) { alert({ titulo: r.nombre || "Local", mensaje: "Este local está cerrado actualmente", imagen: logoSrc }); return; }
             abrirMenuRestaurante(r.id || r.rId, r.nombre || r.rNom, rLat, rLon, logoSrc);
           };
           frag.appendChild(card);
@@ -525,7 +525,7 @@ if (window.MutationObserver) {
   overlay.innerHTML = `
     <div class="llv-alert-card">
       <div class="llv-alert-icon-wrap" id="llvAlertIconWrap">
-        <div class="llv-alert-icon" id="llvAlertIcon">🔔</div>
+        <div class="llv-alert-icon" id="llvAlertIcon"></div>
       </div>
       <h3 class="llv-alert-title" id="llvAlertTitle">LLEVARI</h3>
       <p class="llv-alert-msg" id="llvAlertMsg"></p>
@@ -570,10 +570,10 @@ if (window.MutationObserver) {
     if (imgUrl) {
       iconWrap.innerHTML = '<img src="' + imgUrl + '" class="llv-alert-img-logo" />';
     } else {
-      iconWrap.innerHTML = '<div class="llv-alert-icon" id="llvAlertIcon">🔔</div>';
+      iconWrap.innerHTML = '<div class="llv-alert-icon" id="llvAlertIcon"></div>';
       const iconDiv = document.getElementById("llvAlertIcon");
       if (msg.includes("cerrado") || msg.includes("🛑")) {
-        iconDiv.innerHTML = "🏪<span class='badge-closed'>CERRADO</span>";
+        iconDiv.innerHTML = "<span class='badge-closed'>CERRADO</span>";
       } else if (msg.includes("❌") || /error|incorrecto|falló|completa/i.test(msg)) {
         iconDiv.innerHTML = "⚠️";
       } else if (msg.includes("✅") || msg.includes("🎉") || msg.includes("éxito")) {

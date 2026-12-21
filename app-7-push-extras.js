@@ -1584,7 +1584,7 @@ function llvGuiaAndroid() {
     e.stopPropagation();
     e.preventDefault();
     const abrir = () => abrirMenuRestaurante(r.id, r.nombre, r.lat, r.lon, r.logo);
-    const avisar = () => alert({ titulo: r.nombre || "Local", mensaje: "Este local está cerrado actualmente 🛑", imagen: formatearImagen(r.logo) });
+    const avisar = () => alert({ titulo: r.nombre || "Local", mensaje: "Este local está cerrado actualmente", imagen: formatearImagen(r.logo) });
     if (!r.cerrado) { abrir(); return; }
     avisar();
     docServidor(r.id).then(d => {

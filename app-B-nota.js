@@ -47,13 +47,13 @@
     if (txt) x.textContent = txt;
     return x;
   }
-  var caja = nuevo("div", "margin:14px 16px;padding:16px;border-radius:22px;background:#fff;box-shadow:0 8px 24px rgba(76,29,149,.16)");
+  var caja = nuevo("div", "margin:14px 16px;padding:16px;border-radius:14px;background:#fff;border:1px solid #E3E5EC;box-shadow:none");
   t.parentNode.insertBefore(caja, t);
-  caja.appendChild(nuevo("div", "font-size:17px;font-weight:800;color:#14102E", "✍️ Nota para tu pedido"));
+  caja.appendChild(nuevo("div", "font-size:17px;font-weight:800;color:#14102E", "Nota para tu pedido"));
   caja.appendChild(nuevo("div", "font-size:13px;color:#6B6890;margin:2px 0 10px", "Opcional. Toca una o escribe la tuya."));
   var fila = nuevo("div", "display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px");
   ["Sin cebolla", "Sin chile", "Llamar al llegar", "Tocar el portón"].forEach(function (op) {
-    var b = nuevo("button", "border:0;border-radius:20px;padding:8px 13px;background:#EDE9FE;color:#5B21B6;font-size:13px;font-weight:700", "+ " + op);
+    var b = nuevo("button", "border:1px solid #D5D8E2;border-radius:8px;padding:8px 13px;background:transparent;color:#3A3F50;font-size:13px;font-weight:500", op);
     b.type = "button";
     b.onclick = function () {
       if (t.value.indexOf(op) < 0) t.value = (t.value ? t.value + ", " : "") + op;
@@ -63,7 +63,7 @@
   caja.appendChild(fila);
   caja.appendChild(t);
   t.placeholder = "Ej.: casa azul, frente a la pulpería";
-  css(t, "width:100%;margin:0;border:2px solid #C4B5FD;border-radius:14px;background:#FAF9FF;color:#14102E;box-shadow:none");
+  css(t, "width:100%;margin:0;border:1px solid #D5D8E2;border-radius:12px;background:#fff;color:#14102E;box-shadow:none");
 })();
 
 /* LLV-NOTA-OSCURO */
@@ -75,14 +75,14 @@
     for (var k in s) el.style.setProperty(k, s[k], "important");
   }
   var caja = t.parentNode;
-  f(caja, { "background": "#1F1A30", "color": "#F5F3FF", "border": "1px solid #3B3358", "box-shadow": "0 8px 24px rgba(0,0,0,.4)" });
+  f(caja, { "background": "#16161A", "color": "#F5F3FF", "border": "1px solid #2A2A32", "box-shadow": "none" });
   if (caja.children[0]) f(caja.children[0], { "color": "#F5F3FF" });
-  if (caja.children[1]) f(caja.children[1], { "color": "#A8A3C7" });
+  if (caja.children[1]) f(caja.children[1], { "color": "#8E93A3" });
   caja.querySelectorAll("button").forEach(function (b) {
-    f(b, { "background": "#2D2646", "color": "#C4B5FD" });
+    f(b, { "background": "transparent", "color": "#B5B9C6", "border": "1px solid #2A2A32", "border-radius": "8px" });
   });
-  f(t, { "background": "#2D2646", "color": "#F5F3FF", "border-color": "#5B4B8A" });
+  f(t, { "background": "#0F0F13", "color": "#F5F3FF", "border-color": "#2A2A32", "border-radius": "12px" });
   var st = document.createElement("style");
-  st.textContent = "#llvNota::placeholder{color:#8F89B0!important;opacity:1}";
+  st.textContent = "#llvNota::placeholder{color:#8E93A3!important;opacity:1}";
   document.head.appendChild(st);
 })();

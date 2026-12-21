@@ -472,8 +472,8 @@
       const sub = Math.round(precioPlatoTemp);
       const t = calcularTarifa(kmHaciaSync(restauranteLatTemp, restauranteLonTemp), sub, extrasPlatoTemp);
       const i1 = document.getElementById("svInfo1"), i2 = document.getElementById("svInfo2");
-      if (i1) i1.textContent = modalidadDelivery ? "⏱ Recibes en 20-35 min" : "🏪 Pasas por tu pedido cuando esté listo";
-      if (i2) i2.textContent = modalidadDelivery ? "🛵 Envío L. " + t.envio : "Sin costo de envío";
+      if (i1) i1.textContent = modalidadDelivery ? "Recibes en 20-35 min" : "Pasas por tu pedido cuando esté listo";
+      if (i2) i2.textContent = modalidadDelivery ? "Envío L. " + t.envio : "Sin costo de envío";
       const im = imgPlatoTemp ? formatearImagen(imgPlatoTemp) : "";
       setImg("svImgItem", im);
       const rId = restIdSeleccionadoTemp;

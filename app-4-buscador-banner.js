@@ -85,7 +85,7 @@ function _vFilaPlato(p, conLocal, palabras) {
   row.className = "product-row-card";
   const precio = precioVisible(p.pPrec, p.rLat, p.rLon);
   const sub = conLocal
-    ? '<p class="sub-muted">De: ' + _vResaltar(p.rNom, palabras) + " • 🛵 Envío L. " + envioPara(p.rLat, p.rLon) + "</p>"
+    ? '<p class="sub-muted">De: ' + _vResaltar(p.rNom, palabras) + " • Envío L. " + envioPara(p.rLat, p.rLon) + "</p>"
     : "<p>" + _vResaltar(p.pDesc, palabras) + "</p>";
   row.innerHTML = '<div class="product-info-left"><div><h4>' + _vResaltar(p.pNom, palabras) + "</h4>" + sub + '</div><div class="product-price">L. ' + precio.toFixed(2) + '</div></div><div class="product-thumb-box">' + (p.pImg ? '<img src="' + p.pImg + '" class="img-fill" />' : "🍽️") + '<button type="button" class="btn-plus-abs">+</button></div>';
   row.onclick = () => mostrarPlatoPro(p.rId, p.rNom, p.pNom, p.pDesc, p.pPrec, p.pImg, p.pOps, p.rLat, p.rLon);
@@ -143,7 +143,7 @@ filtrarResultados = async function (q) {
       card.className = "rest-card-grid";
       card.innerHTML = '<div class="rest-card-cover">' + (logoSrc ? '<img src="' + logoSrc + '" class="img-fill" />' : "🍽️") + '<span class="badge-status ' + (l.cerrado ? "cerrado" : "abierto") + '">' + (l.cerrado ? "🛑 CERRADO" : "🟢 ABIERTO") + '</span></div><div class="rest-card-body"><h4>' + _vResaltar(l.nombre, palabras) + '</h4><span class="sub-muted">🛵 L. ' + envioPara(l.lat, l.lon) + "</span></div>";
       card.onclick = () => {
-        if (l.cerrado) { alert({ titulo: l.nombre || "Local", mensaje: "Este local está cerrado actualmente 🛑", imagen: logoSrc }); return; }
+        if (l.cerrado) { alert({ titulo: l.nombre || "Local", mensaje: "Este local está cerrado actualmente", imagen: logoSrc }); return; }
         abrirMenuRestaurante(l.id, l.nombre, l.lat, l.lon, l.logo);
       };
       grid.appendChild(card);
@@ -379,7 +379,7 @@ function _bnPintar(wrap, it, dir) {
   if (it.rest) add("bn-rest", it.rest);
   if (it.envio != null) {
     const ch = document.createElement("div"); ch.className = "bn-chips";
-    ["🛵 Envío L. " + it.envio, "⏱ 20-35 min"].forEach(t => { const c = document.createElement("span"); c.textContent = t; ch.appendChild(c); });
+    ["Envío L. " + it.envio, "⏱ 20-35 min"].forEach(t => { const c = document.createElement("span"); c.textContent = t; ch.appendChild(c); });
     body.appendChild(ch);
   }
   add("bn-cta", it.tipo === "plato" ? "Pedir ahora ➔" : it.tipo === "hasta" ? "Ver platillos ➔" : "Ver menú ➔");

@@ -123,7 +123,7 @@ function mostrarPlatosPorPrecio(pO) {
   items.forEach(p => {
     const row = document.createElement("div");
     row.className = "product-row-card";
-    row.innerHTML = '<div class="product-info-left"><div><h4>' + p.pNom + '</h4><p class="sub-muted">De: ' + p.rNom + ' • 🛵 Envío L. ' + envioPara(p.rLat, p.rLon) + '</p></div><div class="product-price">L. ' + precioVisible(p.pPrec, p.rLat, p.rLon).toFixed(2) + '</div></div><div class="product-thumb-box">' + (p.pImg ? '<img src="' + p.pImg + '" class="img-fill" />' : '🍽️') + '<button type="button" class="btn-plus-abs">+</button></div>';
+    row.innerHTML = '<div class="product-info-left"><div><h4>' + p.pNom + '</h4><p class="sub-muted">De: ' + p.rNom + ' • Envío L. ' + envioPara(p.rLat, p.rLon) + '</p></div><div class="product-price">L. ' + precioVisible(p.pPrec, p.rLat, p.rLon).toFixed(2) + '</div></div><div class="product-thumb-box">' + (p.pImg ? '<img src="' + p.pImg + '" class="img-fill" />' : '🍽️') + '<button type="button" class="btn-plus-abs">+</button></div>';
     row.onclick = () => mostrarPlatoPro(p.rId, p.rNom, p.pNom, p.pDesc, p.pPrec, p.pImg, p.pOps, p.rLat, p.rLon);
     list.appendChild(row);
   });
@@ -261,8 +261,8 @@ function dibujarCarrito() {
     head.style.cssText = "padding:14px;margin-bottom:12px";
     head.innerHTML = '<div class="logo-box"><span>🏪</span></div>' +
       '<div style="flex:1;padding:0 10px;min-width:0"><h4 style="font-size:16px">' + esc(g.rNom) + '</h4>' +
-      '<span class="sub-muted">⏱ Recibes en 20-35 min</span><br>' +
-      '<span style="font-size:12px;font-weight:700;color:var(--c-primary-dark)">🛵 Envío L. ' + t.envio + '</span></div>' +
+      '<span class="sub-muted">Recibes en 20-35 min</span><br>' +
+      '<span style="font-size:12px;font-weight:700;color:var(--c-primary-dark)">Envío L. ' + t.envio + '</span></div>' +
       '<div class="moto-badge">🛵</div>';
     cont.appendChild(head);
 

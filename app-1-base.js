@@ -651,7 +651,7 @@ async function cargarInicioPrincipal() {
       </div>
     `;
     card.onclick = () => {
-      if (cerrado) { alert({ titulo: r.nombre || "Local", mensaje: "Este local está cerrado actualmente 🛑", imagen: logoSrc }); return; }
+      if (cerrado) { alert({ titulo: r.nombre || "Local", mensaje: "Este local está cerrado actualmente", imagen: logoSrc }); return; }
       abrirMenuRestaurante(doc.id, r.nombre, rLat, rLon, r.logoUrl);
     };
     bestRow.appendChild(card);
@@ -704,7 +704,7 @@ function verTodosLosRestaurantes() {
         </div>
       `;
       card.onclick = () => {
-        if (cerrado) { alert({ titulo: r.nombre || "Local", mensaje: "Este local está cerrado actualmente 🛑", imagen: logoSrc }); return; }
+        if (cerrado) { alert({ titulo: r.nombre || "Local", mensaje: "Este local está cerrado actualmente", imagen: logoSrc }); return; }
         abrirMenuRestaurante(doc.id, r.nombre, rLat, rLon, r.logoUrl);
       };
       grid.appendChild(card);
@@ -728,7 +728,7 @@ async function abrirMenuRestaurante(rId, rNom, rLat, rLon, logoUrl) {
         }
         alert({ 
           titulo: rData.nombre || rNom || "Local", 
-          mensaje: "Este local está cerrado actualmente 🛑", 
+          mensaje: "Este local está cerrado actualmente", 
           imagen: formatearImagen(rData.logoUrl || logoUrl) 
         });
         return; // FRENADO TOTAL: Impide por completo que se abra el menú
@@ -748,7 +748,7 @@ async function abrirMenuRestaurante(rId, rNom, rLat, rLon, logoUrl) {
       <button class="circle-btn back-btn" onclick="cargarInicioPrincipal()">❮</button>
       <div style="flex:1; margin-left: 14px">
         <h3 style="font-size:18px">${esc(rNom)}</h3>
-        <span class="sub-muted">🛵 Envío L. ${envioPara(rLat, rLon)}</span>
+        <span class="sub-muted">Envío L. ${envioPara(rLat, rLon)}</span>
       </div>
     </div>
     <div id="listMenuPlatos" style="margin-top:10px"></div>
@@ -1247,7 +1247,7 @@ function filtrarResultados(q) {
       <div class="product-info-left">
         <div>
           <h4>${p.pNom}</h4>
-          <p class="sub-muted">De: ${p.rNom} • 🛵 Envío L. ${envioPara(p.rLat, p.rLon)}</p>
+          <p class="sub-muted">De: ${p.rNom} • Envío L. ${envioPara(p.rLat, p.rLon)}</p>
         </div>
         <div class="product-price">L. ${finalPrice.toFixed(2)}</div>
       </div>
