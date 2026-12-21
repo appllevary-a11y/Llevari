@@ -3665,3 +3665,13 @@ html:is(:root,.is-ios,.is-android):not(#z):not(#y) .badge-status.cerrado { color
 html:is(:root,.is-ios,.is-android):not(#z):not(#y) :is(.section-header,.section-header h3)::before, html:is(:root,.is-ios,.is-android):not(#z):not(#y) :is(.section-header,.section-header h3)::after { content: none !important; display: none !important; }
 /* solo 4 restaurantes en el inicio */
 html:is(:root,.is-ios,.is-android):not(#z):not(#y) .llv-grid-rest .rest-card-big:nth-child(n+5) { display: none !important; }
+
+/* ===== Saludo: conserva su estilo y animación ===== */
+html:is(:root,.is-ios,.is-android) #tvSaludo, html:is(:root,.is-ios,.is-android) #tvSaludo * {
+  animation: revert-layer !important;
+  background: revert-layer !important;
+  -webkit-background-clip: revert-layer !important;
+  background-clip: revert-layer !important;
+  -webkit-text-fill-color: revert-layer !important;
+  color: revert-layer !important;
+}

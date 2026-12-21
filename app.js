@@ -9460,7 +9460,7 @@ window.llvBadge = function (e, v) {
   }
   function elegir(cfg) {
     var modo = cfg.modo || "auto";
-    if (modo === "apagado" || !cfg.temporadas) return null;
+    return null;
     var hoy = hoyMD();
     for (var i = 0; i < cfg.temporadas.length; i++) {
       var t = cfg.temporadas[i];
