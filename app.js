@@ -3206,7 +3206,7 @@ abrirAjustes = function () {
     }
     return t;
   }
-  document.addEventListener("pointerdown", e => {
+  document.addEventListener("pointerdown", e => { if (true) return;
     if (!clicable(e.target)) return;
     const r = document.createElement("div");
     r.className = "v-onda";
