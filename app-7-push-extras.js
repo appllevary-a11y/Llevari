@@ -2454,7 +2454,7 @@ document.getElementById("btnDishAddToCart").addEventListener("click", function (
   st.textContent = "#llvSug{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.7);display:flex;align-items:flex-end}#llvSug .h{width:100%;max-height:88%;overflow-y:auto;background:#fff;color:#111;border-radius:32px 32px 0 0;padding:20px}#llvSug .t{display:flex;justify-content:space-between;align-items:center;font-size:21px;font-weight:800;margin-bottom:14px}#llvSug button{font-family:inherit;border:0;cursor:pointer;color:inherit}#llvSug .x{width:46px;height:46px;border-radius:50%;background:rgba(127,127,127,.18);font-size:26px}#llvSug .c{display:flex;gap:12px;overflow-x:auto}#llvSug .k{flex:0 0 165px;border:2px solid rgba(127,127,127,.35);border-radius:24px;padding:10px;display:flex;flex-direction:column;gap:6px}#llvSug .k img{width:100%;height:110px;object-fit:cover;border-radius:18px}#llvSug .l{background:rgba(127,127,127,.12);border-radius:24px;padding:4px 14px}#llvSug .f{display:flex;gap:12px;align-items:center;padding:12px 0}#llvSug .f img{width:64px;height:64px;object-fit:cover;border-radius:16px}#llvSug .i{flex:1;min-width:0}#llvSug .n{color:#4F6BFF;font-weight:700}#llvSug small{display:block;color:#94A3B8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#llvSug .m{width:44px;height:44px;border-radius:50%;background:#0028FF;color:#fff;font-size:24px;flex:none;align-self:flex-end}#llvSug .no{display:block;width:100%;background:none;font-weight:800;font-size:16px;padding:18px}@media (prefers-color-scheme:dark){#llvSug .h{background:#1C1C1E;color:#F5F5F7}}";
   document.head.appendChild(st);
 
-  function productos(rId) {
+  function productos(rId) { var s = (window.llvSugP || {})[rId]; if (s && s.length) return s;
     var a = typeof todosLosProductosCache !== "undefined" ? todosLosProductosCache : [];
     var l = a.filter(function (p) { return p && p.rId === rId; });
     return l.length ? l : ((window.llvComps || {})[rId] || []);
@@ -2499,5 +2499,25 @@ document.getElementById("btnDishAddToCart").addEventListener("click", function (
     fondo.querySelector(".x").onclick = function () { fondo.remove(); };
     fondo.querySelector(".no").onclick = function () { fondo.remove(); seguir(rId); };
     document.body.appendChild(fondo);
+  };
+})();
+
+(function () {
+  var hoja = pedirDesdeCarrito, ocupado = false;
+  pedirDesdeCarrito = async function (rId) {
+    if (ocupado) return;
+    ocupado = true;
+    try {
+      var snap = await Promise.race([window.llvProdsCache(rId), new Promise(function (_, no) { setTimeout(function () { no(new Error("tardó demasiado")); }, 6000); })]);
+      var l = [];
+      snap.forEach(function (doc) {
+        var x = doc.data() || {};
+        l.push({ rId: rId, pComp: x.complemento === true, pNom: x.nombre, pDesc: x.descripcion || "", pPrec: Number(x.precio) || 0, pImg: formatearImagen(x.imagenHD || x.imagenUrl) });
+      });
+      (window.llvSugP = window.llvSugP || {})[rId] = l;
+      if (!l.length) toast("Sugerencias: el local no devolvió productos");
+    } catch (e) { toast("Sugerencias: " + e.message); }
+    ocupado = false;
+    return hoja(rId);
   };
 })();
