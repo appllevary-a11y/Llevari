@@ -2891,7 +2891,7 @@ function llvConCarga(fn) {
       return { p: p, pts: pts };
     }).sort(function (a, b) { return b.pts - a.pts; });
     var porLocal = {};
-    return orden.filter(function (x) { porLocal[x.p.rId] = (porLocal[x.p.rId] || 0) + 1; return porLocal[x.p.rId] <= 2; }).slice(0, 10).map(function (x) { return x.p; });
+    var primeros = orden.filter(function (x) { porLocal[x.p.rId] = (porLocal[x.p.rId] || 0) + 1; return porLocal[x.p.rId] <= 2; }); return primeros.concat(orden.filter(function (x) { return primeros.indexOf(x) < 0; })).slice(0, 10).map(function (x) { return x.p; });
   };
 })();
 /* LLV-MASPED-FIN */
