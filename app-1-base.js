@@ -587,16 +587,6 @@ async function cargarInicioPrincipal() {
     </div>
   `;
   cont.appendChild(heroSlider);
-  (async () => { try {
-    const s = await db.collection("clientes").doc(miTelefono).collection("mis_pedidos").orderBy("timestamp", "desc").limit(1).get();
-    if (s.empty || !heroSlider.parentNode) return;
-    const p = s.docs[0].data();
-    const c = document.createElement("div"); c.className = "llv-repetir";
-    c.innerHTML = '<div class="llv-rep-ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg></div><div class="llv-rep-txt"><small>PEDIR DE NUEVO</small><b>' + esc(p.restaurante_nombre || "") + '</b><span>' + esc(String(p.nombre_plato || "").split("\n")[0]) + '</span></div><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-    c.onclick = () => { if (window.llvRepetir) window.llvRepetir(); };
-    heroSlider.insertAdjacentElement("afterend", c);
-  } catch (e) {} })();
-  iniciarSliderPublicitario();
   revisarPedidoActivo();
 
   const bigRow = document.createElement("div");
