@@ -7762,81 +7762,6 @@ document.getElementById("btnDishAddToCart").addEventListener("click", function (
   };
 })();
 
-/* ===== Ultima sugerencia antes de continuar ===== */
-(function () {
-  var seguir = pedirDesdeCarrito;
-  var st = document.createElement("style");
-  st.textContent = "#llvSug{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.7);display:flex;align-items:flex-end}#llvSug .h{width:100%;max-height:88%;overflow-y:auto;background:#fff;color:#111;border-radius:32px 32px 0 0;padding:20px}#llvSug .t{display:flex;justify-content:space-between;align-items:center;font-size:21px;font-weight:800;margin-bottom:14px}#llvSug button{font-family:inherit;border:0;cursor:pointer;color:inherit}#llvSug .x{width:46px;height:46px;border-radius:50%;background:rgba(127,127,127,.18);font-size:26px}#llvSug .c{display:flex;gap:12px;overflow-x:auto}#llvSug .k{flex:0 0 165px;border:2px solid rgba(127,127,127,.35);border-radius:24px;padding:10px;display:flex;flex-direction:column;gap:6px}#llvSug .k img{width:100%;height:110px;object-fit:cover;border-radius:18px}#llvSug .l{background:rgba(127,127,127,.12);border-radius:24px;padding:4px 14px}#llvSug .f{display:flex;gap:12px;align-items:center;padding:12px 0}#llvSug .f img{width:64px;height:64px;object-fit:cover;border-radius:16px}#llvSug .i{flex:1;min-width:0}#llvSug .n{color:#4F6BFF;font-weight:700}#llvSug small{display:block;color:#94A3B8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#llvSug .m{width:44px;height:44px;border-radius:50%;background:#0028FF;color:#fff;font-size:24px;flex:none;align-self:flex-end}#llvSug .no{display:block;width:100%;background:none;font-weight:800;font-size:16px;padding:18px}@media (prefers-color-scheme:dark){#llvSug .h{background:#1C1C1E;color:#F5F5F7}}";
-  document.head.appendChild(st);
-
-  function productos(rId) { var s = (window.llvSugP || {})[rId]; if (s && s.length) return s;
-    var a = typeof todosLosProductosCache !== "undefined" ? todosLosProductosCache : [];
-    var l = a.filter(function (p) { return p && p.rId === rId; });
-    return l.length ? l : ((window.llvComps || {})[rId] || []);
-  }
-
-  pedirDesdeCarrito = function (rId) {
-    var mios = leerCarrito().filter(function (i) { return i.rId === rId; });
-    if (!mios.length) return;
-    var base = mios[0];
-    var libres = productos(rId).filter(function (p) {
-      return p.pNom && Number(p.pPrec) > 0 && !mios.some(function (i) { return i.nombre.replace(/^\d+x\s*/, "") === p.pNom; });
-    });
-    var sug = libres.filter(function (p) { return !p.pComp; }).sort(function () { return Math.random() - 0.5; }).slice(0, 6);
-    var com = libres.filter(function (p) { return p.pComp; }).slice(0, 5);
-    if (!sug.length && !com.length) return seguir(rId);
-
-    var fondo = document.createElement("div");
-    fondo.id = "llvSug";
-    fondo.innerHTML = '<div class="h"><div class="t"><span>¿Una última sugerencia?</span><button class="x">×</button></div><div class="c"></div>' +
-      (com.length ? '<p style="margin:18px 4px 10px;color:#94A3B8;font-weight:700">Para acompañar tu pedido</p><div class="l"></div>' : "") +
-      '<button class="no">No, gracias</button></div>';
-
-    function tarjeta(p, clase) {
-      var t = calcularTarifa(kmHaciaSync(base.lat, base.lon), Math.round(p.pPrec));
-      var d = document.createElement("div");
-      d.className = clase;
-      d.innerHTML = (p.pImg ? '<img alt="">' : "") + '<div class="i"><div class="n">' + esc(p.pNom) + "</div><small>" + esc(p.pDesc || "") + "</small><b>L. " + (Number(p.pPrec) + t.aumento).toFixed(2) + '</b></div><button class="m">+</button>';
-      if (p.pImg) d.querySelector("img").src = p.pImg;
-      var b = d.querySelector(".m");
-      b.onclick = function () {
-        descCarritoTemp = String(p.pDesc || "");
-        extraCarritoTemp = 0;
-        agregarAlCarrito(rId, base.rNom, "1x " + p.pNom, Number(p.pPrec), "", p.pImg || "", base.lat, base.lon); marcarAntojo(rId, p.pNom);
-        b.textContent = "✓";
-        b.disabled = true;
-        dibujarCarrito();
-      };
-      return d;
-    }
-    sug.forEach(function (p) { fondo.querySelector(".c").appendChild(tarjeta(p, "k")); });
-    com.forEach(function (p) { fondo.querySelector(".l").appendChild(tarjeta(p, "f")); });
-    fondo.querySelector(".x").onclick = function () { fondo.remove(); };
-    fondo.querySelector(".no").onclick = function () { fondo.remove(); seguir(rId); };
-    document.body.appendChild(fondo);
-  };
-})();
-
-(function () {
-  var hoja = pedirDesdeCarrito, ocupado = false;
-  pedirDesdeCarrito = async function (rId) {
-    if (ocupado) return;
-    ocupado = true;
-    try {
-      var snap = await Promise.race([window.llvProdsCache(rId), new Promise(function (_, no) { setTimeout(function () { no(new Error("tardó demasiado")); }, 6000); })]);
-      var l = [];
-      snap.forEach(function (doc) {
-        var x = doc.data() || {};
-        l.push({ rId: rId, pComp: x.complemento === true, pNom: x.nombre, pDesc: x.descripcion || "", pPrec: Number(x.precio) || 0, pImg: formatearImagen(x.imagenHD || x.imagenUrl) });
-      });
-      (window.llvSugP = window.llvSugP || {})[rId] = l;
-      if (!l.length) toast("Sugerencias: el local no devolvió productos");
-    } catch (e) { toast("Sugerencias: " + e.message); }
-    ocupado = false;
-    return hoja(rId);
-  };
-})();
-
 /* ===== Antojos a precio base, como la app ===== */
 function claveAntojo(rId, n) { return rId + "##" + String(n).replace(/^\d+x\s*/, "").trim().toLowerCase(); }
 function listaAntojos() { try { return JSON.parse(localStorage.getItem("lv_antojos")) || []; } catch (e) { return []; } }
@@ -7854,6 +7779,131 @@ function sumaAntojos(items) { return items.reduce(function (a, it) { if (esAntoj
     return tarifa.apply(this, arguments);
   };
   dibujarCarrito = function () { if (!leerCarrito().length) localStorage.removeItem("lv_antojos"); return dibujar.apply(this, arguments); };
+})();
+
+/* ===== Hoja de sugerencias v2 ===== */
+(function () {
+  var seguir = pedirDesdeCarrito, dibujar = dibujarCarrito, ocupado = false;
+  var st = document.createElement("style");
+  st.textContent = "#llvSug2{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.7);display:flex;align-items:flex-end}#llvSug2 .h{width:100%;height:87%;display:flex;flex-direction:column;background:#fff;color:#111;border-radius:32px 32px 0 0;padding:18px 18px 8px;box-sizing:border-box}#llvSug2 .sc{flex:1;overflow-y:auto}#llvSug2 button{font-family:inherit;border:0;cursor:pointer;color:inherit}#llvSug2 .t{display:flex;justify-content:space-between;align-items:center;font-size:21px;font-weight:800;margin-bottom:12px}#llvSug2 .x{width:46px;height:46px;border-radius:50%;background:rgba(127,127,127,.18);font-size:26px}#llvSug2 .ban{background:#DCFCE7;color:#166534;border-radius:16px;padding:12px;font-weight:700;font-size:13px}#llvSug2 .lb{display:flex;justify-content:space-between;margin:18px 2px 10px;font-weight:800}#llvSug2 .lb span{color:#2563EB;font-size:13px}#llvSug2 .c{display:flex;gap:12px;overflow-x:auto;margin-bottom:14px}#llvSug2 .k{flex:0 0 46%;min-width:0;box-sizing:border-box;border:2px solid #E2E8F0;border-radius:24px;padding:10px;display:flex;flex-direction:column}#llvSug2 .k .ph{height:120px;border-radius:18px}#llvSug2 .ph{display:block;flex:none;background:rgba(127,127,127,.18);object-fit:cover}#llvSug2 .i{flex:1;min-width:0}#llvSug2 .n{color:#4F6BFF;font-weight:700;font-size:14px;margin-top:6px}#llvSug2 .k .n{min-height:36px;overflow:hidden}#llvSug2 small{display:block;color:#94A3B8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#llvSug2 s{color:#94A3B8;font-size:12px;margin-left:8px}#llvSug2 em,#contCarrito .llc-card em{background:#E11D48;color:#fff;border-radius:14px;padding:5px 11px;font-style:normal;font-weight:800;font-size:12px}#contCarrito .llc-card s{color:#94A3B8;font-size:12px}#llvSug2 .pie{display:flex;justify-content:space-between;align-items:center;margin-top:8px;min-height:44px}#llvSug2 .ctl{display:flex;align-items:center;background:#0028FF;color:#fff;border-radius:22px;margin-left:auto;flex:none}#llvSug2 .ctl button{background:none;color:#fff;width:34px;height:44px;font-size:22px}#llvSug2 .ctl .m{width:44px}#llvSug2 .l{background:rgba(127,127,127,.12);border-radius:24px;padding:0 14px}#llvSug2 .f{display:flex;gap:12px;align-items:center;padding:12px 0}#llvSug2 .f+.f{border-top:1px solid rgba(127,127,127,.2)}#llvSug2 .f .ph{width:68px;height:68px;border-radius:16px}#llvSug2 .no{background:none;font-weight:800;font-size:16px;padding:14px}#llvSug2 button:not(.x):not(.m):not(.no):not(.q){display:none!important}@media (prefers-color-scheme:dark){#llvSug2 .h{background:#1C1C1E;color:#F5F5F7}}";
+  document.head.appendChild(st);
+
+  function lim(s) { return String(s).replace(/\|/g, "/").replace(/;/g, ","); }
+  function solo(n) { return n.replace(/^\d+x\s*/, ""); }
+  function cant(n) { var m = /^(\d+)x/.exec(n); return m ? +m[1] : 1; }
+  function lista(k) { try { return JSON.parse(localStorage.getItem(k)) || []; } catch (e) { return []; } }
+  function aum(it, precio) { return calcularTarifa(kmHaciaSync(it.lat, it.lon), Math.round(precio)).aumento; }
+
+  dibujarCarrito = function () {
+    dibujar.apply(this, arguments);
+    var g = {};
+    leerCarrito().forEach(function (it) { (g[it.rId] = g[it.rId] || []).push(it); });
+    var items = [].concat.apply([], Object.values(g)), cards = document.querySelectorAll("#contCarrito .llc-card");
+    items.forEach(function (it, i) {
+      if (!cards[i] || !esAntojo(it)) return;
+      var r = cards[i].querySelector(".r"); if (r) r.remove();
+      if (lista("lv_comps").indexOf(claveAntojo(it.rId, it.nombre)) >= 0 || !g[it.rId].some(function (x) { return !esAntojo(x); })) return;
+      var q = cant(it.nombre), a = aum(it, it.precio / q) * q;
+      if (a > 0) cards[i].querySelector(".llc-line b").insertAdjacentHTML("afterend", "<s>L. " + (it.precio + a).toFixed(2) + "</s><em>-" + Math.round(a * 100 / (it.precio + a)) + "%</em>");
+    });
+  };
+
+  async function productos(rId) {
+    try {
+      var snap = await Promise.race([window.llvProdsCache(rId), new Promise(function (_, no) { setTimeout(function () { no(new Error("lento")); }, 6000); })]);
+      var l = [];
+      snap.forEach(function (doc) {
+        var x = doc.data() || {};
+        if (x.nombre && Number(x.precio) > 0) l.push({ comp: x.complemento === true, n: x.nombre, d: x.descripcion || "", p: Number(x.precio), img: formatearImagen(x.imagenHD || x.imagenUrl) });
+      });
+      return l;
+    } catch (e) { toast("No se pudieron cargar las sugerencias"); return []; }
+  }
+
+  pedirDesdeCarrito = async function (rId) {
+    if (ocupado || document.getElementById("llvSug2")) return;
+    ocupado = true;
+    var todos = await productos(rId);
+    ocupado = false;
+    var mios = leerCarrito().filter(function (i) { return i.rId === rId; });
+    if (!mios.length) return;
+    var base = mios[0], principales = mios.filter(function (i) { return !esAntojo(i); });
+    var nombres = principales.map(function (i) { return solo(i.nombre); });
+    var libres = todos.filter(function (p) { return nombres.indexOf(lim(p.n)) < 0; });
+    var sug = libres.filter(function (p) { return !p.comp; }).slice(0, 12), com = libres.filter(function (p) { return p.comp; }).slice(0, 6);
+    if (!sug.length && !com.length) return seguir(rId);
+
+    var fondo = document.createElement("div");
+    fondo.id = "llvSug2";
+    fondo.innerHTML = '<div class="h"><div class="t"><span>¿Una última sugerencia?</span><button class="x">×</button></div><div class="sc"></div><button class="no"></button></div>';
+    var sc = fondo.querySelector(".sc"), no = fondo.querySelector(".no");
+    function caja(cls, html) { var d = document.createElement("div"); d.className = cls; d.innerHTML = html || ""; sc.appendChild(d); return d; }
+    function linea(a, p) { return a.findIndex(function (i) { return i.rId === rId && solo(i.nombre) === lim(p.n) && esAntojo(i); }); }
+    function pie() { no.textContent = leerCarrito().some(function (i) { return i.rId === rId && esAntojo(i); }) ? "Continuar ➔" : "No, gracias"; }
+
+    function poner(p, q) {
+      var a = leerCarrito(), i = linea(a, p);
+      if (i < 0) {
+        if (q < 1) return;
+        descCarritoTemp = p.d;
+        extraCarritoTemp = 0;
+        marcarAntojo(rId, p.n);
+        if (p.comp) localStorage.setItem("lv_comps", JSON.stringify(lista("lv_comps").concat(claveAntojo(rId, p.n))));
+        agregarAlCarrito(rId, base.rNom, "1x " + p.n, p.p, "", p.img, base.lat, base.lon);
+        toast("🛒 Agregado al carrito");
+      } else {
+        if (q < 1) a.splice(i, 1);
+        else {
+          var c = a[i].raw.split("||");
+          c[2] = q + "x " + solo(a[i].nombre);
+          c[3] = (p.p * q).toFixed(2);
+          a[i].raw = c.join("||");
+        }
+        guardarCarrito(a);
+      }
+      dibujarCarrito();
+    }
+
+    function item(p, cls, padre) {
+      var a = !p.comp && principales.length ? aum(base, p.p) : 0;
+      var d = document.createElement("div");
+      d.className = cls;
+      var foto = p.img ? '<img class="ph" alt="">' : '<span class="ph"></span>';
+      var texto = '<div class="n">' + esc(p.n) + "</div><small>" + esc(p.d) + "</small><b>L. " + p.p.toFixed(2) + "</b>" + (a > 0 ? "<s>L. " + (p.p + a).toFixed(2) + "</s>" : "");
+      var insignia = a > 0 ? "<em>-" + Math.round(a * 100 / (p.p + a)) + "%</em>" : "<i></i>";
+      d.innerHTML = cls === "k" ? foto + '<div class="i">' + texto + '</div><div class="pie">' + insignia + '<span class="ctl"></span></div>' : foto + '<div class="i">' + texto + '</div><span class="ctl"></span>';
+      if (p.img) d.querySelector("img").src = p.img;
+      var ctl = d.querySelector(".ctl");
+      (function pinta() {
+        var l = leerCarrito(), i = linea(l, p), q = i < 0 ? 0 : cant(l[i].nombre);
+        ctl.innerHTML = q ? '<button class="q">−</button><b>' + q + '</b><button class="q">+</button>' : '<button class="m">+</button>';
+        var b = ctl.querySelectorAll("button");
+        b[0].onclick = function () { poner(p, q ? q - 1 : 1); pinta(); pie(); };
+        if (q) b[1].onclick = function () { poner(p, q + 1); pinta(); pie(); };
+      })();
+      padre.appendChild(d);
+    }
+
+    if (principales.length && sug.length) caja("ban", "🎉 ¡Por pedir " + esc(nombres[0]) + (nombres.length > 1 ? " y " + (nombres.length - 1) + " más" : "") + ", estas sugerencias tienen descuento especial! Aprovéchalas");
+    if (sug.length) {
+      caja("lb", "Agregar más<span>Desliza →</span>");
+      var mitad = sug.length > 3 ? Math.ceil(sug.length / 2) : sug.length;
+      [sug.slice(0, mitad), sug.slice(mitad)].forEach(function (f) {
+        if (!f.length) return;
+        var c = caja("c");
+        f.forEach(function (p) { item(p, "k", c); });
+      });
+    }
+    if (com.length) {
+      caja("lb", "Para acompañar tu pedido");
+      var l = caja("l");
+      com.forEach(function (p) { item(p, "f", l); });
+    }
+    pie();
+    fondo.querySelector(".x").onclick = function () { fondo.remove(); };
+    no.onclick = function () { fondo.remove(); seguir(rId); };
+    document.body.appendChild(fondo);
+  };
 })();
 
 /* LLV-ESTADO-RAPIDO: abierto/cerrado en tarjetas, al instante */
