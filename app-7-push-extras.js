@@ -2611,3 +2611,41 @@ function sumaAntojos(items) { return items.reduce(function (a, it) { if (esAntoj
     });
   };
 })();
+
+/* ===== Carrito: fotos y precio por unidad en extras ===== */
+(function () {
+  var dibujar = dibujarCarrito;
+  dibujarCarrito = function () {
+    dibujar.apply(this, arguments);
+    var g = {};
+    leerCarrito().forEach(function (it) { (g[it.rId] = g[it.rId] || []).push(it); });
+    var cards = document.querySelectorAll("#contCarrito .llc-card");
+    [].concat.apply([], Object.values(g)).forEach(function (it, i) {
+      var c = cards[i];
+      if (!c) return;
+      var m = /^(\d+)x\s*(.*)$/.exec(it.nombre), q = m ? +m[1] : 1, nom = m ? m[2] : it.nombre;
+      if (q > 1 && esAntojo(it)) {
+        [c.querySelector(".llc-line b"), c.querySelector(".llc-line s")].forEach(function (e) {
+          if (e) e.textContent = "L. " + (parseFloat(e.textContent.replace("L. ", "")) / q).toFixed(2);
+        });
+      }
+      if (c.querySelector(".llc-img")) return;
+      var ph = document.createElement("span");
+      ph.className = "llc-img";
+      ph.style.background = "rgba(127,127,127,.18)";
+      c.insertBefore(ph, c.firstChild);
+      window.llvProdsCache(it.rId).then(function (snap) {
+        snap.forEach(function (doc) {
+          var x = doc.data() || {};
+          if (String(x.nombre).replace(/\|/g, "/").replace(/;/g, ",") !== nom) return;
+          var url = formatearImagen(x.imagenUrl || x.imagenHD);
+          if (!url || !ph.parentNode) return;
+          var im = document.createElement("img");
+          im.className = "llc-img";
+          im.src = url;
+          ph.replaceWith(im);
+        });
+      }).catch(function () {});
+    });
+  };
+})();
