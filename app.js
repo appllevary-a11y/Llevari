@@ -8004,7 +8004,7 @@ function sumaAntojos(items) { return items.reduce(function (a, it) { if (esAntoj
   function limpiar() {
     var a = leerCarrito(), c = comps(), principal = {};
     a.forEach(function (i) { if (!esAntojo(i)) principal[i.rId] = 1; });
-    var q = a.filter(function (i) { return principal[i.rId] || c.indexOf(claveAntojo(i.rId, i.nombre)) < 0; });
+    if (principal[window.llvReempId]) window.llvReempId = null; var q = a.filter(function (i) { return window.llvReempId === i.rId || principal[i.rId] || c.indexOf(claveAntojo(i.rId, i.nombre)) < 0; });
     if (q.length < a.length) { guardarCarrito(q); toast("Se quitaron los complementos: no hay plato principal"); }
     var claves = q.map(function (i) { return claveAntojo(i.rId, i.nombre); });
     localStorage.setItem("lv_antojos", JSON.stringify(listaAntojos().filter(function (k) { return claves.indexOf(k) >= 0; })));
@@ -8018,7 +8018,7 @@ function sumaAntojos(items) { return items.reduce(function (a, it) { if (esAntoj
     m.querySelector(".no").onclick = function () { m.remove(); };
     m.querySelector(".si").onclick = function () {
       m.remove();
-      var a = leerCarrito(), i = a.findIndex(function (x) { return x.raw === it.raw; });
+      window.llvReempId = it.rId; var a = leerCarrito(), i = a.findIndex(function (x) { return x.raw === it.raw; });
       if (i < 0) return;
       a.splice(i, 1);
       guardarCarrito(a);
@@ -8040,6 +8040,16 @@ function sumaAntojos(items) { return items.reduce(function (a, it) { if (esAntoj
       if (r) r.onclick = function () { preguntar(it); };
     });
   };
+})();
+
+/* ===== Principal primero y fin del reemplazo ===== */
+(function () {
+  var leer = leerCarrito;
+  leerCarrito = function () { return leer.apply(this, arguments).sort(function (a, b) { return esAntojo(a) - esAntojo(b); }); };
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest && e.target.closest(".nav-item, #btnHeaderCarrito");
+    if (t && (t.id === "btnHeaderCarrito" || t.querySelector("#lblNavCarrito"))) window.llvReempId = null;
+  }, true);
 })();
 
 /* LLV-ESTADO-RAPIDO: abierto/cerrado en tarjetas, al instante */
