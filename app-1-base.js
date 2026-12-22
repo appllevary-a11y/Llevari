@@ -610,7 +610,7 @@ async function cargarInicioPrincipal() {
       if (r.ciudad && r.ciudad.toLowerCase() !== miCiudad.toLowerCase()) return;
       const lg = formatearImagen(r.logoUrl), cer = (r.estado || "").toUpperCase() === "CERRADO";
       const it = document.createElement("div"); it.className = "llv-logo-it";
-      it.innerHTML = '<div class="llv-logo-box">' + (lg ? '<img src="' + lg + '" class="img-fill" />' : esc((r.nombre || "?").charAt(0).toUpperCase())) + '</div><span>' + esc(r.nombre || "") + '</span>';
+      it.innerHTML = '<div class="llv-logo-box">' + (lg ? '<img src="' + lg + '" class="img-fill" loading="lazy" decoding="async" />' : esc((r.nombre || "?").charAt(0).toUpperCase())) + '</div><span>' + esc(r.nombre || "") + '</span>';
       it.onclick = () => { if (cer) { alert({ titulo: r.nombre || "Local", mensaje: "Este local está cerrado actualmente", imagen: lg }); return; } abrirMenuRestaurante(d.id, r.nombre, r.latitud || 0, r.longitud || 0, r.logoUrl); };
       fr.appendChild(it); });
     cont.appendChild(fr); }
@@ -625,7 +625,7 @@ async function cargarInicioPrincipal() {
       clearInterval(t);
       todosLosProductosCache.filter(p => !p.pComp && !p.rCerrado).slice(0, 10).forEach(p => {
         const k = document.createElement("div"); k.className = "llv-mp-card";
-        k.innerHTML = '<div class="llv-mp-img">' + (p.pImg ? '<img src="' + p.pImg + '" class="img-fill" />' : '<svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#9AA3B2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6a2 2 0 0 0 2 2h3zM21 15v7"/></svg>') + '</div><b>' + esc(p.pNom) + '</b><small>' + esc((p.rNom || "").toUpperCase()) + '</small><div class="llv-mp-pie"><strong>L. ' + p.pPrec + '</strong><span class="llv-mp-mas">+</span></div>';
+        k.innerHTML = '<div class="llv-mp-img">' + (p.pImg ? '<img src="' + p.pImg + '" class="img-fill" loading="lazy" decoding="async" />' : '<svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#9AA3B2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6a2 2 0 0 0 2 2h3zM21 15v7"/></svg>') + '</div><b>' + esc(p.pNom) + '</b><small>' + esc((p.rNom || "").toUpperCase()) + '</small><div class="llv-mp-pie"><strong>L. ' + p.pPrec + '</strong><span class="llv-mp-mas">+</span></div>';
         k.onclick = () => abrirMenuRestaurante(p.rId, p.rNom, p.rLat, p.rLon, p.rLogo);
         row.appendChild(k); });
     }, 700); }
@@ -664,7 +664,7 @@ async function cargarInicioPrincipal() {
     card.className = "rest-card-big";
     card.innerHTML = `
       <div class="rest-card-cover">
-        ${logoSrc ? `<img src="${logoSrc}" class="img-fill" />` : '<svg class="ph-svg" viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#9AA3B2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6a2 2 0 0 0 2 2h3zM21 15v7"/></svg>'}
+        ${logoSrc ? `<img src="${logoSrc}" class="img-fill" loading="lazy" decoding="async" />` : '<svg class="ph-svg" viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#9AA3B2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6a2 2 0 0 0 2 2h3zM21 15v7"/></svg>'}
         <span class="badge-status ${cerrado ? 'cerrado' : 'abierto'}">${cerrado ? 'Cerrado' : 'Abierto'}</span>
         <span class="badge-fee">Envío L.${envio}</span>
       </div>
@@ -720,7 +720,7 @@ function verTodosLosRestaurantes() {
       card.className = "rest-card-grid";
       card.innerHTML = `
         <div class="rest-card-cover">
-          ${logoSrc ? `<img src="${logoSrc}" class="img-fill" />` : '<svg class="ph-svg" viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#9AA3B2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6a2 2 0 0 0 2 2h3zM21 15v7"/></svg>'}
+          ${logoSrc ? `<img src="${logoSrc}" class="img-fill" loading="lazy" decoding="async" />` : '<svg class="ph-svg" viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#9AA3B2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6a2 2 0 0 0 2 2h3zM21 15v7"/></svg>'}
           <span class="badge-status ${cerrado ? 'cerrado' : 'abierto'}">${cerrado ? 'Cerrado' : 'Abierto'}</span>
         </div>
         <div class="rest-card-body">
@@ -801,7 +801,7 @@ async function abrirMenuRestaurante(rId, rNom, rLat, rLon, logoUrl) {
         <div class="product-price">L. ${finalPrice.toFixed(2)}</div>
       </div>
       <div class="product-thumb-box">
-        ${imgSrc ? `<img src="${imgSrc}" class="img-fill" />` : '<svg class="ph-svg" viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#9AA3B2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6a2 2 0 0 0 2 2h3zM21 15v7"/></svg>'}
+        ${imgSrc ? `<img src="${imgSrc}" class="img-fill" loading="lazy" decoding="async" />` : '<svg class="ph-svg" viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#9AA3B2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6a2 2 0 0 0 2 2h3zM21 15v7"/></svg>'}
         <button class="btn-plus-abs">+</button>
       </div>
     `;
@@ -1277,7 +1277,7 @@ function filtrarResultados(q) {
         <div class="product-price">L. ${finalPrice.toFixed(2)}</div>
       </div>
       <div class="product-thumb-box">
-        ${p.pImg ? `<img src="${p.pImg}" class="img-fill" />` : '<svg class="ph-svg" viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#9AA3B2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6a2 2 0 0 0 2 2h3zM21 15v7"/></svg>'}
+        ${p.pImg ? `<img src="${p.pImg}" class="img-fill" loading="lazy" decoding="async" />` : '<svg class="ph-svg" viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#9AA3B2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6a2 2 0 0 0 2 2h3zM21 15v7"/></svg>'}
         <button type="button" class="btn-plus-abs">+</button>
       </div>
     `;
