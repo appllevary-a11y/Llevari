@@ -4724,6 +4724,7 @@ if (window.MutationObserver) {
     if ($("llvConfirm")) L.push({ id: "conf", cerrar: () => window.llvCerrarConfirm() });
     if ($("llvVersion")) L.push({ id: "vers", cerrar: () => window.llvCerrarVersion() });
   if(document.getElementById("llvAyuda")) L.push({id:"ayuda",cerrar:function(){window.llvCerrarAyuda&&window.llvCerrarAyuda();}});
+    if (document.getElementById("llvSug2")) L.push({ id: "sug", cerrar: function () { var h = document.getElementById("llvSug2"); if (h) h.remove(); } });
     return L;
   }
 
