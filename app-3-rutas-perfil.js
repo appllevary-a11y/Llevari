@@ -850,12 +850,12 @@ function mostrarPlatoPro(rId, rNom, plato, desc, baseP, imgD, opStr, rLat, rLon)
     h.textContent = g.nombre;
     const bd = document.createElement("span");
     bd.className = "opt-badge";
-    bd.textContent = "Elige 1";
+    bd.textContent = "Completado";
     head.appendChild(h); head.appendChild(bd);
     card.appendChild(head);
     const sb = document.createElement("p");
     sb.className = "opt-sub";
-    sb.textContent = "Toca la opción que quieras";
+    sb.textContent = "Elige 1 opción";
     card.appendChild(sb);
     g.ops.forEach((o, i) => {
       const row = document.createElement("div");
