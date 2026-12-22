@@ -621,7 +621,7 @@ async function cargarInicioPrincipal() {
     const row = sec.querySelector(".llv-mp-row"); let n = 0;
     const t = setInterval(() => { n++;
       if (n > 85) { clearInterval(t); if (!row.children.length) sec.remove(); return; }
-      if (!todosLosProductosCache.length || todosLosProductosCache.length === +row.dataset.n) return; row.dataset.n = todosLosProductosCache.length; row.innerHTML = "";
+      var tot = todosLosProductosCache.length + (window.llvPool || []).length; if (!tot || tot === +row.dataset.n) return; row.dataset.n = tot; row.innerHTML = "";
       
       (window.llvElegir || Array.from)(todosLosProductosCache).forEach(p => {
         const k = document.createElement("div"); k.className = "llv-mp-card";
@@ -8214,6 +8214,39 @@ function llvConCarga(fn) {
   };
 })();
 /* LLV-MASPED-FIN */
+/* LLV-POOL-INI */
+(function () {
+  var base = window.llvElegir, ciudad = null, hora = 0;
+  window.llvPool = [];
+  function cargar() {
+    if (ciudad === miCiudad && Date.now() - hora < 300000) return;
+    ciudad = miCiudad; hora = Date.now();
+    var pool = window.llvPool = [];
+    restaurantesRapido().then(function (s) {
+      s.docs.forEach(function (d) {
+        var r = d.data(), est = (window.LLV_ESTADO || {})[d.id];
+        if (r.ciudad && r.ciudad.toLowerCase() !== miCiudad.toLowerCase()) return;
+        if ((r.estado || "").toUpperCase() === "CERRADO" || (est && est.cerrado)) return;
+        db.collection("restaurantes").doc(d.id).collection("productos").limit(8).get().then(function (ps) {
+          var n = 0;
+          ps.forEach(function (pd) {
+            var x = pd.data();
+            if (n >= 3 || !x.nombre || !(x.precio > 0) || x.complemento === true) return;
+            n++;
+            pool.push({ rId: d.id, rNom: r.nombre, rLat: r.latitud || 0, rLon: r.longitud || 0, rLogo: formatearImagen(r.logoUrl), rCerrado: false, pComp: false, pNom: x.nombre, pDesc: x.descripcion || "", pPrec: x.precio, pImg: formatearImagen(x.imagenHD || x.imagenUrl || r.logoUrl), pOps: x.opciones || "" });
+          });
+        }).catch(function (e) { console.error(e); });
+      });
+    }).catch(function (e) { console.error(e); });
+  }
+  window.llvElegir = function (todos) {
+    cargar();
+    var vistos = {};
+    var juntos = todos.concat(window.llvPool).filter(function (p) { var k = p.rId + "|" + p.pNom; if (vistos[k]) return false; vistos[k] = 1; return true; });
+    return base(juntos);
+  };
+})();
+/* LLV-POOL-FIN */
 
 /* LLV-ESTADO-RAPIDO: abierto/cerrado en tarjetas, al instante */
 (function () {

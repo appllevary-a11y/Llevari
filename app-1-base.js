@@ -621,7 +621,7 @@ async function cargarInicioPrincipal() {
     const row = sec.querySelector(".llv-mp-row"); let n = 0;
     const t = setInterval(() => { n++;
       if (n > 85) { clearInterval(t); if (!row.children.length) sec.remove(); return; }
-      if (!todosLosProductosCache.length || todosLosProductosCache.length === +row.dataset.n) return; row.dataset.n = todosLosProductosCache.length; row.innerHTML = "";
+      var tot = todosLosProductosCache.length + (window.llvPool || []).length; if (!tot || tot === +row.dataset.n) return; row.dataset.n = tot; row.innerHTML = "";
       
       (window.llvElegir || Array.from)(todosLosProductosCache).forEach(p => {
         const k = document.createElement("div"); k.className = "llv-mp-card";
