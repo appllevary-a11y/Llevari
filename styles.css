@@ -3644,7 +3644,7 @@ html:is(:root,.is-ios,.is-android):not(#z) .bottom-nav { box-shadow: none !impor
 .llv-ver-todos { display: block; width: calc(100% - 32px); margin: 16px; padding: 14px; border: 1.5px solid #0028FF; border-radius: 16px; background: transparent; color: #0028FF; font-size: 16px; font-weight: 700; }
 
 /* ===== Limpieza: sin neomorfismo, sin animaciones, lupa, 4 restaurantes ===== */
-html:is(:root,.is-ios,.is-android):not(#z):not(#y) *:not([class*="load"]):not([class*="spin"]):not(.girando):not([class*="bn-"]):not([class*="hero"]) { animation: none !important; }
+html:is(:root,.is-ios,.is-android):not(#z):not(#y) *:not([class*="load"]):not([class*="spin"]):not(.girando):not([class*="bn-"]):not([class*="cb-"]):not([class*="hero"]) { animation: none !important; }
 html:is(:root,.is-ios,.is-android):not(#z):not(#y) * { box-shadow: none !important; text-shadow: none !important; }
 html:is(:root,.is-ios,.is-android):not(#z):not(#y) :is(.header-bar,#headerBar,.content-viewport,.scroll-content) { background: #fff !important; }
 html:is(:root,.is-ios,.is-android):not(#z):not(#y) :is(.circle-btn,.search-row,#searchRow,#colUbi,.ubi-text,#tvUbicacion,.nav-item,.bottom-nav) { background-image: none !important; }
