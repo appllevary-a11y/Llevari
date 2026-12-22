@@ -2590,3 +2590,24 @@ function sumaAntojos(items) { return items.reduce(function (a, it) { if (esAntoj
     document.body.appendChild(fondo);
   };
 })();
+
+/* ===== Descuento por cantidad, como la app ===== */
+(function () {
+  var dibujar = dibujarCarrito;
+  dibujarCarrito = function () {
+    dibujar.apply(this, arguments);
+    var g = {};
+    leerCarrito().forEach(function (it) { (g[it.rId] = g[it.rId] || []).push(it); });
+    var cards = document.querySelectorAll("#contCarrito .llc-card");
+    [].concat.apply([], Object.values(g)).forEach(function (it, i) {
+      var m = /^(\d+)x/.exec(it.nombre), q = m ? +m[1] : 1;
+      if (!cards[i] || q < 2 || esAntojo(it)) return;
+      var precio = cards[i].querySelector(".llc-line b");
+      var zv = parseFloat(precio.textContent.replace("L. ", "")) / q;
+      var zt = it.precio / q + calcularTarifa(kmHaciaSync(it.lat, it.lon), Math.round(it.precio / q), (it.ext || 0) / q).aumento;
+      if (zt <= zv + 0.5) return;
+      precio.innerHTML = "L. " + zv.toFixed(2) + '<br><small style="color:#94A3B8">por unidad</small>';
+      precio.parentNode.insertAdjacentHTML("afterend", '<div class="llc-line"><s style="color:#94A3B8;font-size:13px">L. ' + zt.toFixed(2) + '</s><em style="background:#E11D48;color:#fff;border-radius:14px;padding:4px 10px;font-style:normal;font-weight:800;font-size:12px">-' + Math.round((zt - zv) * 100 / zt) + '%</em><b style="color:#DC2626;font-size:12px">descuento</b></div>');
+    });
+  };
+})();
