@@ -117,6 +117,7 @@
     if ($("llvVersion")) L.push({ id: "vers", cerrar: () => window.llvCerrarVersion() });
   if(document.getElementById("llvAyuda")) L.push({id:"ayuda",cerrar:function(){window.llvCerrarAyuda&&window.llvCerrarAyuda();}});
     if (document.getElementById("llvSug2")) L.push({ id: "sug", cerrar: function () { var h = document.getElementById("llvSug2"); if (h) h.remove(); } });
+    if (document.getElementById("llvReemp")) L.push({ id: "reemp", cerrar: function () { var m = document.getElementById("llvReemp"); if (m) m.remove(); } });
     if (document.getElementById("llvSugLoad")) L.push({ id: "sugload", cerrar: function () { var b = document.querySelector("#llvSugLoad button"); if (b) b.click(); } });
     return L;
   }

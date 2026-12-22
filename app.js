@@ -4725,6 +4725,7 @@ if (window.MutationObserver) {
     if ($("llvVersion")) L.push({ id: "vers", cerrar: () => window.llvCerrarVersion() });
   if(document.getElementById("llvAyuda")) L.push({id:"ayuda",cerrar:function(){window.llvCerrarAyuda&&window.llvCerrarAyuda();}});
     if (document.getElementById("llvSug2")) L.push({ id: "sug", cerrar: function () { var h = document.getElementById("llvSug2"); if (h) h.remove(); } });
+    if (document.getElementById("llvReemp")) L.push({ id: "reemp", cerrar: function () { var m = document.getElementById("llvReemp"); if (m) m.remove(); } });
     if (document.getElementById("llvSugLoad")) L.push({ id: "sugload", cerrar: function () { var b = document.querySelector("#llvSugLoad button"); if (b) b.click(); } });
     return L;
   }
@@ -7989,6 +7990,55 @@ function sumaAntojos(items) { return items.reduce(function (a, it) { if (esAntoj
       var h = document.getElementById("llvSug2");
       if (cancelado && h) h.remove();
     }
+  };
+})();
+
+/* ===== Aviso de reemplazar y complementos con plato principal ===== */
+(function () {
+  var dibujar = dibujarCarrito;
+  var st = document.createElement("style");
+  st.textContent = "#llvReemp{position:fixed;inset:0;z-index:100000;background:rgba(5,5,15,.65);display:flex;align-items:center;justify-content:center;padding:26px}#llvReemp .h{width:100%;max-width:360px;background:#fff;color:#111827;border-radius:28px;padding:26px 22px 18px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35)}#llvReemp .i{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;background:rgba(0,40,255,.12);color:#3D5CFF;display:flex;align-items:center;justify-content:center;font-size:32px}#llvReemp h3{margin:0 0 8px;font-size:20px}#llvReemp p{margin:0 0 20px;font-size:15px;line-height:1.45;color:#6B7280}#llvReemp button{display:block;width:100%;height:52px;border:0;border-radius:18px;font-family:inherit;font-size:16px;font-weight:800;cursor:pointer}#llvReemp .si{background:#0028FF;color:#fff}#llvReemp .no{background:none;color:#6B7280;margin-top:6px}@media (prefers-color-scheme:dark){#llvReemp .h{background:#1F1F24;color:#F5F5F7}#llvReemp p{color:#A1A1AA}}";
+  document.head.appendChild(st);
+
+  function comps() { try { return JSON.parse(localStorage.getItem("lv_comps")) || []; } catch (e) { return []; } }
+  function limpiar() {
+    var a = leerCarrito(), c = comps(), principal = {};
+    a.forEach(function (i) { if (!esAntojo(i)) principal[i.rId] = 1; });
+    var q = a.filter(function (i) { return principal[i.rId] || c.indexOf(claveAntojo(i.rId, i.nombre)) < 0; });
+    if (q.length < a.length) { guardarCarrito(q); toast("Se quitaron los complementos: no hay plato principal"); }
+    var claves = q.map(function (i) { return claveAntojo(i.rId, i.nombre); });
+    localStorage.setItem("lv_antojos", JSON.stringify(listaAntojos().filter(function (k) { return claves.indexOf(k) >= 0; })));
+  }
+
+  function preguntar(it) {
+    var nom = it.nombre.replace(/^\d+x\s*/, "");
+    var m = document.createElement("div");
+    m.id = "llvReemp";
+    m.innerHTML = '<div class="h"><div class="i">↻</div><h3>Reemplazar platillo</h3><p>Se quitará <b>' + esc(nom) + "</b> del carrito y podrás elegir otro del menú de " + esc(it.rNom) + '.</p><button class="si">Reemplazar</button><button class="no">Cancelar</button></div>';
+    m.querySelector(".no").onclick = function () { m.remove(); };
+    m.querySelector(".si").onclick = function () {
+      m.remove();
+      var a = leerCarrito(), i = a.findIndex(function (x) { return x.raw === it.raw; });
+      if (i < 0) return;
+      a.splice(i, 1);
+      guardarCarrito(a);
+      actualizarBadgeCarrito();
+      mostrarTabInicioSinRecargar();
+      abrirMenuRestaurante(it.rId, it.rNom, it.lat, it.lon, "");
+    };
+    document.body.appendChild(m);
+  }
+
+  dibujarCarrito = function () {
+    limpiar();
+    dibujar.apply(this, arguments);
+    var g = {};
+    leerCarrito().forEach(function (it) { (g[it.rId] = g[it.rId] || []).push(it); });
+    var cards = document.querySelectorAll("#contCarrito .llc-card");
+    [].concat.apply([], Object.values(g)).forEach(function (it, i) {
+      var r = cards[i] && cards[i].querySelector(".r");
+      if (r) r.onclick = function () { preguntar(it); };
+    });
   };
 })();
 
