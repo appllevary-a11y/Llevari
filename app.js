@@ -7670,6 +7670,98 @@ document.addEventListener("click", function (e) {
   }, 0);
 }, true);
 
+document.getElementById("btnDishAddToCart").addEventListener("click", function () {
+  setTimeout(function () {
+    if (document.getElementById("modalPlatoPro").classList.contains("hidden")) document.getElementById("btnHeaderCarrito").click();
+  }, 50);
+});
+
+/* ===== Carrito como la app ===== */
+(function () {
+  var reemplazo = null;
+  var st = document.createElement("style");
+  st.textContent = "#contCarrito .llc-top{display:flex;align-items:center;gap:18px;font-size:21px;font-weight:800;margin:4px 0 20px}#contCarrito .llc-rest{color:#6C8BFF;font-size:22px;font-weight:800;margin:0 0 12px}#contCarrito .llc-card{display:flex;gap:12px;align-items:center;background:#F1F5F9;border-radius:24px;padding:12px;margin-bottom:12px}#contCarrito .llc-img{width:82px;height:82px;border-radius:16px;object-fit:cover;flex:none}#contCarrito .llc-info{flex:1;min-width:0}#contCarrito .llc-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}#contCarrito button{font-family:inherit;border:0;background:none;color:inherit;cursor:pointer}#contCarrito .llc-qty{display:flex;align-items:center;background:rgba(127,127,127,.15);border-radius:20px}#contCarrito .llc-qty button{width:34px;height:36px;font-size:20px}#contCarrito .llc-pill{border:2px solid #0028FF;border-radius:20px;padding:6px 10px;color:#6C8BFF;font-weight:700;font-size:12px}#contCarrito .llc-del{width:40px;height:40px;border-radius:14px;background:#FEE2E2;flex:none}#contCarrito .llc-row{display:flex;justify-content:space-between;margin:8px 4px;color:#94A3B8}#contCarrito .llc-pay{display:flex;justify-content:space-between;align-items:center;margin:18px 4px;font-size:25px;font-weight:800}#contCarrito .llc-go{width:55%;height:60px;border-radius:18px;background:#0028FF;color:#fff;font-size:17px;font-weight:800}#contCarrito .llc-empty{display:block;margin:10px auto 24px;color:#DC2626;font-weight:700;font-size:16px}@media (prefers-color-scheme:dark){#contCarrito .llc-card{background:#2A2A2E}}";
+  document.head.appendChild(st);
+
+  function partes(it) { var m = /^(\d+)x\s*(.*)$/.exec(it.nombre); return m ? { q: +m[1], n: m[2] } : { q: 1, n: it.nombre }; }
+  function el(tag, cls, html) { var e = document.createElement(tag); e.className = cls; e.innerHTML = html || ""; return e; }
+  function cambiar(idx, d) {
+    var a = leerCarrito(), it = a[idx], x = partes(it), q = x.q + d;
+    if (q < 1) return;
+    var p = it.raw.split("||");
+    p[2] = q + "x " + x.n;
+    p[3] = (it.precio / x.q * q).toFixed(2);
+    if (p.length > 9) p[9] = String((it.ext || 0) / x.q * q);
+    it.raw = p.join("||");
+    guardarCarrito(a); dibujarCarrito();
+  }
+  function quitar(idx) { var a = leerCarrito(); a.splice(idx, 1); guardarCarrito(a); dibujarCarrito(); }
+
+  var agregarAntes = agregarAlCarrito;
+  agregarAlCarrito = function (rId) {
+    var antes = leerCarrito().length;
+    agregarAntes.apply(this, arguments);
+    if (reemplazo && reemplazo.rId === rId && leerCarrito().length > antes) {
+      var a = leerCarrito(), i = a.findIndex(function (x) { return x.raw === reemplazo.raw; });
+      if (i >= 0) { a.splice(i, 1); guardarCarrito(a); actualizarBadgeCarrito(); }
+      reemplazo = null;
+    }
+  };
+
+  dibujarCarrito = function () {
+    var cont = document.getElementById("contCarrito");
+    if (!cont) return;
+    reemplazo = null;
+    actualizarBadgeCarrito();
+    cont.innerHTML = "";
+    var top = el("div", "llc-top", "<button>←</button><span>Carrito de compras</span>");
+    top.querySelector("button").onclick = mostrarTabInicioSinRecargar;
+    cont.appendChild(top);
+    var items = leerCarrito(), grupos = {};
+    if (!items.length) { cont.appendChild(el("div", "llc-row", "Tu carrito está vacío")); return; }
+    items.forEach(function (it, i) {
+      it.idx = i;
+      var g = grupos[it.rId] = grupos[it.rId] || { rId: it.rId, rNom: it.rNom, lat: it.lat, lon: it.lon, sub: 0, ext: 0, items: [] };
+      g.sub += it.precio; g.ext += it.ext || 0; g.items.push(it);
+    });
+    Object.values(grupos).forEach(function (g) {
+      var t = calcularTarifa(kmHaciaSync(g.lat, g.lon), Math.round(g.sub), g.ext);
+      var base = g.sub - g.ext, resumen = "";
+      cont.appendChild(el("div", "llc-rest", esc(g.rNom)));
+      g.items.forEach(function (it) {
+        var x = partes(it);
+        var v = it.precio + (base > 0 ? t.aumento * Math.max(0, it.precio - (it.ext || 0)) / base : 0);
+        resumen += '<div class="llc-row"><span>' + esc(x.n) + " x" + x.q + "</span><b>L. " + v.toFixed(2) + "</b></div>";
+        var c = el("div", "llc-card", (it.img ? '<img class="llc-img" alt="">' : "") +
+          '<div class="llc-info"><b style="color:#6C8BFF">' + esc(x.n) + "</b>" + (it.ops ? "<br><small>" + esc(it.ops) + "</small>" : "") +
+          '<div class="llc-line"><b>L. ' + v.toFixed(2) + '</b><span class="llc-qty"><button class="m">−</button><b>' + x.q + '</b><button class="p">+</button></span></div>' +
+          '<div class="llc-line"><button class="llc-pill r">↻ Reemplazar</button><button class="llc-pill d">Descripción</button></div></div><button class="llc-del">🗑️</button>');
+        if (it.img) c.querySelector("img").src = it.img;
+        c.querySelector(".m").onclick = function () { cambiar(it.idx, -1); };
+        c.querySelector(".p").onclick = function () { cambiar(it.idx, 1); };
+        c.querySelector(".llc-del").onclick = function () { quitar(it.idx); };
+        c.querySelector(".d").onclick = function () { alert(it.desc || it.ops || "Sin descripción"); };
+        c.querySelector(".r").onclick = function () {
+          reemplazo = { rId: it.rId, raw: it.raw };
+          mostrarTabInicioSinRecargar();
+          abrirMenuRestaurante(g.rId, g.rNom, g.lat, g.lon, "");
+        };
+        cont.appendChild(c);
+      });
+      cont.appendChild(el("div", "", resumen + '<div class="llc-row"><span>Envío</span><b>L. ' + t.envio.toFixed(2) + "</b></div>"));
+      var falta = t.minimo > 0 && Math.round(g.sub) < t.minimo;
+      if (falta) cont.appendChild(el("div", "llc-row", "⚠️ Pedido mínimo: L. " + t.minimo));
+      var pay = el("div", "llc-pay", "<span>L. " + (g.sub + t.aumento + t.envio).toFixed(2) + '</span><button class="llc-go">Continuar</button>');
+      if (falta) pay.querySelector("button").style.opacity = "0.55";
+      pay.querySelector("button").onclick = function () { pedirDesdeCarrito(g.rId); };
+      cont.appendChild(pay);
+    });
+    var vaciar = el("button", "llc-empty", "🗑️ Vaciar carrito");
+    vaciar.onclick = function () { if (confirm("¿Vaciar el carrito?")) { guardarCarrito([]); dibujarCarrito(); } };
+    cont.appendChild(vaciar);
+  };
+})();
+
 /* LLV-ESTADO-RAPIDO: abierto/cerrado en tarjetas, al instante */
 (function () {
   var ES = {}, un = null, raf = 0;
