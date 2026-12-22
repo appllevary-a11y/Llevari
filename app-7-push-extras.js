@@ -362,7 +362,7 @@ function llvGuiaAndroid() {
     const m = rp.items[0], q = currentDishQty;
     $("modalDishPrice").innerHTML = htmlPrecio(m.solo / q, m.mostrado / q) + (q > 1 ? " c/u" : "");
     $("modalDishSubtotal").textContent = "L. " + r.totProd;
-    $("btnDishOrderNow").textContent = "Pedir ahora • L. " + r.total;
+    $("btnDishAddToCart").textContent = "Agregar L. " + r.totProd;
     try { pintarResumen(r, rp); } catch (e) {}
   };
 
@@ -2197,9 +2197,9 @@ document.addEventListener("click", function (e) {
       demo: demoDescuento,
       skip: function () { return !hayDescuento(); },
       find: function () { return primero("#modalDishPrice", okBtn); } },
-    { t: "Para pedir más cosas 🛒", x: "Paso 4: «Agregar y seguir pidiendo» guarda este platillo y te deja elegir más", modo: "sig", modal: true,
+    { t: "Para pedir más cosas 🛒", x: "Paso 4: «Agregar» guarda este platillo en tu carrito", modo: "sig", modal: true,
       find: function () { return primero("#btnDishAddToCart", okBtn); } },
-    { t: "Para pedir solo esto ✅", x: "O toca «Pedir ahora» si quieres pedir solo este platillo", modo: "sig", modal: true,
+    { t: "Para pedir solo esto ✅", x: "Después abre tu carrito para hacer el pedido", modo: "sig", modal: true,
       find: function () { return primero("#btnDishOrderNow", okBtn); } },
     { t: "¡Último paso! 🎯", x: "Cuando termines de agregar, toca 🛒 Carrito para revisar y confirmar tu pedido", modo: "tocar", modal: false, carrito: true,
       find: function () { return primero('.nav-item[data-tab="1"]', okBtn); } }

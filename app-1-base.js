@@ -873,7 +873,7 @@ function recalcularModalPlato() {
 
   document.getElementById("modalDishPrice").textContent = `L. ${(totProd / currentDishQty).toFixed(2)} c/u`;
   document.getElementById("modalDishSubtotal").textContent = `L. ${totProd}`;
-  document.getElementById("btnDishOrderNow").textContent = `Pedir ahora • L. ${total}`;
+  document.getElementById("btnDishAddToCart").textContent = "Agregar L. " + totProd;
 }
 
 // 12. CARRITO

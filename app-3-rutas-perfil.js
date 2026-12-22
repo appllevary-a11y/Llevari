@@ -812,7 +812,7 @@ function recalcularModalPlato() {
   const total = totProd + t.envio;
   document.getElementById("modalDishPrice").textContent = "L. " + (totProd / currentDishQty).toFixed(2) + (currentDishQty > 1 ? " c/u" : "");
   document.getElementById("modalDishSubtotal").textContent = "L. " + totProd;
-  document.getElementById("btnDishOrderNow").textContent = "Pedir ahora • L. " + total;
+  document.getElementById("btnDishAddToCart").textContent = "Agregar L. " + totProd;
 }
 
 function refrescarCantidadPlato() {

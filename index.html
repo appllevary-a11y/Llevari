@@ -18,7 +18,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Llevari" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <link rel="stylesheet" href="styles.css?v=1797918687" />
+  <link rel="stylesheet" href="styles.css?v=1797919150" />
   <link rel="preconnect" href="https://unpkg.com" />
   <link rel="preconnect" href="https://www.gstatic.com" />
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
@@ -320,10 +320,10 @@
             <span class="ph-hero"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#9AA3B2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6a2 2 0 0 0 2 2h3zM21 15v7"/></svg></span>
             <img id="modalHeroImg" class="img-fill hidden" alt="" />
             <div class="dish-hero-gradient"></div>
-            <div id="modalHeroRestChip" class="hero-chip">Restaurante</div>
           </div>
           <div class="dish-info-head">
             <h2 id="modalDishTitle">Platillo</h2>
+<div id="modalHeroRestChip" class="hero-chip">Restaurante</div>
             <p id="modalDishDesc" class="dish-desc"></p>
             <div id="modalDishPrice" class="dish-price">L. 0.00</div>
           </div>
@@ -341,9 +341,8 @@
               <span id="txtDishQty">1</span>
               <button id="btnDishPlus">＋</button>
             </div>
-            <button id="btnDishOrderNow" class="btn btn-primary flex-1">Pedir ahora • L. 0</button>
+            <button id="btnDishOrderNow" class="btn btn-primary flex-1" style="display:none">Pedir ahora • L. 0</button><button id="btnDishAddToCart" class="btn btn-primary flex-1">Agregar</button>
           </div>
-          <button id="btnDishAddToCart" class="btn btn-outline-primary">Agregar y seguir pidiendo</button>
         </div>
       </div>
     </div>
@@ -397,7 +396,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-messaging-compat.js"></script>
-  <script src="app.js?v=1797918687"></script>
+  <script src="app.js?v=1797919150"></script>
 
   <script src="chat.js?v=1794545029"></script>
 </body>
