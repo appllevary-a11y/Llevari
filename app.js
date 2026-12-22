@@ -4725,6 +4725,7 @@ if (window.MutationObserver) {
     if ($("llvVersion")) L.push({ id: "vers", cerrar: () => window.llvCerrarVersion() });
   if(document.getElementById("llvAyuda")) L.push({id:"ayuda",cerrar:function(){window.llvCerrarAyuda&&window.llvCerrarAyuda();}});
     if (document.getElementById("llvSug2")) L.push({ id: "sug", cerrar: function () { var h = document.getElementById("llvSug2"); if (h) h.remove(); } });
+    if (document.getElementById("llvSugLoad")) L.push({ id: "sugload", cerrar: function () { var b = document.querySelector("#llvSugLoad button"); if (b) b.click(); } });
     return L;
   }
 
@@ -7963,6 +7964,31 @@ function sumaAntojos(items) { return items.reduce(function (a, it) { if (esAntoj
         });
       }).catch(function () {});
     });
+  };
+})();
+
+/* ===== Carga profesional de sugerencias ===== */
+(function () {
+  var abrir = pedirDesdeCarrito;
+  var st = document.createElement("style");
+  st.textContent = "#llvSugLoad{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.7);display:flex;align-items:flex-end}#llvSugLoad .h{width:100%;height:87%;overflow:hidden;background:#fff;color:#111;border-radius:32px 32px 0 0;padding:18px;box-sizing:border-box}#llvSugLoad .t{display:flex;justify-content:space-between;align-items:center;font-size:21px;font-weight:800;margin-bottom:16px}#llvSugLoad button{width:46px;height:46px;border:0;border-radius:50%;background:rgba(127,127,127,.18);color:inherit;font-size:26px}#llvSugLoad .s{border-radius:18px;background:linear-gradient(90deg,rgba(127,127,127,.14) 25%,rgba(127,127,127,.3) 50%,rgba(127,127,127,.14) 75%);background-size:200% 100%;animation:llvBrillo 1.2s linear infinite}#llvSugLoad .c{display:flex;gap:12px;margin-bottom:22px}#llvSugLoad .c .s{flex:1;height:230px;border-radius:24px}#llvSugLoad .f{display:flex;gap:12px;align-items:center;margin-bottom:16px}#llvSugLoad .f i{flex:none;width:68px;height:68px}#llvSugLoad .f div{flex:1}#llvSugLoad .f div i{display:block;height:13px;margin:8px 0;width:70%}#llvSugLoad .f div i+i{width:40%}@keyframes llvBrillo{from{background-position:200% 0}to{background-position:-200% 0}}@media (prefers-color-scheme:dark){#llvSugLoad .h{background:#1C1C1E;color:#F5F5F7}}";
+  document.head.appendChild(st);
+
+  pedirDesdeCarrito = async function (rId) {
+    if (document.getElementById("llvSugLoad")) return;
+    if ((window.llvSugC || {})[rId]) return abrir(rId);
+    var v = document.createElement("div"), cancelado = false;
+    var fila = '<div class="f"><i class="s"></i><div><i class="s"></i><i class="s"></i></div></div>';
+    v.id = "llvSugLoad";
+    v.innerHTML = '<div class="h"><div class="t"><span>¿Una última sugerencia?</span><button>×</button></div><div class="c"><i class="s"></i><i class="s"></i></div>' + fila + fila + fila + "</div>";
+    v.querySelector("button").onclick = function () { cancelado = true; v.remove(); };
+    document.body.appendChild(v);
+    try { await abrir(rId); }
+    finally {
+      v.remove();
+      var h = document.getElementById("llvSug2");
+      if (cancelado && h) h.remove();
+    }
   };
 })();
 

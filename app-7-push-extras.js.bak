@@ -2410,17 +2410,17 @@ document.getElementById("btnDishAddToCart").addEventListener("click", function (
       g.sub += it.precio; g.ext += it.ext || 0; g.items.push(it);
     });
     Object.values(grupos).forEach(function (g) {
-      var t = calcularTarifa(kmHaciaSync(g.lat, g.lon), Math.round(g.sub), g.ext);
-      var base = g.sub - g.ext, resumen = "";
+      var A = sumaAntojos(g.items), P = g.sub - A.s > 0; var t = calcularTarifa(kmHaciaSync(g.lat, g.lon), Math.round(P ? g.sub - A.s : g.sub), P ? g.ext - A.e : g.ext);
+      var base = P ? g.sub - A.s - (g.ext - A.e) : g.sub - g.ext, resumen = "";
       cont.appendChild(el("div", "llc-rest", esc(g.rNom)));
       g.items.forEach(function (it) {
         var x = partes(it);
-        var v = it.precio + (base > 0 ? t.aumento * Math.max(0, it.precio - (it.ext || 0)) / base : 0);
+        var v = it.precio + (!(P && esAntojo(it)) && base > 0 ? t.aumento * Math.max(0, it.precio - (it.ext || 0)) / base : 0);
         resumen += '<div class="llc-row"><span>' + esc(x.n) + " x" + x.q + "</span><b>L. " + v.toFixed(2) + "</b></div>";
         var c = el("div", "llc-card", (it.img ? '<img class="llc-img" alt="">' : "") +
           '<div class="llc-info"><b style="color:#6C8BFF">' + esc(x.n) + "</b>" + (it.ops ? "<br><small>" + esc(it.ops) + "</small>" : "") +
           '<div class="llc-line"><b>L. ' + v.toFixed(2) + '</b><span class="llc-qty"><button class="m">−</button><b>' + x.q + '</b><button class="p">+</button></span></div>' +
-          '<div class="llc-line"><button class="llc-pill r">↻ Reemplazar</button><button class="llc-pill d">Descripción</button></div></div><button class="llc-del">🗑️</button>');
+          '<div class="llc-line"><button class="llc-pill r">↻ Reemplazar</button><button class="llc-pill d">Descripción</button></div></div><button class="llc-del"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"#DC2626\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"vertical-align:middle\"><path d=\"M4 6.5h16M9 6.5V5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5v1.5M6 6.5V18a2.5 2.5 0 0 0 2.5 2.5h7A2.5 2.5 0 0 0 18 18V6.5M10 10.5v6M14 10.5v6\"/></svg></button>');
         if (it.img) c.querySelector("img").src = it.img;
         c.querySelector(".m").onclick = function () { cambiar(it.idx, -1); };
         c.querySelector(".p").onclick = function () { cambiar(it.idx, 1); };
@@ -2441,8 +2441,212 @@ document.getElementById("btnDishAddToCart").addEventListener("click", function (
       pay.querySelector("button").onclick = function () { pedirDesdeCarrito(g.rId); };
       cont.appendChild(pay);
     });
-    var vaciar = el("button", "llc-empty", "🗑️ Vaciar carrito");
+    var vaciar = el("button", "llc-empty", "<svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"#DC2626\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"vertical-align:middle\"><path d=\"M4 6.5h16M9 6.5V5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5v1.5M6 6.5V18a2.5 2.5 0 0 0 2.5 2.5h7A2.5 2.5 0 0 0 18 18V6.5M10 10.5v6M14 10.5v6\"/></svg> Vaciar carrito");
     vaciar.onclick = function () { if (confirm("¿Vaciar el carrito?")) { guardarCarrito([]); dibujarCarrito(); } };
     cont.appendChild(vaciar);
+  };
+})();
+
+/* ===== Antojos a precio base, como la app ===== */
+function claveAntojo(rId, n) { return rId + "##" + String(n).replace(/^\d+x\s*/, "").trim().toLowerCase(); }
+function listaAntojos() { try { return JSON.parse(localStorage.getItem("lv_antojos")) || []; } catch (e) { return []; } }
+function marcarAntojo(rId, n) { localStorage.setItem("lv_antojos", JSON.stringify(listaAntojos().concat(claveAntojo(rId, n)))); }
+function esAntojo(it) { return listaAntojos().indexOf(claveAntojo(it.rId, it.nombre)) >= 0; }
+function sumaAntojos(items) { return items.reduce(function (a, it) { if (esAntojo(it)) { a.s += it.precio; a.e += it.ext || 0; } return a; }, { s: 0, e: 0 }); }
+(function () {
+  var tarifa = calcularTarifa, dibujar = dibujarCarrito;
+  calcularTarifa = function (km, sub, ext) {
+    if (carritoRestPendiente) {
+      var items = leerCarrito().filter(function (i) { return i.rId === carritoRestPendiente; });
+      var tot = items.reduce(function (a, i) { return a + i.precio; }, 0), A = sumaAntojos(items);
+      if (A.s > 0 && tot > A.s && Math.round(sub) === Math.round(tot)) return tarifa.call(this, km, Math.round(tot - A.s), Math.max(0, (ext || 0) - A.e));
+    }
+    return tarifa.apply(this, arguments);
+  };
+  dibujarCarrito = function () { if (!leerCarrito().length) localStorage.removeItem("lv_antojos"); return dibujar.apply(this, arguments); };
+})();
+
+/* ===== Hoja de sugerencias v2 ===== */
+(function () {
+  var seguir = pedirDesdeCarrito, dibujar = dibujarCarrito, ocupado = false;
+  var st = document.createElement("style");
+  st.textContent = "#llvSug2{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.7);display:flex;align-items:flex-end}#llvSug2 .h{width:100%;height:87%;display:flex;flex-direction:column;background:#fff;color:#111;border-radius:32px 32px 0 0;padding:18px 18px 8px;box-sizing:border-box}#llvSug2 .sc{flex:1;overflow-y:auto}#llvSug2 button{font-family:inherit;border:0;cursor:pointer;color:inherit}#llvSug2 .t{display:flex;justify-content:space-between;align-items:center;font-size:21px;font-weight:800;margin-bottom:12px}#llvSug2 .x{width:46px;height:46px;border-radius:50%;background:rgba(127,127,127,.18);font-size:26px}#llvSug2 .ban{background:#DCFCE7;color:#166534;border-radius:16px;padding:12px;font-weight:700;font-size:13px}#llvSug2 .lb{display:flex;justify-content:space-between;margin:18px 2px 10px;font-weight:800}#llvSug2 .lb span{color:#2563EB;font-size:13px}#llvSug2 .c{display:flex;gap:12px;overflow-x:auto;margin-bottom:14px}#llvSug2 .k{flex:0 0 46%;min-width:0;box-sizing:border-box;border:2px solid #E2E8F0;border-radius:24px;padding:10px;display:flex;flex-direction:column}#llvSug2 .k .ph{height:120px;border-radius:18px}#llvSug2 .ph{display:block;flex:none;background:rgba(127,127,127,.18);object-fit:cover}#llvSug2 .i{flex:1;min-width:0}#llvSug2 .n{color:#4F6BFF;font-weight:700;font-size:14px;margin-top:6px}#llvSug2 .k .n{min-height:36px;overflow:hidden}#llvSug2 small{display:block;color:#94A3B8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#llvSug2 s{color:#94A3B8;font-size:12px;margin-left:8px}#llvSug2 em,#contCarrito .llc-card em{background:#E11D48;color:#fff;border-radius:14px;padding:5px 11px;font-style:normal;font-weight:800;font-size:12px}#contCarrito .llc-card s{color:#94A3B8;font-size:12px}#llvSug2 .pie{display:flex;justify-content:space-between;align-items:center;margin-top:8px;min-height:44px}#llvSug2 .ctl{display:flex;align-items:center;background:#0028FF;color:#fff;border-radius:22px;margin-left:auto;flex:none}#llvSug2 .ctl button{background:none;color:#fff;width:34px;height:44px;font-size:22px}#llvSug2 .ctl .m{width:44px}#llvSug2 .l{background:rgba(127,127,127,.12);border-radius:24px;padding:0 14px}#llvSug2 .f{display:flex;gap:12px;align-items:center;padding:12px 0}#llvSug2 .f+.f{border-top:1px solid rgba(127,127,127,.2)}#llvSug2 .f .ph{width:68px;height:68px;border-radius:16px}#llvSug2 .no{background:none;font-weight:800;font-size:16px;padding:14px}#llvSug2 button:not(.x):not(.m):not(.no):not(.q){display:none!important}@media (prefers-color-scheme:dark){#llvSug2 .h{background:#1C1C1E;color:#F5F5F7}}";
+  document.head.appendChild(st);
+
+  function lim(s) { return String(s).replace(/\|/g, "/").replace(/;/g, ","); }
+  function solo(n) { return n.replace(/^\d+x\s*/, ""); }
+  function cant(n) { var m = /^(\d+)x/.exec(n); return m ? +m[1] : 1; }
+  function lista(k) { try { return JSON.parse(localStorage.getItem(k)) || []; } catch (e) { return []; } }
+  function aum(it, precio) { return calcularTarifa(kmHaciaSync(it.lat, it.lon), Math.round(precio)).aumento; }
+
+  dibujarCarrito = function () {
+    dibujar.apply(this, arguments);
+    var g = {};
+    leerCarrito().forEach(function (it) { (g[it.rId] = g[it.rId] || []).push(it); });
+    var items = [].concat.apply([], Object.values(g)), cards = document.querySelectorAll("#contCarrito .llc-card");
+    items.forEach(function (it, i) {
+      if (!cards[i] || !esAntojo(it)) return;
+      var r = cards[i].querySelector(".r"); if (r) r.remove();
+      if (lista("lv_comps").indexOf(claveAntojo(it.rId, it.nombre)) >= 0 || !g[it.rId].some(function (x) { return !esAntojo(x); })) return;
+      var q = cant(it.nombre), a = aum(it, it.precio / q) * q;
+      if (a > 0) cards[i].querySelector(".llc-line b").insertAdjacentHTML("afterend", "<s>L. " + (it.precio + a).toFixed(2) + "</s><em>-" + Math.round(a * 100 / (it.precio + a)) + "%</em>");
+    });
+  };
+
+  async function productos(rId) { for (var n = 0; n < 4; n++) { var r = await productos1(rId); if (r.length) return r; await new Promise(function (ok) { setTimeout(ok, 800); }); } return []; }
+  async function productos1(rId) {
+    try {
+      var snap = await Promise.race([window.llvProdsCache(rId), new Promise(function (_, no) { setTimeout(function () { no(new Error("lento")); }, 6000); })]);
+      var l = [];
+      snap.forEach(function (doc) {
+        var x = doc.data() || {};
+        if (x.nombre && Number(x.precio) > 0) l.push({ comp: x.complemento === true, n: x.nombre, d: x.descripcion || "", p: Number(x.precio), img: formatearImagen(x.imagenHD || x.imagenUrl) });
+      });
+      return l;
+    } catch (e) { toast("No se pudieron cargar las sugerencias"); return []; }
+  }
+
+  pedirDesdeCarrito = async function (rId) {
+    if (ocupado || document.getElementById("llvSug2")) return;
+    ocupado = true;
+    var bt = document.querySelector("#contCarrito .llc-go"); if (bt) bt.textContent = "Un momento…"; var todos = await productos(rId); if (bt) bt.textContent = "Continuar";
+    ocupado = false;
+    var mios = leerCarrito().filter(function (i) { return i.rId === rId; });
+    if (!mios.length) return;
+    var base = mios[0], principales = mios.filter(function (i) { return !esAntojo(i); });
+    var nombres = principales.map(function (i) { return solo(i.nombre); });
+    var libres = todos.filter(function (p) { return nombres.indexOf(lim(p.n)) < 0; });
+    var sug = libres.filter(function (p) { return !p.comp; }).slice(0, 12), com = libres.filter(function (p) { return p.comp; }).slice(0, 6);
+    if (!sug.length && !com.length) return seguir(rId);
+
+    var fondo = document.createElement("div");
+    fondo.id = "llvSug2";
+    fondo.innerHTML = '<div class="h"><div class="t"><span>¿Una última sugerencia?</span><button class="x">×</button></div><div class="sc"></div><button class="no"></button></div>';
+    var sc = fondo.querySelector(".sc"), no = fondo.querySelector(".no");
+    function caja(cls, html) { var d = document.createElement("div"); d.className = cls; d.innerHTML = html || ""; sc.appendChild(d); return d; }
+    function linea(a, p) { return a.findIndex(function (i) { return i.rId === rId && solo(i.nombre) === lim(p.n) && esAntojo(i); }); }
+    function pie() { no.textContent = leerCarrito().some(function (i) { return i.rId === rId && esAntojo(i); }) ? "Continuar ➔" : "No, gracias"; }
+
+    function poner(p, q) {
+      var a = leerCarrito(), i = linea(a, p);
+      if (i < 0) {
+        if (q < 1) return;
+        descCarritoTemp = p.d;
+        extraCarritoTemp = 0;
+        marcarAntojo(rId, p.n);
+        if (p.comp) localStorage.setItem("lv_comps", JSON.stringify(lista("lv_comps").concat(claveAntojo(rId, p.n))));
+        agregarAlCarrito(rId, base.rNom, "1x " + p.n, p.p, "", p.img, base.lat, base.lon);
+        toast("🛒 Agregado al carrito");
+      } else {
+        if (q < 1) a.splice(i, 1);
+        else {
+          var c = a[i].raw.split("||");
+          c[2] = q + "x " + solo(a[i].nombre);
+          c[3] = (p.p * q).toFixed(2);
+          a[i].raw = c.join("||");
+        }
+        guardarCarrito(a);
+      }
+      dibujarCarrito();
+    }
+
+    function item(p, cls, padre) {
+      var a = !p.comp && principales.length ? aum(base, p.p) : 0;
+      var d = document.createElement("div");
+      d.className = cls;
+      var foto = p.img ? '<img class="ph" alt="">' : '<span class="ph"></span>';
+      var texto = '<div class="n">' + esc(p.n) + "</div><small>" + esc(p.d) + "</small><b>L. " + p.p.toFixed(2) + "</b>" + (a > 0 ? "<s>L. " + (p.p + a).toFixed(2) + "</s>" : "");
+      var insignia = a > 0 ? "<em>-" + Math.round(a * 100 / (p.p + a)) + "%</em>" : "<i></i>";
+      d.innerHTML = cls === "k" ? foto + '<div class="i">' + texto + '</div><div class="pie">' + insignia + '<span class="ctl"></span></div>' : foto + '<div class="i">' + texto + '</div><span class="ctl"></span>';
+      if (p.img) d.querySelector("img").src = p.img;
+      var ctl = d.querySelector(".ctl");
+      (function pinta() {
+        var l = leerCarrito(), i = linea(l, p), q = i < 0 ? 0 : cant(l[i].nombre);
+        ctl.innerHTML = q ? '<button class="q">−</button><b>' + q + '</b><button class="q">+</button>' : '<button class="m">+</button>';
+        var b = ctl.querySelectorAll("button");
+        b[0].onclick = function () { poner(p, q ? q - 1 : 1); pinta(); pie(); };
+        if (q) b[1].onclick = function () { poner(p, q + 1); pinta(); pie(); };
+      })();
+      padre.appendChild(d);
+    }
+
+    if (principales.length && sug.length) caja("ban", "🎉 ¡Por pedir " + esc(nombres[0]) + (nombres.length > 1 ? " y " + (nombres.length - 1) + " más" : "") + ", estas sugerencias tienen descuento especial! Aprovéchalas");
+    if (sug.length) {
+      caja("lb", "Agregar más<span>Desliza →</span>");
+      var mitad = sug.length > 3 ? Math.ceil(sug.length / 2) : sug.length;
+      [sug.slice(0, mitad), sug.slice(mitad)].forEach(function (f) {
+        if (!f.length) return;
+        var c = caja("c");
+        f.forEach(function (p) { item(p, "k", c); });
+      });
+    }
+    if (com.length) {
+      caja("lb", "Para acompañar tu pedido");
+      var l = caja("l");
+      com.forEach(function (p) { item(p, "f", l); });
+    }
+    pie();
+    fondo.querySelector(".x").onclick = function () { fondo.remove(); };
+    no.onclick = function () { fondo.remove(); seguir(rId); };
+    document.body.appendChild(fondo);
+  };
+})();
+
+/* ===== Descuento por cantidad, como la app ===== */
+(function () {
+  var dibujar = dibujarCarrito;
+  dibujarCarrito = function () {
+    dibujar.apply(this, arguments);
+    var g = {};
+    leerCarrito().forEach(function (it) { (g[it.rId] = g[it.rId] || []).push(it); });
+    var cards = document.querySelectorAll("#contCarrito .llc-card");
+    [].concat.apply([], Object.values(g)).forEach(function (it, i) {
+      var m = /^(\d+)x/.exec(it.nombre), q = m ? +m[1] : 1;
+      if (!cards[i] || q < 2 || esAntojo(it)) return;
+      var precio = cards[i].querySelector(".llc-line b");
+      var zv = parseFloat(precio.textContent.replace("L. ", "")) / q;
+      var zt = it.precio / q + calcularTarifa(kmHaciaSync(it.lat, it.lon), Math.round(it.precio / q), (it.ext || 0) / q).aumento;
+      if (zt <= zv + 0.5) return;
+      precio.innerHTML = "L. " + zv.toFixed(2) + '<br><small style="color:#94A3B8">por unidad</small>';
+      precio.parentNode.insertAdjacentHTML("afterend", '<div class="llc-line"><s style="color:#94A3B8;font-size:13px">L. ' + zt.toFixed(2) + '</s><em style="background:#E11D48;color:#fff;border-radius:14px;padding:4px 10px;font-style:normal;font-weight:800;font-size:12px">-' + Math.round((zt - zv) * 100 / zt) + '%</em><b style="color:#DC2626;font-size:12px">descuento</b></div>');
+    });
+  };
+})();
+
+/* ===== Carrito: fotos y precio por unidad en extras ===== */
+(function () {
+  var dibujar = dibujarCarrito;
+  dibujarCarrito = function () {
+    dibujar.apply(this, arguments);
+    var g = {};
+    leerCarrito().forEach(function (it) { (g[it.rId] = g[it.rId] || []).push(it); });
+    var cards = document.querySelectorAll("#contCarrito .llc-card");
+    [].concat.apply([], Object.values(g)).forEach(function (it, i) {
+      var c = cards[i];
+      if (!c) return;
+      var m = /^(\d+)x\s*(.*)$/.exec(it.nombre), q = m ? +m[1] : 1, nom = m ? m[2] : it.nombre;
+      if (q > 1 && esAntojo(it)) {
+        [c.querySelector(".llc-line b"), c.querySelector(".llc-line s")].forEach(function (e) {
+          if (e) e.textContent = "L. " + (parseFloat(e.textContent.replace("L. ", "")) / q).toFixed(2);
+        });
+      }
+      if (c.querySelector(".llc-img")) return;
+      var ph = document.createElement("span");
+      ph.className = "llc-img";
+      ph.style.background = "rgba(127,127,127,.18)";
+      c.insertBefore(ph, c.firstChild);
+      window.llvProdsCache(it.rId).then(function (snap) {
+        snap.forEach(function (doc) {
+          var x = doc.data() || {};
+          if (String(x.nombre).replace(/\|/g, "/").replace(/;/g, ",") !== nom) return;
+          var url = formatearImagen(x.imagenUrl || x.imagenHD);
+          if (!url || !ph.parentNode) return;
+          var im = document.createElement("img");
+          im.className = "llc-img";
+          im.src = url;
+          ph.replaceWith(im);
+        });
+      }).catch(function () {});
+    });
   };
 })();
