@@ -276,7 +276,7 @@
     var c = document.getElementById("contRestaurantes");
     if (!c || Date.now() > (window.llvReponer || 0) || Date.now() - dedo < 600) return;
     c.querySelectorAll("div").forEach(function (x) {
-      if (x.scrollLeft > 5 || x.scrollWidth <= x.clientWidth + 20) return;
+      if (x.classList.contains("llv-fila-logos") || x.scrollLeft > 5 || x.scrollWidth <= x.clientWidth + 20) return;
       var v = pos[clave(x)];
       if (v > 5) {
         x.style.scrollBehavior = "auto";

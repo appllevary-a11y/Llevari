@@ -8044,7 +8044,7 @@ document.addEventListener("click", function (e) {
     var c = document.getElementById("contRestaurantes");
     if (!c || Date.now() > (window.llvReponer || 0) || Date.now() - dedo < 600) return;
     c.querySelectorAll("div").forEach(function (x) {
-      if (x.scrollLeft > 5 || x.scrollWidth <= x.clientWidth + 20) return;
+      if (x.classList.contains("llv-fila-logos") || x.scrollLeft > 5 || x.scrollWidth <= x.clientWidth + 20) return;
       var v = pos[clave(x)];
       if (v > 5) {
         x.style.scrollBehavior = "auto";
@@ -9544,6 +9544,37 @@ window.llvBadge = function (e, v) {
     document.addEventListener("visibilitychange", function () { if (!document.hidden) cargar(); });
   }
   if (document.body) arrancar(); else document.addEventListener("DOMContentLoaded", arrancar);
+})();
+/* LLV-REPETIR-INICIO: mantiene la tarjeta "Pedir de nuevo" en el inicio */
+;(function () {
+  var datos = null, t = 0, cargando = false;
+  function traer() {
+    try {
+      if (cargando || (datos && Date.now() - t < 60000)) return;
+      if (typeof db === "undefined" || !miTelefono) return;
+      cargando = true;
+      db.collection("clientes").doc(miTelefono).collection("mis_pedidos").orderBy("timestamp", "desc").limit(1).get()
+        .then(function (s) { if (!s.empty) { datos = s.docs[0].data(); t = Date.now(); } })
+        .catch(function () {})
+        .then(function () { cargando = false; });
+    } catch (e) { cargando = false; }
+  }
+  function pintar() {
+    try {
+      var cont = document.getElementById("contRestaurantes");
+      if (!cont) return;
+      var hero = cont.querySelector(".hero-slider-wrap");
+      if (!hero) return;
+      if (!datos) { traer(); return; }
+      if (cont.querySelector(".llv-repetir")) return;
+      var c = document.createElement("div");
+      c.className = "llv-repetir";
+      c.innerHTML = '<div class="llv-rep-ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg></div><div class="llv-rep-txt"><small>PEDIR DE NUEVO</small><b>' + esc(datos.restaurante_nombre || "") + '</b><span>' + esc(String(datos.nombre_plato || "").split("\n")[0]) + '</span></div><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+      c.onclick = function () { if (window.llvRepetir) window.llvRepetir(); };
+      hero.insertAdjacentElement("afterend", c);
+    } catch (e) {}
+  }
+  setInterval(pintar, 1500);
 })();
 /* LLV-FPS (temporal) */
 ;(function () {
