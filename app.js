@@ -7789,6 +7789,7 @@ function sumaAntojos(items) { return items.reduce(function (a, it) { if (esAntoj
 (function () {
   var seguir = pedirDesdeCarrito, dibujar = dibujarCarrito, ocupado = false;
   window.llvIrComprar = function (id) { return seguir(id); };
+  seguir = llvConCarga(seguir);
   var st = document.createElement("style");
   st.textContent = "#llvSug2{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.7);display:flex;align-items:flex-end}#llvSug2 .h{width:100%;height:87%;display:flex;flex-direction:column;background:#fff;color:#111;border-radius:32px 32px 0 0;padding:18px 18px 8px;box-sizing:border-box}#llvSug2 .sc{flex:1;overflow-y:auto}#llvSug2 button{font-family:inherit;border:0;cursor:pointer;color:inherit}#llvSug2 .t{display:flex;justify-content:space-between;align-items:center;font-size:21px;font-weight:800;margin-bottom:12px}#llvSug2 .x{width:46px;height:46px;border-radius:50%;background:rgba(127,127,127,.18);font-size:26px}#llvSug2 .ban{background:#DCFCE7;color:#166534;border-radius:16px;padding:12px;font-weight:700;font-size:13px}#llvSug2 .lb{display:flex;justify-content:space-between;margin:18px 2px 10px;font-weight:800}#llvSug2 .lb span{color:#2563EB;font-size:13px}#llvSug2 .c{display:flex;gap:12px;overflow-x:auto;margin-bottom:14px}#llvSug2 .k{flex:0 0 46%;min-width:0;box-sizing:border-box;border:2px solid #E2E8F0;border-radius:24px;padding:10px;display:flex;flex-direction:column}#llvSug2 .k .ph{height:120px;border-radius:18px}#llvSug2 .ph{display:block;flex:none;background:rgba(127,127,127,.18);object-fit:cover}#llvSug2 .i{flex:1;min-width:0}#llvSug2 .n{color:#4F6BFF;font-weight:700;font-size:14px;margin-top:6px}#llvSug2 .k .n{min-height:36px;overflow:hidden}#llvSug2 small{display:block;color:#94A3B8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#llvSug2 s{color:#94A3B8;font-size:12px;margin-left:8px}#llvSug2 em,#contCarrito .llc-card em{background:#E11D48;color:#fff;border-radius:14px;padding:5px 11px;font-style:normal;font-weight:800;font-size:12px}#contCarrito .llc-card s{color:#94A3B8;font-size:12px}#llvSug2 .pie{display:flex;justify-content:space-between;align-items:center;margin-top:8px;min-height:44px}#llvSug2 .ctl{display:flex;align-items:center;background:#0028FF;color:#fff;border-radius:22px;margin-left:auto;flex:none}#llvSug2 .ctl button{background:none;color:#fff;width:34px;height:44px;font-size:22px}#llvSug2 .ctl .m{width:44px}#llvSug2 .l{background:rgba(127,127,127,.12);border-radius:24px;padding:0 14px}#llvSug2 .f{display:flex;gap:12px;align-items:center;padding:12px 0}#llvSug2 .f+.f{border-top:1px solid rgba(127,127,127,.2)}#llvSug2 .f .ph{width:68px;height:68px;border-radius:16px}#llvSug2 .no{background:none;font-weight:800;font-size:16px;padding:14px}#llvSug2 button:not(.x):not(.m):not(.no):not(.q){display:none!important}@media (prefers-color-scheme:dark){#llvSug2 .h{background:#1C1C1E;color:#F5F5F7}}";
   document.head.appendChild(st);
@@ -8123,6 +8124,34 @@ function sumaAntojos(items) { return items.reduce(function (a, it) { if (esAntoj
     document.body.appendChild(m);
   };
 })();
+/* LLV-CARGA-INI */
+function llvConCarga(fn) {
+  return function () {
+    var yo = this, args = arguments;
+    if (document.getElementById("llvCarga")) return;
+    var c = document.createElement("div");
+    c.id = "llvCarga";
+    c.innerHTML = '<style>#llvCarga{position:fixed;inset:0;z-index:100001;background:#fff;color:#111827;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}#llvCarga i{width:58px;height:58px;border-radius:50%;border:5px solid #E2E8F0;border-top-color:#0028FF;animation:llvGira .8s linear infinite}#llvCarga b{margin-top:22px;font-size:19px}#llvCarga span{margin-top:6px;font-size:14px;color:#6B7280}@keyframes llvGira{to{transform:rotate(360deg)}}@media (prefers-color-scheme:dark){#llvCarga{background:#0F0F12;color:#F5F5F7}#llvCarga i{border-color:#2A2A32;border-top-color:#6C8BFF}#llvCarga span{color:#A1A1AA}}</style><i></i><b>Preparando tu pedido</b><span>Esto tomará solo un momento</span>';
+    document.body.appendChild(c);
+    var inicio = Date.now(), listo = false;
+    var reloj = setInterval(function () {
+      var e = document.getElementById("svSeg"), r = e && e.getBoundingClientRect();
+      var visible = r && r.width > 0 && r.left < innerWidth && r.right > 0 && r.top < innerHeight && getComputedStyle(e).visibility !== "hidden";
+      var t = Date.now() - inicio;
+      if (((visible || listo) && t > 500) || t > 15000) { clearInterval(reloj); c.remove(); }
+    }, 100);
+    return new Promise(function (ok, mal) {
+      setTimeout(function () {
+        try {
+          var p = fn.apply(yo, args);
+          if (p && p.then) p.then(function (v) { listo = true; ok(v); }, function (e) { listo = true; mal(e); });
+          else ok(p);
+        } catch (e) { listo = true; mal(e); }
+      }, 60);
+    });
+  };
+}
+/* LLV-CARGA-FIN */
 
 /* LLV-ESTADO-RAPIDO: abierto/cerrado en tarjetas, al instante */
 (function () {
