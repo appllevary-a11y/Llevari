@@ -3838,3 +3838,5 @@ html:not(#o1):not(#o2):not(#o3):not(#o4):not(#o5):not(#o6):not(#o7):not(#o8):not
 html:not(#o1):not(#o2):not(#o3):not(#o4):not(#o5):not(#o6):not(#o7):not(#o8):not(#o9):not(#o10):not(#o11):not(#o12):not(#o13):not(#o14):not(#o15):not(#o16):not(#o17):not(#o18) #modalPlatoPro .option-row .opt-radio { box-sizing: border-box !important; width: 28px !important; min-width: 28px !important; height: 28px !important; min-height: 28px !important; padding: 0 !important; }
 html:not(#o1):not(#o2):not(#o3):not(#o4):not(#o5):not(#o6):not(#o7):not(#o8):not(#o9):not(#o10):not(#o11):not(#o12):not(#o13):not(#o14):not(#o15):not(#o16):not(#o17):not(#o18) #modalPlatoPro #dishCargando { display: none !important; }
 #contCarrito .llc-card button:not(.llc-del):not(.llc-pill):not(.m):not(.p){display:none!important}
+#contCarrito .llc-del{width:52px!important;height:52px!important;border-radius:18px!important;background:#FEF2F2!important;display:flex!important;align-items:center;justify-content:center;padding:0!important}
+#contCarrito .llc-del svg{width:30px!important;height:30px!important}

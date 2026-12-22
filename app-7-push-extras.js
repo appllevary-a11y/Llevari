@@ -2420,7 +2420,7 @@ document.getElementById("btnDishAddToCart").addEventListener("click", function (
         var c = el("div", "llc-card", (it.img ? '<img class="llc-img" alt="">' : "") +
           '<div class="llc-info"><b style="color:#6C8BFF">' + esc(x.n) + "</b>" + (it.ops ? "<br><small>" + esc(it.ops) + "</small>" : "") +
           '<div class="llc-line"><b>L. ' + v.toFixed(2) + '</b><span class="llc-qty"><button class="m">−</button><b>' + x.q + '</b><button class="p">+</button></span></div>' +
-          '<div class="llc-line"><button class="llc-pill r">↻ Reemplazar</button><button class="llc-pill d">Descripción</button></div></div><button class="llc-del"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"#DC2626\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"vertical-align:middle\"><path d=\"M3 6h18M8 6V4h8v2M5 6l1 14h12l1-14M10 11v5M14 11v5\"/></svg></button>');
+          '<div class="llc-line"><button class="llc-pill r">↻ Reemplazar</button><button class="llc-pill d">Descripción</button></div></div><button class="llc-del"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"#DC2626\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"vertical-align:middle\"><path d=\"M4 6.5h16M9 6.5V5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5v1.5M6 6.5V18a2.5 2.5 0 0 0 2.5 2.5h7A2.5 2.5 0 0 0 18 18V6.5M10 10.5v6M14 10.5v6\"/></svg></button>');
         if (it.img) c.querySelector("img").src = it.img;
         c.querySelector(".m").onclick = function () { cambiar(it.idx, -1); };
         c.querySelector(".p").onclick = function () { cambiar(it.idx, 1); };
@@ -2441,7 +2441,7 @@ document.getElementById("btnDishAddToCart").addEventListener("click", function (
       pay.querySelector("button").onclick = function () { pedirDesdeCarrito(g.rId); };
       cont.appendChild(pay);
     });
-    var vaciar = el("button", "llc-empty", "<svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"#DC2626\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"vertical-align:middle\"><path d=\"M3 6h18M8 6V4h8v2M5 6l1 14h12l1-14M10 11v5M14 11v5\"/></svg> Vaciar carrito");
+    var vaciar = el("button", "llc-empty", "<svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"#DC2626\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"vertical-align:middle\"><path d=\"M4 6.5h16M9 6.5V5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5v1.5M6 6.5V18a2.5 2.5 0 0 0 2.5 2.5h7A2.5 2.5 0 0 0 18 18V6.5M10 10.5v6M14 10.5v6\"/></svg> Vaciar carrito");
     vaciar.onclick = function () { if (confirm("¿Vaciar el carrito?")) { guardarCarrito([]); dibujarCarrito(); } };
     cont.appendChild(vaciar);
   };
