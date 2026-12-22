@@ -2868,3 +2868,30 @@ function llvConCarga(fn) {
   };
 })();
 /* LLV-INICIO-FIN */
+/* LLV-MASPED-INI */
+(function () {
+  function leer(k, d) { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } }
+  function limpio(s) { return String(s || "").replace(/^\d+x\s*/, "").toLowerCase().trim(); }
+  function aprender() {
+    try {
+      var h = leer("llv_gustos", { loc: {}, pla: {} }), antes = leer("llv_vistos", []);
+      var ahora = leerCarrito().map(function (it) { var k = it.rId + "|" + limpio(it.nombre); if (antes.indexOf(k) < 0) { h.loc[it.rId] = (h.loc[it.rId] || 0) + 1; h.pla[limpio(it.nombre)] = 1; } return k; });
+      localStorage.setItem("llv_gustos", JSON.stringify(h));
+      localStorage.setItem("llv_vistos", JSON.stringify(ahora));
+    } catch (e) {}
+  }
+  document.addEventListener("click", function () { setTimeout(aprender, 800); }, true);
+  window.llvElegir = function (todos) {
+    aprender();
+    var h = leer("llv_gustos", { loc: {}, pla: {} }), hora = new Date().getHours(), dia = new Date().getDate();
+    var antojo = hora < 11 ? /desayun|baleada|caf[eé]|huevo|pancake|waffle|pan /i : hora < 16 ? /almuerzo|pollo|carne|arroz|plato|combo/i : /pizza|hamburg|alita|taco|burrito|cena|combo/i;
+    var orden = todos.filter(function (p) { return !p.pComp && !p.rCerrado; }).map(function (p, i) {
+      var n = limpio(p.pNom || p.pNombre || p.nombre);
+      var pts = (h.pla[n] ? 100 : 0) + Math.min(h.loc[p.rId] || 0, 3) * 20 + (antojo.test(n) ? 30 : 0) + (p.pImg ? 15 : 0) + ((i * 7 + dia * 13) % 10);
+      return { p: p, pts: pts };
+    }).sort(function (a, b) { return b.pts - a.pts; });
+    var porLocal = {};
+    return orden.filter(function (x) { porLocal[x.p.rId] = (porLocal[x.p.rId] || 0) + 1; return porLocal[x.p.rId] <= 2; }).slice(0, 10).map(function (x) { return x.p; });
+  };
+})();
+/* LLV-MASPED-FIN */

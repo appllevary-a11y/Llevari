@@ -620,10 +620,10 @@ async function cargarInicioPrincipal() {
     cont.appendChild(sec);
     const row = sec.querySelector(".llv-mp-row"); let n = 0;
     const t = setInterval(() => { n++;
-      if (!sec.isConnected || n > 25) { clearInterval(t); if (!row.children.length) sec.remove(); return; }
+      if (n > 85) { clearInterval(t); if (!row.children.length) sec.remove(); return; }
       if (!todosLosProductosCache.length) return;
       clearInterval(t);
-      todosLosProductosCache.filter(p => !p.pComp && !p.rCerrado).slice(0, 10).forEach(p => {
+      (window.llvElegir || Array.from)(todosLosProductosCache).forEach(p => {
         const k = document.createElement("div"); k.className = "llv-mp-card";
         k.innerHTML = '<div class="llv-mp-img">' + (p.pImg ? '<img src="' + p.pImg + '" class="img-fill" loading="lazy" decoding="async" />' : '<svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#9AA3B2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6a2 2 0 0 0 2 2h3zM21 15v7"/></svg>') + '</div><b>' + esc(p.pNom) + '</b><small>' + esc((p.rNom || "").toUpperCase()) + '</small><div class="llv-mp-pie"><strong>L. ' + Math.round(precioVisible(p.pPrec, p.rLat, p.rLon)) + '</strong><span class="llv-mp-mas">+</span></div>';
         k.onclick = () => abrirMenuRestaurante(p.rId, p.rNom, p.rLat, p.rLon, p.rLogo);
