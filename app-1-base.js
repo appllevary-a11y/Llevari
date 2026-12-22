@@ -587,6 +587,7 @@ async function cargarInicioPrincipal() {
     </div>
   `;
   cont.appendChild(heroSlider);
+  iniciarSliderPublicitario();
   revisarPedidoActivo();
 
   const bigRow = document.createElement("div");
