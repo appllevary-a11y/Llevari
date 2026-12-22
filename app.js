@@ -4124,7 +4124,6 @@ llvEnvolver("validarPaso1Registro", "Verificando tus datos");
 llvEnvolver("finalizarRegistro", "Creando tu cuenta");
 llvEnvolver("guardarDatosPerfil", "Guardando tus cambios");
 llvEnvolver("guardarNuevaUbicacionCuenta", "Guardando tu ubicación");
-llvEnvolver("pedirDesdeCarrito", "Revisando tu pedido");
 llvEnvolver("cancelarPedidoActivo", "Verificando tu pedido");
 llvEnvolver("eliminarCuentaWeb", "Eliminando tu cuenta");
 llvEnvolver("abrirMenuRestaurante", "Abriendo el menú");
@@ -7808,7 +7807,8 @@ function sumaAntojos(items) { return items.reduce(function (a, it) { if (esAntoj
     });
   };
 
-  async function productos(rId) {
+  async function productos(rId) { for (var n = 0; n < 4; n++) { var r = await productos1(rId); if (r.length) return r; await new Promise(function (ok) { setTimeout(ok, 800); }); } return []; }
+  async function productos1(rId) {
     try {
       var snap = await Promise.race([window.llvProdsCache(rId), new Promise(function (_, no) { setTimeout(function () { no(new Error("lento")); }, 6000); })]);
       var l = [];
@@ -7823,7 +7823,7 @@ function sumaAntojos(items) { return items.reduce(function (a, it) { if (esAntoj
   pedirDesdeCarrito = async function (rId) {
     if (ocupado || document.getElementById("llvSug2")) return;
     ocupado = true;
-    var todos = await productos(rId);
+    var bt = document.querySelector("#contCarrito .llc-go"); if (bt) bt.textContent = "Un momento…"; var todos = await productos(rId); if (bt) bt.textContent = "Continuar";
     ocupado = false;
     var mios = leerCarrito().filter(function (i) { return i.rId === rId; });
     if (!mios.length) return;

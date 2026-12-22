@@ -104,7 +104,6 @@ llvEnvolver("validarPaso1Registro", "Verificando tus datos");
 llvEnvolver("finalizarRegistro", "Creando tu cuenta");
 llvEnvolver("guardarDatosPerfil", "Guardando tus cambios");
 llvEnvolver("guardarNuevaUbicacionCuenta", "Guardando tu ubicación");
-llvEnvolver("pedirDesdeCarrito", "Revisando tu pedido");
 llvEnvolver("cancelarPedidoActivo", "Verificando tu pedido");
 llvEnvolver("eliminarCuentaWeb", "Eliminando tu cuenta");
 llvEnvolver("abrirMenuRestaurante", "Abriendo el menú");
