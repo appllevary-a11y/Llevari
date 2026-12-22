@@ -3766,3 +3766,8 @@ html:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not
 
 /* ===== Saludo visible en modo oscuro ===== */
 html:not(#s1):not(#s2):not(#s3):not(#s4):not(#s5):not(#s6):not(#s7):not(#s8):not(#s9):not(#s10):not(#s11):not(#s12):not(#s13):not(#s14):not(#s15):not(#s16):not(#s17):not(#s18):not(#s19):not(#s20) #tvSaludo { background: linear-gradient(90deg, #FFB020, #FF4F9A, #A78BFA) !important; -webkit-background-clip: text !important; background-clip: text !important; -webkit-text-fill-color: transparent !important; color: transparent !important; font-weight: 800; }
+
+/* ===== Banner: precio e imagen visibles ===== */
+html:not(#b1):not(#b2):not(#b3):not(#b4):not(#b5):not(#b6):not(#b7):not(#b8):not(#b9):not(#b10):not(#b11):not(#b12):not(#b13):not(#b14):not(#b15):not(#b16):not(#b17):not(#b18):not(#b19):not(#b20) .bn-price { display: block !important; opacity: 1 !important; visibility: visible !important; background: #F97316 !important; color: #fff !important; transform: rotate(-6deg) !important; animation: none !important; z-index: 6 !important; }
+html:not(#b1):not(#b2):not(#b3):not(#b4):not(#b5):not(#b6):not(#b7):not(#b8):not(#b9):not(#b10):not(#b11):not(#b12):not(#b13):not(#b14):not(#b15):not(#b16):not(#b17):not(#b18):not(#b19):not(#b20) .bn-img { display: block !important; opacity: 1 !important; visibility: visible !important; animation: none !important; z-index: 0 !important; }
+html:not(#b1):not(#b2):not(#b3):not(#b4):not(#b5):not(#b6):not(#b7):not(#b8):not(#b9):not(#b10):not(#b11):not(#b12):not(#b13):not(#b14):not(#b15):not(#b16):not(#b17):not(#b18):not(#b19):not(#b20) .bn-chips span { background: rgba(0,0,0,.32) !important; color: #fff !important; }
