@@ -2847,3 +2847,24 @@ function llvConCarga(fn) {
   window.addEventListener("popstate", suave);
 })();
 /* LLV-SUAVE-FIN */
+/* LLV-INICIO-INI */
+(function () {
+  var cont = document.getElementById("contRestaurantes"), guardado = null;
+  if (!cont || !window.MutationObserver) return;
+  function clave() { try { return miCiudad + "|" + pedidoActivoId; } catch (e) { return ""; } }
+  function revisar(lista) {
+    lista.forEach(function (m) {
+      var nodos = Array.prototype.slice.call(m.removedNodes);
+      if (nodos.some(function (n) { return n.classList && n.classList.contains("hero-slider-wrap"); })) guardado = { nodos: nodos, clave: clave(), hora: Date.now() };
+    });
+  }
+  var ob = new MutationObserver(revisar);
+  ob.observe(cont, { childList: true });
+  window.llvRestaurarInicio = function (c) {
+    revisar(ob.takeRecords());
+    if (!guardado || c.querySelector(".hero-slider-wrap") || guardado.clave !== clave() || Date.now() - guardado.hora > 300000) return false;
+    c.replaceChildren.apply(c, guardado.nodos);
+    return true;
+  };
+})();
+/* LLV-INICIO-FIN */

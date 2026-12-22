@@ -336,7 +336,7 @@ function cambiarTab(idx) {
   });
   actualizarBadgeCarrito();
 
-  if (idx === 0) cargarInicioPrincipal();
+  if (idx === 0 && !document.querySelector("#contRestaurantes .hero-slider-wrap")) cargarInicioPrincipal();
   else if (idx === 1) dibujarCarrito();
   else if (idx === 2) cargarHistorial();
 }
@@ -537,7 +537,7 @@ function initMapPicker(lat, lon) {
 // 9. INICIO Y CATÁLOGO
 async function cargarInicioPrincipal() {
   const cont = document.getElementById("contRestaurantes");
-  if (!cont) return;
+  if (!cont) return; if (window.llvRestaurarInicio && window.llvRestaurarInicio(cont)) return;
   cont.innerHTML = `
     <div class="empty-box">
       <div class="empty-emoji">🛵</div>
