@@ -2734,3 +2734,53 @@ function sumaAntojos(items) { return items.reduce(function (a, it) { if (esAntoj
     if (t && (t.id === "btnHeaderCarrito" || t.querySelector("#lblNavCarrito"))) window.llvReempId = null;
   }, true);
 })();
+
+/* ===== Aviso al eliminar el plato principal ===== */
+(function () {
+  var dibujar = dibujarCarrito;
+  var st = document.createElement("style");
+  st.textContent = "#llvElim{position:fixed;inset:0;z-index:100000;background:rgba(5,5,15,.65);display:flex;align-items:center;justify-content:center;padding:24px}#llvElim .h{width:100%;max-width:370px;background:#fff;color:#1F2937;border-radius:28px;padding:26px 22px 22px}#llvElim h3{margin:0 0 12px;font-size:20px}#llvElim p{margin:0 0 24px;font-size:15px;line-height:1.5;color:#6B7280}#llvElim .b{display:flex;gap:12px}#llvElim button{flex:1;height:52px;border:0;border-radius:18px;font-family:inherit;font-size:16px;font-weight:800;cursor:pointer}#llvElim .no{background:#F1F5F9;color:#1F2937}#llvElim .si{background:#DC2626;color:#fff}@media (prefers-color-scheme:dark){#llvElim .h{background:#1F1F24;color:#F5F5F7}#llvElim p{color:#A1A1AA}#llvElim .no{background:#2E2E35;color:#F5F5F7}}";
+  document.head.appendChild(st);
+
+  function nom(i) { return "<b>" + esc(i.nombre.replace(/^\d+x\s*/, "")) + "</b>"; }
+  function esComp(i) { try { return (JSON.parse(localStorage.getItem("lv_comps")) || []).indexOf(claveAntojo(i.rId, i.nombre)) >= 0; } catch (e) { return false; } }
+
+  function preguntar(it) {
+    var resto = leerCarrito().filter(function (x) { return x.rId === it.rId && x.raw !== it.raw; });
+    var hayOtro = resto.some(function (x) { return !esAntojo(x); });
+    var nuevo = hayOtro ? null : resto.filter(function (x) { return esAntojo(x) && !esComp(x); })[0];
+    var extras = resto.filter(function (x) { return esAntojo(x) && esComp(x); }).map(nom).join(", ");
+    var msg = "Se eliminará " + nom(it) + " del carrito.";
+    if (nuevo) msg += " " + nom(nuevo) + " pasará a ser tu platillo principal y perderá su descuento." + (extras ? " " + extras + " se queda en tu carrito." : "");
+    else if (!hayOtro && extras) msg += " También se eliminará " + extras + ".";
+    var m = document.createElement("div");
+    m.id = "llvElim";
+    m.innerHTML = '<div class="h"><h3>¿Eliminar platillo principal?</h3><p>' + msg + '</p><div class="b"><button class="no">Cancelar</button><button class="si">Eliminar</button></div></div>';
+    m.querySelector(".no").onclick = function () { m.remove(); };
+    m.querySelector(".si").onclick = function () {
+      m.remove();
+      window.llvReempId = null;
+      var a = leerCarrito(), i = a.findIndex(function (x) { return x.raw === it.raw; });
+      if (i < 0) return;
+      a.splice(i, 1);
+      if (nuevo) {
+        var k = claveAntojo(nuevo.rId, nuevo.nombre);
+        localStorage.setItem("lv_antojos", JSON.stringify(listaAntojos().filter(function (x) { return x !== k; })));
+      }
+      guardarCarrito(a);
+      dibujarCarrito();
+    };
+    document.body.appendChild(m);
+  }
+
+  dibujarCarrito = function () {
+    dibujar.apply(this, arguments);
+    var g = {};
+    leerCarrito().forEach(function (it) { (g[it.rId] = g[it.rId] || []).push(it); });
+    var cards = document.querySelectorAll("#contCarrito .llc-card");
+    [].concat.apply([], Object.values(g)).forEach(function (it, i) {
+      var b = cards[i] && cards[i].querySelector(".llc-del");
+      if (b && !esAntojo(it)) b.onclick = function () { preguntar(it); };
+    });
+  };
+})();
