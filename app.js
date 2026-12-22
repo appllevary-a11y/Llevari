@@ -7725,12 +7725,12 @@ document.getElementById("btnDishAddToCart").addEventListener("click", function (
       g.sub += it.precio; g.ext += it.ext || 0; g.items.push(it);
     });
     Object.values(grupos).forEach(function (g) {
-      var t = calcularTarifa(kmHaciaSync(g.lat, g.lon), Math.round(g.sub), g.ext);
-      var base = g.sub - g.ext, resumen = "";
+      var A = sumaAntojos(g.items), P = g.sub - A.s > 0; var t = calcularTarifa(kmHaciaSync(g.lat, g.lon), Math.round(P ? g.sub - A.s : g.sub), P ? g.ext - A.e : g.ext);
+      var base = P ? g.sub - A.s - (g.ext - A.e) : g.sub - g.ext, resumen = "";
       cont.appendChild(el("div", "llc-rest", esc(g.rNom)));
       g.items.forEach(function (it) {
         var x = partes(it);
-        var v = it.precio + (base > 0 ? t.aumento * Math.max(0, it.precio - (it.ext || 0)) / base : 0);
+        var v = it.precio + (!(P && esAntojo(it)) && base > 0 ? t.aumento * Math.max(0, it.precio - (it.ext || 0)) / base : 0);
         resumen += '<div class="llc-row"><span>' + esc(x.n) + " x" + x.q + "</span><b>L. " + v.toFixed(2) + "</b></div>";
         var c = el("div", "llc-card", (it.img ? '<img class="llc-img" alt="">' : "") +
           '<div class="llc-info"><b style="color:#6C8BFF">' + esc(x.n) + "</b>" + (it.ops ? "<br><small>" + esc(it.ops) + "</small>" : "") +
@@ -7802,7 +7802,7 @@ document.getElementById("btnDishAddToCart").addEventListener("click", function (
       b.onclick = function () {
         descCarritoTemp = String(p.pDesc || "");
         extraCarritoTemp = 0;
-        agregarAlCarrito(rId, base.rNom, "1x " + p.pNom, Number(p.pPrec), "", p.pImg || "", base.lat, base.lon);
+        agregarAlCarrito(rId, base.rNom, "1x " + p.pNom, Number(p.pPrec), "", p.pImg || "", base.lat, base.lon); marcarAntojo(rId, p.pNom);
         b.textContent = "✓";
         b.disabled = true;
         dibujarCarrito();
@@ -7835,6 +7835,25 @@ document.getElementById("btnDishAddToCart").addEventListener("click", function (
     ocupado = false;
     return hoja(rId);
   };
+})();
+
+/* ===== Antojos a precio base, como la app ===== */
+function claveAntojo(rId, n) { return rId + "##" + String(n).replace(/^\d+x\s*/, "").trim().toLowerCase(); }
+function listaAntojos() { try { return JSON.parse(localStorage.getItem("lv_antojos")) || []; } catch (e) { return []; } }
+function marcarAntojo(rId, n) { localStorage.setItem("lv_antojos", JSON.stringify(listaAntojos().concat(claveAntojo(rId, n)))); }
+function esAntojo(it) { return listaAntojos().indexOf(claveAntojo(it.rId, it.nombre)) >= 0; }
+function sumaAntojos(items) { return items.reduce(function (a, it) { if (esAntojo(it)) { a.s += it.precio; a.e += it.ext || 0; } return a; }, { s: 0, e: 0 }); }
+(function () {
+  var tarifa = calcularTarifa, dibujar = dibujarCarrito;
+  calcularTarifa = function (km, sub, ext) {
+    if (carritoRestPendiente) {
+      var items = leerCarrito().filter(function (i) { return i.rId === carritoRestPendiente; });
+      var tot = items.reduce(function (a, i) { return a + i.precio; }, 0), A = sumaAntojos(items);
+      if (A.s > 0 && tot > A.s && Math.round(sub) === Math.round(tot)) return tarifa.call(this, km, Math.round(tot - A.s), Math.max(0, (ext || 0) - A.e));
+    }
+    return tarifa.apply(this, arguments);
+  };
+  dibujarCarrito = function () { if (!leerCarrito().length) localStorage.removeItem("lv_antojos"); return dibujar.apply(this, arguments); };
 })();
 
 /* LLV-ESTADO-RAPIDO: abierto/cerrado en tarjetas, al instante */
