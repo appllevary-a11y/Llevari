@@ -7829,9 +7829,9 @@ function sumaAntojos(items) { return items.reduce(function (a, it) { if (esAntoj
 
   pedirDesdeCarrito = async function (rId) {
     if (ocupado || document.getElementById("llvSug2")) return;
-    ocupado = true;
+    ocupado = true; var marca = window.llvCancel || 0;
     var bt = document.querySelector("#contCarrito .llc-go"); if (bt) bt.textContent = "Un momento…"; var todos = await productos(rId); if (bt) bt.textContent = "Continuar";
-    ocupado = false;
+    ocupado = false; if ((window.llvCancel || 0) !== marca) return;
     var mios = leerCarrito().filter(function (i) { return i.rId === rId; });
     if (!mios.length) return;
     var base = mios[0], principales = mios.filter(function (i) { return !esAntojo(i); });
@@ -8247,6 +8247,27 @@ function llvConCarga(fn) {
   };
 })();
 /* LLV-POOL-FIN */
+/* LLV-SUGX-INI */
+(function () {
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("button,.x") : null;
+    if (b && (b.classList.contains("x") || /^[×✕✖xX]$/.test(b.textContent.trim()))) window.llvCancel = (window.llvCancel || 0) + 1;
+  }, true);
+  function adelantar() {
+    try {
+      var ya = {};
+      leerCarrito().forEach(function (it) {
+        if (ya[it.rId] || !window.llvProdsCache) return;
+        ya[it.rId] = 1;
+        Promise.resolve(window.llvProdsCache(it.rId)).catch(function () {});
+      });
+    } catch (e) {}
+  }
+  var dibujar = dibujarCarrito;
+  dibujarCarrito = function () { var r = dibujar.apply(this, arguments); adelantar(); return r; };
+  setTimeout(adelantar, 2500);
+})();
+/* LLV-SUGX-FIN */
 
 /* LLV-ESTADO-RAPIDO: abierto/cerrado en tarjetas, al instante */
 (function () {
