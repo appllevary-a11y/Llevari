@@ -259,11 +259,11 @@ function dibujarCarrito() {
     const head = document.createElement("div");
     head.className = "card card-row";
     head.style.cssText = "padding:14px;margin-bottom:12px";
-    head.innerHTML = '<div class="logo-box"><span>🏪</span></div>' +
+    head.innerHTML = '<div class="logo-box"><span><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#9AA3B2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6a2 2 0 0 0 2 2h3zM21 15v7"/></svg></span></div>' +
       '<div style="flex:1;padding:0 10px;min-width:0"><h4 style="font-size:16px">' + esc(g.rNom) + '</h4>' +
       '<span class="sub-muted">Recibes en 20-35 min</span><br>' +
       '<span style="font-size:12px;font-weight:700;color:var(--c-primary-dark)">Envío L. ' + t.envio + '</span></div>' +
-      '<div class="moto-badge">🛵</div>';
+      '';
     cont.appendChild(head);
 
     g.items.forEach(it => {
@@ -272,11 +272,11 @@ function dibujarCarrito() {
       const row = document.createElement("div");
       row.className = "card card-row";
       row.style.cssText = "padding:12px;margin-bottom:12px";
-      row.innerHTML = '<div class="logo-box item-box"><span>🍽️</span></div>' +
+      row.innerHTML = '<div class="logo-box item-box"><span><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#9AA3B2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6a2 2 0 0 0 2 2h3zM21 15v7"/></svg></span></div>' +
         '<div style="flex:1;padding:0 10px;min-width:0"><h4 style="font-size:15px">' + esc(it.nombre) + '</h4>' +
         (it.ops ? '<p class="sub-muted" style="margin-top:3px">' + esc(it.ops) + '</p>' : '') +
         '<div style="font-weight:800;color:var(--c-primary-dark);margin-top:6px">L. ' + visible.toFixed(2) + '</div></div>' +
-        '<button class="circle-btn" style="background:#FEE2E2;color:#DC2626">🗑</button>';
+        '<button class="circle-btn" style="background:#FEE2E2;color:#DC2626"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#DC2626" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>';
       if (it.img) {
         const box = row.querySelector(".logo-box");
         const im = document.createElement("img");

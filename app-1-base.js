@@ -822,7 +822,7 @@ function mostrarPlatoPro(rId, rNom, plato, desc, baseP, imgD, opStr, rLat, rLon)
 
   document.getElementById("modalDishTitle").textContent = plato;
   document.getElementById("modalDishDesc").textContent = desc;
-  document.getElementById("modalHeroRestChip").textContent = "🏪 " + rNom;
+  document.getElementById("modalHeroRestChip").textContent = rNom;
   document.getElementById("txtDishQty").textContent = "1";
 
   const heroImg = document.getElementById("modalHeroImg");
@@ -1043,7 +1043,7 @@ async function confirmarCreacionPedido() {
     setTimeout(() => {
       if (animScreen) animScreen.classList.add("hidden");
       abrirPantallaSeguimientoEnVivo();
-    }, 1200);
+    }, 2500);
 
   } catch (e) {
     if (animScreen) animScreen.classList.add("hidden");
