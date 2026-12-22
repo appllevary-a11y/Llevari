@@ -92,8 +92,8 @@ function calcularTarifa(kmReal, subtotal, ext) {
   const kmCobro = Math.max(KM_MIN, Math.min(KM_MAX, Math.ceil(kmReal)));
   const pago = cfgPagoKm[kmCobro - KM_MIN] || 40;
   const cubrir = pago + cfgGanancia;
-  const envio = Math.min(cubrir, cfgEnvioMax);
-  const base = cubrir - envio;
+  const pMax = Math.max.apply(null, [0].concat(cfgPagoKm)); const envio = pMax > 0 ? Math.min(cfgEnvioMax, Math.round(cfgEnvioMax * pago / pMax)) : cfgEnvioMax;
+  const base = cubrir;
   const minimo = kmCobro >= cfgKmMinimo ? cfgMinimoLargo : 0;
   const sb = Math.max(0, subtotal - (Number(ext) || 0));
   const maximo = Math.round(sb * cfgTopePct / 100.0);
