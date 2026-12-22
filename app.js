@@ -8152,6 +8152,20 @@ function llvConCarga(fn) {
   };
 }
 /* LLV-CARGA-FIN */
+/* LLV-SUAVE-INI */
+(function () {
+  function suave() {
+    if (document.body.animate) document.body.animate([{ opacity: 0.25 }, { opacity: 1 }], { duration: 320, easing: "ease-out" });
+  }
+  document.addEventListener("click", function (e) {
+    var n = e.target;
+    for (var i = 0; n && n !== document.body && i < 4; i++, n = n.parentElement) {
+      if (/^(Inicio|←|❮|‹)$/.test((n.textContent || "").trim()) || /back|volver|atras|inicio/i.test(n.id || "")) { suave(); return; }
+    }
+  }, true);
+  window.addEventListener("popstate", suave);
+})();
+/* LLV-SUAVE-FIN */
 
 /* LLV-ESTADO-RAPIDO: abierto/cerrado en tarjetas, al instante */
 (function () {
