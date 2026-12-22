@@ -4725,6 +4725,7 @@ if (window.MutationObserver) {
     if ($("llvVersion")) L.push({ id: "vers", cerrar: () => window.llvCerrarVersion() });
   if(document.getElementById("llvAyuda")) L.push({id:"ayuda",cerrar:function(){window.llvCerrarAyuda&&window.llvCerrarAyuda();}});
     if (document.getElementById("llvSug2")) L.push({ id: "sug", cerrar: function () { var h = document.getElementById("llvSug2"); if (h) h.remove(); } });
+    if (document.getElementById("llvPreg")) L.push({ id: "preg", cerrar: function () { var m = document.getElementById("llvPreg"); if (m) m.remove(); } });
     if (document.getElementById("llvElim")) L.push({ id: "elim", cerrar: function () { var m = document.getElementById("llvElim"); if (m) m.remove(); } });
     if (document.getElementById("llvReemp")) L.push({ id: "reemp", cerrar: function () { var m = document.getElementById("llvReemp"); if (m) m.remove(); } });
     if (document.getElementById("llvSugLoad")) L.push({ id: "sugload", cerrar: function () { var b = document.querySelector("#llvSugLoad button"); if (b) b.click(); } });
@@ -7787,6 +7788,7 @@ function sumaAntojos(items) { return items.reduce(function (a, it) { if (esAntoj
 /* ===== Hoja de sugerencias v2 ===== */
 (function () {
   var seguir = pedirDesdeCarrito, dibujar = dibujarCarrito, ocupado = false;
+  window.llvIrComprar = function (id) { return seguir(id); };
   var st = document.createElement("style");
   st.textContent = "#llvSug2{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.7);display:flex;align-items:flex-end}#llvSug2 .h{width:100%;height:87%;display:flex;flex-direction:column;background:#fff;color:#111;border-radius:32px 32px 0 0;padding:18px 18px 8px;box-sizing:border-box}#llvSug2 .sc{flex:1;overflow-y:auto}#llvSug2 button{font-family:inherit;border:0;cursor:pointer;color:inherit}#llvSug2 .t{display:flex;justify-content:space-between;align-items:center;font-size:21px;font-weight:800;margin-bottom:12px}#llvSug2 .x{width:46px;height:46px;border-radius:50%;background:rgba(127,127,127,.18);font-size:26px}#llvSug2 .ban{background:#DCFCE7;color:#166534;border-radius:16px;padding:12px;font-weight:700;font-size:13px}#llvSug2 .lb{display:flex;justify-content:space-between;margin:18px 2px 10px;font-weight:800}#llvSug2 .lb span{color:#2563EB;font-size:13px}#llvSug2 .c{display:flex;gap:12px;overflow-x:auto;margin-bottom:14px}#llvSug2 .k{flex:0 0 46%;min-width:0;box-sizing:border-box;border:2px solid #E2E8F0;border-radius:24px;padding:10px;display:flex;flex-direction:column}#llvSug2 .k .ph{height:120px;border-radius:18px}#llvSug2 .ph{display:block;flex:none;background:rgba(127,127,127,.18);object-fit:cover}#llvSug2 .i{flex:1;min-width:0}#llvSug2 .n{color:#4F6BFF;font-weight:700;font-size:14px;margin-top:6px}#llvSug2 .k .n{min-height:36px;overflow:hidden}#llvSug2 small{display:block;color:#94A3B8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#llvSug2 s{color:#94A3B8;font-size:12px;margin-left:8px}#llvSug2 em,#contCarrito .llc-card em{background:#E11D48;color:#fff;border-radius:14px;padding:5px 11px;font-style:normal;font-weight:800;font-size:12px}#contCarrito .llc-card s{color:#94A3B8;font-size:12px}#llvSug2 .pie{display:flex;justify-content:space-between;align-items:center;margin-top:8px;min-height:44px}#llvSug2 .ctl{display:flex;align-items:center;background:#0028FF;color:#fff;border-radius:22px;margin-left:auto;flex:none}#llvSug2 .ctl button{background:none;color:#fff;width:34px;height:44px;font-size:22px}#llvSug2 .ctl .m{width:44px}#llvSug2 .l{background:rgba(127,127,127,.12);border-radius:24px;padding:0 14px}#llvSug2 .f{display:flex;gap:12px;align-items:center;padding:12px 0}#llvSug2 .f+.f{border-top:1px solid rgba(127,127,127,.2)}#llvSug2 .f .ph{width:68px;height:68px;border-radius:16px}#llvSug2 .no{background:none;font-weight:800;font-size:16px;padding:14px}#llvSug2 button:not(.x):not(.m):not(.no):not(.q){display:none!important}@media (prefers-color-scheme:dark){#llvSug2 .h{background:#1C1C1E;color:#F5F5F7}}";
   document.head.appendChild(st);
@@ -8100,6 +8102,25 @@ function sumaAntojos(items) { return items.reduce(function (a, it) { if (esAntoj
       var b = cards[i] && cards[i].querySelector(".llc-del");
       if (b && !esAntojo(it)) b.onclick = function () { preguntar(it); };
     });
+  };
+})();
+
+/* ===== Preguntar antes de comprar ===== */
+(function () {
+  var sugerencias = pedirDesdeCarrito;
+  var st = document.createElement("style");
+  st.textContent = "#llvPreg{position:fixed;inset:0;z-index:100000;background:rgba(5,5,15,.65);display:flex;align-items:flex-end}#llvPreg .h{width:100%;background:#fff;color:#111827;border-radius:32px 32px 0 0;padding:26px 22px 24px;text-align:center}#llvPreg h3{margin:0 0 6px;font-size:21px}#llvPreg p{margin:0 0 20px;color:#6B7280;font-size:15px}#llvPreg button{display:block;width:100%;height:56px;border-radius:20px;font-family:inherit;font-size:16px;font-weight:800;cursor:pointer;margin-top:10px}#llvPreg .si{background:#0028FF;border:0;color:#fff}#llvPreg .mas{background:none;border:2px solid #0028FF;color:#4F6BFF}@media (prefers-color-scheme:dark){#llvPreg .h{background:#1C1C1E;color:#F5F5F7}#llvPreg p{color:#A1A1AA}}";
+  document.head.appendChild(st);
+
+  pedirDesdeCarrito = function (rId) {
+    if (document.getElementById("llvPreg")) return;
+    var m = document.createElement("div");
+    m.id = "llvPreg";
+    m.innerHTML = '<div class="h"><h3>¿Deseas agregar algo más?</h3><p>Puedes completar tu pedido o ir directo a comprar.</p><button class="si">Ir a comprar</button><button class="mas">Agregar algo más</button></div>';
+    m.onclick = function (e) { if (e.target === m) m.remove(); };
+    m.querySelector(".si").onclick = function () { m.remove(); window.llvIrComprar(rId); };
+    m.querySelector(".mas").onclick = function () { m.remove(); sugerencias(rId); };
+    document.body.appendChild(m);
   };
 })();
 
