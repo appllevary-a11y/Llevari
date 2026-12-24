@@ -10942,6 +10942,7 @@ function lvNombreCant(nom) {
 // LLV-ATRASCARRO: avisar antes de salir del carrito con el boton atras
 (function () {
   window.addEventListener("popstate", function (e) {
+    if (location.search.indexOf("diag") >= 0) { var x = document.getElementById("llvLog") || document.body.appendChild(Object.assign(document.createElement("pre"), { id: "llvLog" })); x.style.cssText = "position:fixed;left:6px;right:6px;top:6px;z-index:999999;background:#000;color:#0f0;font:11px monospace;padding:6px;white-space:pre-wrap;pointer-events:none"; x.textContent += "llv=" + ((e.state && e.state.llv) || 0) + " tab=" + tabActualIndex + " prods=" + leerCarrito().length + " aviso=" + !!document.getElementById("lvSalir") + " capas=" + (window.LLVNav ? window.LLVNav.capas().join(",") : "") + String.fromCharCode(10); } /* LLV-LOG */
     var abierto = document.getElementById("lvSalir");
     if (abierto) { e.stopImmediatePropagation(); abierto.remove(); return; }
     if (tabActualIndex !== 1 || !leerCarrito().length) return;
