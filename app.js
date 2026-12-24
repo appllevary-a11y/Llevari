@@ -10903,15 +10903,3 @@ window.lvElegir = function (rId, p, q, linea, poner) {
   dibujar();
 })();
 
-// LLV-DIAG
-(function () {
-  if (location.search.indexOf("diag") < 0) return;
-  var base = calcularTarifa, box = document.createElement("div");
-  box.style.cssText = "position:fixed;left:6px;right:6px;bottom:90px;z-index:999999;background:#000;color:#0f0;font:12px monospace;padding:8px;border-radius:8px;pointer-events:none";
-  document.body.appendChild(box);
-  calcularTarifa = function (km, sub, ext) {
-    var t = base.apply(this, arguments);
-    if (sub > 0) box.textContent = "km=" + Number(km).toFixed(3) + " tramo=" + t.kmCobro + " pago=" + t.pago + " envio=" + t.envio + " aumento=" + t.aumento + " ruta=" + Object.keys(cacheKmRuta).filter(function(k){return cacheKmRuta[k]===km;}).join(";") + " sub=" + sub + " | ganancia=" + cfgGanancia + " envMax=" + cfgEnvioMax + " pagos=" + cfgPagoKm.join(",");
-    return t;
-  };
-})();
