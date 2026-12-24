@@ -10246,3 +10246,11 @@ window.llvBadge = function (e, v) {
     return antes.apply(this, arguments);
   };
 })();
+;(function () {
+  try {
+    if (sessionStorage.getItem("lvAbierta")) return;
+    sessionStorage.setItem("lvAbierta", "1");
+    localStorage.removeItem("carrito");
+    actualizarBadgeCarrito();
+  } catch (e) {}
+})();
