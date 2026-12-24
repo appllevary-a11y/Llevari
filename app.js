@@ -10190,6 +10190,18 @@ window.llvBadge = function (e, v) {
   setInterval(pintar, 1500);
 })();
 ;(function () {
+  const antes = seleccionarUbicacion;
+  seleccionarUbicacion = function (lat, lon) {
+    const cambia = Math.abs(lat - miLat) > 0.0001 || Math.abs(lon - miLon) > 0.0001;
+    const r = antes.apply(this, arguments);
+    if (cambia) {
+      try { sessionStorage.setItem("lvMismaVisita", "1"); } catch (e) {}
+      setTimeout(function () { location.reload(); }, 1500);
+    }
+    return r;
+  };
+})();
+;(function () {
   const cont = document.getElementById("modalDishOptions");
   if (!cont) return;
   function css(e, reglas) {
@@ -10753,6 +10765,7 @@ window.lvElegir = function (rId, p, q, linea, poner) {
 })();
 ;(function () {
   try {
+    if (sessionStorage.getItem("lvMismaVisita")) { sessionStorage.removeItem("lvMismaVisita"); return; }
     ["carrito", "lv_antojos", "lv_comps"].forEach(function (k) { localStorage.removeItem(k); });
     actualizarBadgeCarrito();
     if (tabActualIndex === 1) dibujarCarrito();
