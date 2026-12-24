@@ -10751,7 +10751,7 @@ window.lvElegir = function (rId, p, q, linea, poner) {
     if (document.getElementById("lvSalir")) return;
     const f = document.createElement("div");
     f.id = "lvSalir";
-    f.style.cssText = "position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center";
+    f.style.cssText = "position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.55);display:flex;touch-action:none;align-items:flex-end;justify-content:center";
     const boton = "display:block;width:100%;border:0;cursor:pointer;font-family:inherit;font-weight:700;";
     f.innerHTML = '<div role="dialog" aria-modal="true" style="width:100%;max-width:480px;background:#fff;border-radius:28px 28px 0 0;padding:12px 24px calc(16px + env(safe-area-inset-bottom));text-align:center">'
       + '<div style="width:40px;height:4px;border-radius:2px;background:#d1d5db;margin:0 auto 24px"></div>'
@@ -10763,7 +10763,7 @@ window.lvElegir = function (rId, p, q, linea, poner) {
       + '<button data-a="salir" style="' + boton + 'margin-top:4px;height:48px;background:none;color:#dc2626;font-size:14px">Salir y vaciar carrito</button></div>';
     f.onclick = function (ev) {
       const a = ev.target.getAttribute("data-a");
-      if (a === null && ev.target !== f) return;
+      if (a === null) return;
       f.remove();
       if (a === "salir") salir();
     };
@@ -10946,12 +10946,12 @@ function lvNombreCant(nom) {
     if (document.getElementById("lvAtras") || document.getElementById("lvSalir")) return;
     var f = document.createElement("div");
     f.id = "lvAtras";
-    f.style.cssText = "position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.55);display:flex;align-items:flex-end";
+    f.style.cssText = "position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.55);display:flex;touch-action:none;align-items:flex-end";
     var b = "display:block;width:100%;border:0;height:52px;border-radius:16px;font:700 16px inherit;";
     f.innerHTML = '<div style="width:100%;background:#fff;border-radius:28px 28px 0 0;padding:24px;text-align:center"><div style="font-size:20px;font-weight:700;color:#1f2937">¿Salir del carrito?</div><div style="font-size:14px;color:#6b7280;margin:8px 0 20px">Se eliminarán los productos que agregaste.</div><button data-a="seguir" style="' + b + 'background:#0028ff;color:#fff">Seguir en mi carrito</button><button data-a="salir" style="' + b + 'background:none;color:#dc2626">Salir y vaciar carrito</button></div>';
     f.onclick = function (ev) {
       var a = ev.target.getAttribute("data-a");
-      if (!a && ev.target !== f) return;
+      if (!a) return;
       f.remove();
       if (a === "salir") { guardarCarrito([]); actualizarBadgeCarrito(); cambiarTab(0); }
     };
