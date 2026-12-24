@@ -10993,3 +10993,32 @@ function lvNombreCant(nom) {
     aviso(Number(n.getAttribute("data-tab")));
   }, true);
 })();
+
+// LLV-BANCANT: cantidad minima en la etiqueta de precio del banner
+(function () {
+  function marcar() {
+    var wrap = document.querySelector(".hero-slider-wrap");
+    if (!wrap) return;
+    wrap.querySelectorAll("*").forEach(function (el) {
+      if (el.children.length) return;
+      var m = /^L\. (\d+)$/.exec(el.textContent.trim());
+      if (!m) return;
+      var lista = todosLosProductosCache.filter(function (p) {
+        return p.pNom && Math.round(precioVisible(p.pPrec, Number(p.rLat), Number(p.rLon))) === Number(m[1]);
+      }).sort(function (a, b) { return b.pNom.length - a.pNom.length; });
+      var caja = el.parentElement, p = null;
+      while (lista.length && caja && caja !== wrap && !p) {
+        var texto = caja.textContent;
+        p = lista.find(function (x) { return texto.indexOf(x.pNom) >= 0; });
+        caja = caja.parentElement;
+      }
+      if (!p) return;
+      var base = Number(p.pPrec), km = kmHaciaSync(Number(p.rLat), Number(p.rLon)), n = 1;
+      var aum = function () { return calcularTarifa(km, Math.round(base * n), 0).aumento; };
+      while (base < 80 && Math.ceil(km) >= cfgKmMinimo && n < 5 && aum() > 0.8 * base * n) n++;
+      if (n > 1) el.textContent = n + " " + lvNombreCant(p.pNom) + " · L. " + (Math.round(base * n) + aum());
+    });
+  }
+  new MutationObserver(marcar).observe(document.body, { childList: true, subtree: true, characterData: true });
+  marcar();
+})();
