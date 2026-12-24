@@ -9622,8 +9622,8 @@ window.llvBadge = function (e, v) {
       .then(function () { verificando = false; });
   }
 
-  setTimeout(revisar, 20000);
-  setInterval(revisar, 300000);
+  setTimeout(revisar, 4000);
+  setInterval(revisar, 30000);
   document.addEventListener("visibilitychange", function () {
     if (!document.hidden) setTimeout(revisar, 800);
   });
@@ -10199,8 +10199,7 @@ window.llvBadge = function (e, v) {
       let color = getComputedStyle(document.body).backgroundColor;
       if (color === "rgba(0, 0, 0, 0)") color = matchMedia("(prefers-color-scheme: dark)").matches ? "#111014" : "#ffffff";
       try { sessionStorage.setItem("lvMismaVisita", "1"); sessionStorage.setItem("lvZona", color); } catch (e) {}
-      if (window.lvVelo) window.lvVelo(color, true);
-      setTimeout(function () { location.reload(); }, 1500);
+      setTimeout(function () { try { cargarInicioPrincipal(); } catch (e) {} }, 300); /*LLV-NORECARGA*/
     }
     return r;
   };
