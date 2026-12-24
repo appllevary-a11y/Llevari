@@ -848,7 +848,7 @@ function llvGuiaAndroid() {
     L.forEach(li => {
       const c = mk(li, "local");
       c.tag = "🟢 ABIERTO AHORA"; c.titulo = li.rNom; c.n = li.n; c.subFmt = "{n} platillos • desde L. " + Math.round(li.minP);
-      c.emoji = "🏪"; c.cta = "Ver menú ➔"; c.grad = 1;
+      c.emoji = ""; c.cta = "Ver menú ➔"; c.grad = 1;
       c.score = 2.0 + Math.max(0, 2 - li.km * 0.5) + Math.min(1, li.n / 10);
       tmp.push(c);
     });
@@ -1108,7 +1108,7 @@ function llvGuiaAndroid() {
       body.appendChild(row);
     }
     s.appendChild(body);
-    if (hero && it.rLogo) { const ih = insignia(it.rLogo, "🏪", 40); ih.classList.add("cb-ins-h"); s.appendChild(ih); }
+    if (hero && it.rLogo) { const ih = insignia(it.rLogo, "", 40); ih.classList.add("cb-ins-h"); s.appendChild(ih); }
     escribir(tt, it.titulo || "", 220, gen);
     if (typeof it.precioVis === "number" && it.precioVis > 0) {
       const pr = el("div", "cb-price", "L. 0"); s.appendChild(pr);

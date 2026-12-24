@@ -2431,7 +2431,7 @@ function actualizarSeguimientoMapa(rLa, rLo, cLa, cLo, dLa, dLo, dN, sD, toC) {
   if (!mapTracking) return;
   const hasD = !!(sD && dLa && dLo);
   segCache = { rLa: rLa, rLo: rLo, cLa: cLa, cLo: cLo, dLa: dLa, dLo: dLo, sD: hasD, toC: !!toC };
-  if (rLa && rLo) { if (!segMarkerRest) segMarkerRest = marcadorSeg("🏪", "", rLo, rLa); else segMarkerRest.setLngLat([rLo, rLa]); }
+  if (rLa && rLo) { if (!segMarkerRest) segMarkerRest = marcadorSeg("", "", rLo, rLa); else segMarkerRest.setLngLat([rLo, rLa]); }
   if (cLa && cLo) { if (!segMarkerCli) segMarkerCli = marcadorSeg("🏠", "Tú", cLo, cLa); else segMarkerCli.setLngLat([cLo, cLa]); }
   if (hasD) {
     const nm = dN ? dN.trim().split(" ")[0].toUpperCase() : "REPARTIDOR";
@@ -3015,7 +3015,7 @@ function mostrarPlatoPro(rId, rNom, plato, desc, baseP, imgD, opStr, rLat, rLon)
 
   document.getElementById("modalDishTitle").textContent = plato;
   document.getElementById("modalDishDesc").textContent = desc || "";
-  document.getElementById("modalHeroRestChip").textContent = "🏪 " + rNom;
+  document.getElementById("modalHeroRestChip").textContent = "" + rNom;
   document.getElementById("txtDishQty").textContent = "1";
 
   const heroImg = document.getElementById("modalHeroImg");
@@ -3363,7 +3363,7 @@ filtrarResultados = async function (q) {
     return;
   }
   if (locs.length) {
-    cont.insertAdjacentHTML("beforeend", '<div class="v-sec">🏪 Locales</div><div class="grid-2" id="vResLocales"></div>');
+    cont.insertAdjacentHTML("beforeend", '<div class="v-sec">Locales</div><div class="grid-2" id="vResLocales"></div>');
     const grid = document.getElementById("vResLocales");
     locs.forEach(l => {
       const logoSrc = formatearImagen(l.logo);
@@ -3515,7 +3515,7 @@ function _bnArmar() {
     return {
       tipo: "plato", mom: x.coincide ? m.id : "",
       tag: x.coincide ? m.tag : tagsRot[(_bn.rot++) % tagsRot.length],
-      titulo: p.pNom, sub: _bnGancho(p.pNom), rest: "🏪 " + p.rNom,
+      titulo: p.pNom, sub: _bnGancho(p.pNom), rest: "" + p.rNom,
       precio: Math.round(precioVisible(p.pPrec, p.rLat, p.rLon)), envio: envioPara(p.rLat, p.rLon),
       img: p.pImg, datos: p, claves: [kP(p), kR(p)]
     };
@@ -3537,7 +3537,7 @@ function _bnArmar() {
     const l = pool[0];
     esp.push({
       tipo: barato ? "barato" : "local",
-      tag: barato ? "🚀 ENVÍO MÁS BAJO" : "🏪 DESCUBRE",
+      tag: barato ? "🚀 ENVÍO MÁS BAJO" : "DESCUBRE",
       titulo: l.rNom,
       sub: barato ? "Envío solo L. " + l.envio : l.n + (l.n === 1 ? " plato" : " platos") + " para elegir",
       rest: "", envio: l.envio, img: l.img, datos: l, claves: ["r|" + l.rId]
@@ -3550,7 +3550,7 @@ function _bnArmar() {
     if (!lista.some(it => it.tipo === "plato" && _bnN(it.titulo).trim() === _bnN(b.p.pNom).trim())) {
       esp.push({
         tipo: "plato", mom: "", tag: "💸 LO MÁS ECONÓMICO", titulo: b.p.pNom, sub: "Buen precio, mucho sabor",
-        rest: "🏪 " + b.p.rNom, precio: b.v, envio: envioPara(b.p.rLat, b.p.rLon), img: b.p.pImg, datos: b.p, claves: [kP(b.p), kR(b.p)]
+        rest: "" + b.p.rNom, precio: b.v, envio: envioPara(b.p.rLat, b.p.rLon), img: b.p.pImg, datos: b.p, claves: [kP(b.p), kR(b.p)]
       });
     }
   }
@@ -3580,7 +3580,7 @@ function _bnArmar() {
 function _bnEmoji(it) {
   const e = document.createElement("div");
   e.className = "bn-emoji";
-  e.textContent = it.tipo === "plato" ? "🍽️" : it.tipo === "hasta" ? "🏷️" : it.tipo === "barato" ? "🛵" : "🏪";
+  e.textContent = it.tipo === "plato" ? "🍽️" : it.tipo === "hasta" ? "🏷️" : it.tipo === "barato" ? "🛵" : "";
   return e;
 }
 
@@ -3842,7 +3842,7 @@ _bnArmar = function () {
 _bnEmoji = function (it) {
   const e = document.createElement("div");
   e.className = "bn-emoji";
-  e.textContent = it.tipo === "plato" ? (_bnIconos[it.tkn] || "🍽️") : it.tipo === "hasta" ? "🏷️" : it.tipo === "barato" ? "🛵" : "🏪";
+  e.textContent = it.tipo === "plato" ? (_bnIconos[it.tkn] || "🍽️") : it.tipo === "hasta" ? "🏷️" : it.tipo === "barato" ? "🛵" : "";
   return e;
 };
 
@@ -6168,7 +6168,7 @@ function llvGuiaAndroid() {
     L.forEach(li => {
       const c = mk(li, "local");
       c.tag = "🟢 ABIERTO AHORA"; c.titulo = li.rNom; c.n = li.n; c.subFmt = "{n} platillos • desde L. " + Math.round(li.minP);
-      c.emoji = "🏪"; c.cta = "Ver menú ➔"; c.grad = 1;
+      c.emoji = ""; c.cta = "Ver menú ➔"; c.grad = 1;
       c.score = 2.0 + Math.max(0, 2 - li.km * 0.5) + Math.min(1, li.n / 10);
       tmp.push(c);
     });
@@ -6428,7 +6428,7 @@ function llvGuiaAndroid() {
       body.appendChild(row);
     }
     s.appendChild(body);
-    if (hero && it.rLogo) { const ih = insignia(it.rLogo, "🏪", 40); ih.classList.add("cb-ins-h"); s.appendChild(ih); }
+    if (hero && it.rLogo) { const ih = insignia(it.rLogo, "", 40); ih.classList.add("cb-ins-h"); s.appendChild(ih); }
     escribir(tt, it.titulo || "", 220, gen);
     if (typeof it.precioVis === "number" && it.precioVis > 0) {
       const pr = el("div", "cb-price", "L. 0"); s.appendChild(pr);

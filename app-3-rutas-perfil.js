@@ -246,7 +246,7 @@ function actualizarSeguimientoMapa(rLa, rLo, cLa, cLo, dLa, dLo, dN, sD, toC) {
   if (!mapTracking) return;
   const hasD = !!(sD && dLa && dLo);
   segCache = { rLa: rLa, rLo: rLo, cLa: cLa, cLo: cLo, dLa: dLa, dLo: dLo, sD: hasD, toC: !!toC };
-  if (rLa && rLo) { if (!segMarkerRest) segMarkerRest = marcadorSeg("🏪", "", rLo, rLa); else segMarkerRest.setLngLat([rLo, rLa]); }
+  if (rLa && rLo) { if (!segMarkerRest) segMarkerRest = marcadorSeg("", "", rLo, rLa); else segMarkerRest.setLngLat([rLo, rLa]); }
   if (cLa && cLo) { if (!segMarkerCli) segMarkerCli = marcadorSeg("🏠", "Tú", cLo, cLa); else segMarkerCli.setLngLat([cLo, cLa]); }
   if (hasD) {
     const nm = dN ? dN.trim().split(" ")[0].toUpperCase() : "REPARTIDOR";
@@ -830,7 +830,7 @@ function mostrarPlatoPro(rId, rNom, plato, desc, baseP, imgD, opStr, rLat, rLon)
 
   document.getElementById("modalDishTitle").textContent = plato;
   document.getElementById("modalDishDesc").textContent = desc || "";
-  document.getElementById("modalHeroRestChip").textContent = "🏪 " + rNom;
+  document.getElementById("modalHeroRestChip").textContent = "" + rNom;
   document.getElementById("txtDishQty").textContent = "1";
 
   const heroImg = document.getElementById("modalHeroImg");

@@ -135,7 +135,7 @@ filtrarResultados = async function (q) {
     return;
   }
   if (locs.length) {
-    cont.insertAdjacentHTML("beforeend", '<div class="v-sec">🏪 Locales</div><div class="grid-2" id="vResLocales"></div>');
+    cont.insertAdjacentHTML("beforeend", '<div class="v-sec">Locales</div><div class="grid-2" id="vResLocales"></div>');
     const grid = document.getElementById("vResLocales");
     locs.forEach(l => {
       const logoSrc = formatearImagen(l.logo);
@@ -287,7 +287,7 @@ function _bnArmar() {
     return {
       tipo: "plato", mom: x.coincide ? m.id : "",
       tag: x.coincide ? m.tag : tagsRot[(_bn.rot++) % tagsRot.length],
-      titulo: p.pNom, sub: _bnGancho(p.pNom), rest: "🏪 " + p.rNom,
+      titulo: p.pNom, sub: _bnGancho(p.pNom), rest: "" + p.rNom,
       precio: Math.round(precioVisible(p.pPrec, p.rLat, p.rLon)), envio: envioPara(p.rLat, p.rLon),
       img: p.pImg, datos: p, claves: [kP(p), kR(p)]
     };
@@ -309,7 +309,7 @@ function _bnArmar() {
     const l = pool[0];
     esp.push({
       tipo: barato ? "barato" : "local",
-      tag: barato ? "🚀 ENVÍO MÁS BAJO" : "🏪 DESCUBRE",
+      tag: barato ? "🚀 ENVÍO MÁS BAJO" : "DESCUBRE",
       titulo: l.rNom,
       sub: barato ? "Envío solo L. " + l.envio : l.n + (l.n === 1 ? " plato" : " platos") + " para elegir",
       rest: "", envio: l.envio, img: l.img, datos: l, claves: ["r|" + l.rId]
@@ -322,7 +322,7 @@ function _bnArmar() {
     if (!lista.some(it => it.tipo === "plato" && _bnN(it.titulo).trim() === _bnN(b.p.pNom).trim())) {
       esp.push({
         tipo: "plato", mom: "", tag: "💸 LO MÁS ECONÓMICO", titulo: b.p.pNom, sub: "Buen precio, mucho sabor",
-        rest: "🏪 " + b.p.rNom, precio: b.v, envio: envioPara(b.p.rLat, b.p.rLon), img: b.p.pImg, datos: b.p, claves: [kP(b.p), kR(b.p)]
+        rest: "" + b.p.rNom, precio: b.v, envio: envioPara(b.p.rLat, b.p.rLon), img: b.p.pImg, datos: b.p, claves: [kP(b.p), kR(b.p)]
       });
     }
   }
@@ -352,7 +352,7 @@ function _bnArmar() {
 function _bnEmoji(it) {
   const e = document.createElement("div");
   e.className = "bn-emoji";
-  e.textContent = it.tipo === "plato" ? "🍽️" : it.tipo === "hasta" ? "🏷️" : it.tipo === "barato" ? "🛵" : "🏪";
+  e.textContent = it.tipo === "plato" ? "🍽️" : it.tipo === "hasta" ? "🏷️" : it.tipo === "barato" ? "🛵" : "";
   return e;
 }
 
@@ -614,7 +614,7 @@ _bnArmar = function () {
 _bnEmoji = function (it) {
   const e = document.createElement("div");
   e.className = "bn-emoji";
-  e.textContent = it.tipo === "plato" ? (_bnIconos[it.tkn] || "🍽️") : it.tipo === "hasta" ? "🏷️" : it.tipo === "barato" ? "🛵" : "🏪";
+  e.textContent = it.tipo === "plato" ? (_bnIconos[it.tkn] || "🍽️") : it.tipo === "hasta" ? "🏷️" : it.tipo === "barato" ? "🛵" : "";
   return e;
 };
 
