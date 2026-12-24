@@ -1,31 +1,36 @@
-/* LLV-VISTA-PLATO: vista previa en el detalle del producto */
+/* LLV-VISTA2: boton flotante sobre la foto */
 ;(function () {
-  const img = document.getElementById("modalHeroImg");
-  if (!img) return;
-  const caja = img.parentElement;
-  if (getComputedStyle(caja).position === "static") caja.style.position = "relative";
-  const b = document.createElement("button");
-  b.type = "button";
-  b.setAttribute("aria-label", "Ver imagen completa");
-  b.style.cssText = "position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.4);background:rgba(20,20,30,.5);display:none;align-items:center;justify-content:center;z-index:5;padding:0";
-  b.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>';
-  b.onclick = function (e) {
-    e.stopPropagation();
+  let b;
+  function ver(src) {
     const v = document.createElement("div");
-    v.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:2147483000;display:flex;align-items:center;justify-content:center";
-    const g = document.createElement("img");
-    g.src = img.src;
-    g.style.cssText = "max-width:100%;max-height:100%;object-fit:contain";
-    const x = document.createElement("span");
-    x.textContent = "✕";
-    x.style.cssText = "position:absolute;top:16px;right:20px;color:#fff;font-size:28px";
-    v.append(g, x);
+    v.style.cssText = "position:fixed;inset:0;" +
+      "z-index:2147483647;background:#000 center/contain no-repeat";
+    v.style.backgroundImage = 'url("' + src + '")';
     v.onclick = () => v.remove();
     document.body.appendChild(v);
-  };
-  caja.appendChild(b);
+  }
   setInterval(function () {
-    const src = img.getAttribute("src") || "";
-    b.style.display = src && !src.startsWith("data:image/svg") && !img.classList.contains("hidden") ? "flex" : "none";
+    const img = document.getElementById("modalHeroImg");
+    const m = document.getElementById("modalPlatoPro");
+    if (!b) {
+      b = document.createElement("div");
+      b.textContent = "⛶";
+      b.style.cssText = "position:fixed;width:42px;height:42px;" +
+        "border-radius:12px;background:rgba(20,20,30,.65);" +
+        "color:#fff;font-size:24px;line-height:42px;" +
+        "text-align:center;z-index:2147483000;display:none";
+      b.onclick = e => { e.stopPropagation(); ver(b.dataset.src); };
+      document.body.appendChild(b);
+    }
+    const src = img && img.src || "";
+    const r = img && img.getBoundingClientRect();
+    const ok = m && !m.classList.contains("hidden") && r &&
+      r.height > 60 && r.top > -20 &&
+      src && !src.startsWith("data:image/svg");
+    b.style.display = ok ? "block" : "none";
+    if (!ok) return;
+    b.dataset.src = src;
+    b.style.top = (r.top + 12) + "px";
+    b.style.left = (r.right - 54) + "px";
   }, 200);
 })();
