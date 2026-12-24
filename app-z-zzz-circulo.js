@@ -13,7 +13,7 @@
       poner(c, "opacity", "1");
       poner(c, "border", "2px solid " + (si ? "#0028ff" : "#8b95a7"));
       poner(c, "background", si ? "#0028ff" : "transparent");
-      poner(c, "box-shadow", si ? "inset 0 0 0 4px #fff" : "none");
+      poner(c, "box-shadow", "none");
     });
   }
   new MutationObserver(pintar).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
