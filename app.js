@@ -10359,6 +10359,21 @@ window.llvBadge = function (e, v) {
   if (cont) new MutationObserver(cabecera).observe(cont, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
 })();
 ;(function () {
+  const cont = document.getElementById("modalDishOptions");
+  if (!cont) return;
+  function limpiar() {
+    cont.querySelectorAll(".option-group-card").forEach(function (g) {
+      const filas = Array.from(g.querySelectorAll(".option-row"));
+      const no = filas.find(function (r) { return (r.getAttribute("data-nom") || "").toLowerCase() === "no gracias"; });
+      const gratis = filas.find(function (r) { return r !== no && !r.querySelector(".opt-price"); });
+      if (!no || !gratis) return;
+      no.remove();
+      if (!g.querySelector(".option-row.sel")) gratis.click();
+    });
+  }
+  new MutationObserver(limpiar).observe(cont, { childList: true, subtree: true });
+})();
+;(function () {
   const s = document.createElement("style");
   s.textContent = `
 .lv-nota{background:#fff!important;border:2px solid #0028ff!important;border-radius:20px!important;box-shadow:0 8px 24px rgba(0,40,255,.12)!important;padding:18px 16px!important}
