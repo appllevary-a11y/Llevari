@@ -11309,10 +11309,10 @@ function llvIcono(nombre) {
         const unit = Number(d.precio), n = minimo(p, unit);
         const nuevo = n > 1 ? n + " " + llvPalabra(d.nombre) + " · L. " + Math.round(precioVisible(unit * n, p.rLat, p.rLon)) : k.llvOriginal;
         if (precio.textContent !== nuevo) precio.textContent = nuevo;
-      } catch (e) { console.warn("minimo mp", e); } finally { k.classList.add("llv-listo"); }
+      } catch (e) { console.warn("minimo mp", e); }
     });
   }
-  setInterval(revisar, 200);
+  setInterval(revisar, 1000);
 })();
 
 /* LLV-PALABRA: nombre de la cantidad segun el producto */
