@@ -4764,6 +4764,7 @@ if (window.MutationObserver) {
 
   window.addEventListener("popstate", e => {
     histDepth = (e.state && e.state.llv) || 0;
+    if (window.llvAtrasCarrito && window.llvAtrasCarrito()) return;
     if (esperando) { esperando = false; return; }
     const L = capas();
     if (L.length) cerrarCapa(L[L.length - 1]);
@@ -10939,36 +10940,24 @@ function lvNombreCant(nom) {
   return "unidades";
 }
 
-// LLV-ATRASCARRO: en el carrito, atras nunca sale; solo muestra el aviso
-(function () {
-  var volviendo = 0;
-  function aviso() {
-    if (document.getElementById("lvAtras") || document.getElementById("lvSalir")) return;
-    var f = document.createElement("div");
-    f.id = "lvAtras";
-    f.style.cssText = "position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.55);display:flex;touch-action:none;align-items:flex-end";
-    var b = "display:block;width:100%;border:0;height:52px;border-radius:16px;font:700 16px inherit;";
-    f.innerHTML = '<div style="width:100%;background:#fff;border-radius:28px 28px 0 0;padding:24px;text-align:center"><div style="font-size:20px;font-weight:700;color:#1f2937">¿Salir del carrito?</div><div style="font-size:14px;color:#6b7280;margin:8px 0 20px">Se eliminarán los productos que agregaste.</div><button data-a="seguir" style="' + b + 'background:#0028ff;color:#fff">Seguir en mi carrito</button><button data-a="salir" style="' + b + 'background:none;color:#dc2626">Salir y vaciar carrito</button></div>';
-    f.onclick = function (ev) {
-      var a = ev.target.getAttribute("data-a");
-      if (!a) return;
-      f.remove();
-      if (a === "salir") { guardarCarrito([]); actualizarBadgeCarrito(); cambiarTab(0); }
-    };
-    document.body.appendChild(f); var t = setInterval(function () { if (!f.isConnected) { clearInterval(t); return; } var c = document.getElementById("contCarrito"); if (!c.getClientRects().length) cambiarTab(1); }, 100); /* LLV-FIJO */
-  }
-  window.addEventListener("popstate", function (e) {
-    if (Date.now() - volviendo < 800) { volviendo = 0; e.stopImmediatePropagation(); return; }
-    var abierto = document.getElementById("lvAtras") || document.getElementById("lvSalir");
-    var cont = document.getElementById("contCarrito");
-    if (!abierto) {
-      if (!cont || !cont.getClientRects().length || !leerCarrito().length) return;
-      var capas = window.LLVNav ? window.LLVNav.capas() : [];
-      if (capas.some(function (c) { return !/^(tab|vista\d+)$/.test(c); })) return;
-    }
-    e.stopImmediatePropagation();
-    volviendo = Date.now();
-    history.go(1);
-    aviso();
-  }, true);
-})();
+// LLV-ATRASCARRO: la funcion de atras pregunta aqui antes de mover pantallas
+window.llvAtrasCarrito = function () {
+  if (document.getElementById("lvAtras") || document.getElementById("lvSalir")) return true;
+  var cont = document.getElementById("contCarrito");
+  if (!cont || !cont.getClientRects().length || !leerCarrito().length) return false;
+  var capas = window.LLVNav ? window.LLVNav.capas() : [];
+  if (capas.some(function (c) { return !/^(tab|vista\d+)$/.test(c); })) return false;
+  var f = document.createElement("div");
+  f.id = "lvAtras";
+  f.style.cssText = "position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.55);display:flex;align-items:flex-end";
+  var b = "display:block;width:100%;border:0;height:52px;border-radius:16px;font:700 16px inherit;";
+  f.innerHTML = '<div style="width:100%;background:#fff;border-radius:28px 28px 0 0;padding:24px;text-align:center"><div style="font-size:20px;font-weight:700;color:#1f2937">¿Salir del carrito?</div><div style="font-size:14px;color:#6b7280;margin:8px 0 20px">Se eliminarán los productos que agregaste.</div><button data-a="seguir" style="' + b + 'background:#0028ff;color:#fff">Seguir en mi carrito</button><button data-a="salir" style="' + b + 'background:none;color:#dc2626">Salir y vaciar carrito</button></div>';
+  f.onclick = function (ev) {
+    var a = ev.target.getAttribute("data-a");
+    if (!a && ev.target !== f) return;
+    f.remove();
+    if (a === "salir") { guardarCarrito([]); actualizarBadgeCarrito(); cambiarTab(0); }
+  };
+  document.body.appendChild(f);
+  return true;
+};
