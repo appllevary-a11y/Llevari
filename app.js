@@ -8207,7 +8207,7 @@ function llvConCarga(fn) {
     var antojo = hora < 11 ? /desayun|baleada|caf[eé]|huevo|pancake|waffle|pan /i : hora < 16 ? /almuerzo|pollo|carne|arroz|plato|combo/i : /pizza|hamburg|alita|taco|burrito|cena|combo/i;
     var orden = todos.filter(function (p) { return !p.pComp && !p.rCerrado; }).map(function (p, i) {
       var n = limpio(p.pNom || p.pNombre || p.nombre);
-      var pts = (h.pla[n] ? 100 : 0) + Math.min(h.loc[p.rId] || 0, 3) * 20 + (antojo.test(n) ? 30 : 0) + (p.pImg ? 15 : 0) + ((i * 7 + dia * 13) % 10);
+      var pts = (h.pla[n] ? 100 : 0) + Math.min(h.loc[p.rId] || 0, 3) * 20 + (antojo.test(n) ? 30 : 0) + (p.pImg ? 15 : 0) + llvAzar(p);
       return { p: p, pts: pts };
     }).sort(function (a, b) { return b.pts - a.pts; });
     var porLocal = {};
@@ -8228,9 +8228,9 @@ function llvConCarga(fn) {
         var r = d.data(), est = (window.LLV_ESTADO || {})[d.id];
         if (r.ciudad && r.ciudad.toLowerCase() !== miCiudad.toLowerCase()) return;
         if ((r.estado || "").toUpperCase() === "CERRADO" || (est && est.cerrado)) return;
-        db.collection("restaurantes").doc(d.id).collection("productos").limit(8).get().then(function (ps) {
+        db.collection("restaurantes").doc(d.id).collection("productos").get().then(function (ps) {
           var n = 0;
-          ps.forEach(function (pd) {
+          ps.docs.slice().sort(function () { return Math.random() - 0.5; }).forEach(function (pd) {
             var x = pd.data();
             if (n >= 3 || !x.nombre || !(x.precio > 0) || x.complemento === true) return;
             n++;
@@ -11323,3 +11323,5 @@ function llvPalabra(nombre) {
   if (/\b(bebidas?|refrescos?|jugos?|sodas?|coca|pepsi|agua|caf[eé]|licuados?|horchata|chai|smoothie|frapp?[eé])(\s|$)/.test(n)) return "bebidas";
   return "unid.";
 }
+
+function llvAzar(p) { var m = window.llvMezcla || (window.llvMezcla = {}), k = p.rId + '|' + p.pNom; return k in m ? m[k] : (m[k] = Math.random() * 150); }
