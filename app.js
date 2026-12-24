@@ -10921,9 +10921,20 @@ window.lvElegir = function (rId, p, q, linea, poner) {
       var km = kmHaciaSync(d.la, d.lo), n = 1;
       var aum = function () { return calcularTarifa(km, Math.round(d.p * n), 0).aumento; };
       while (d.p < 80 && Math.ceil(km) >= cfgKmMinimo && n < 5 && aum() > 0.8 * d.p * n) n++;
-      if (n > 1) el.textContent = n + " unidades · L. " + (Math.round(d.p * n) + aum());
+      if (n > 1) el.textContent = n + " " + lvNombreCant((el.closest(".product-row-card").querySelector("h4") || {}).textContent) + " · L. " + (Math.round(d.p * n) + aum());
     });
   }
   new MutationObserver(marcar).observe(document.body, { childList: true, subtree: true });
   marcar();
 })();
+
+// LLV-PAL: palabra segun el producto
+function lvNombreCant(nom) {
+  var s = String(nom || "").toLowerCase().trim().replace(/é/g, "e").replace(/á/g, "a") + " ", p = " " + s;
+  if (p.indexOf(" combo") >= 0) return "combos";
+  if (p.indexOf(" pack") >= 0 || p.indexOf(" paquete") >= 0) return "packs";
+  if (p.indexOf(" orden") >= 0) return "órdenes";
+  var r = [["cafe","cafés"],["capuchino","capuchinos"],["cappuccino","capuchinos"],["latte","lattes"],["frappe","frappés"],["dona","donas"],["taco","tacos"],["baleada","baleadas"],["pupusa","pupusas"],["hamburguesa","hamburguesas"],["burrito","burritos"],["pizza","pizzas"],["batido","batidos"],["licuado","licuados"],["jugo","jugos"],["refresco","bebidas"],["bebida","bebidas"],["bubble tea","bebidas"],["te ","bebidas"]];
+  for (var i = 0; i < r.length; i++) if (s.indexOf(r[i][0]) === 0) return r[i][1];
+  return "unidades";
+}
