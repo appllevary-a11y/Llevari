@@ -10778,32 +10778,25 @@ window.lvElegir = function (rId, p, q, linea, poner) {
   new MutationObserver(revisar).observe(document.body, { childList: true, subtree: true });
 })();
 ;(function () {
-  function poner(e, k, v) { e.style.setProperty(k, v, "important"); }
-  function pintar() {
-    document.querySelectorAll("#modalDishOptions .opt-radio, button[data-r]").forEach(function (c) {
-      const fila = c.closest(".option-row");
-      const si = fila ? fila.classList.contains("sel") : /0, ?40, ?255/.test(c.style.background + c.style.borderColor);
-      poner(c, "box-sizing", "border-box");
-      poner(c, "width", "22px");
-      poner(c, "height", "22px");
-      poner(c, "min-width", "22px");
-      poner(c, "padding", "0");
-      poner(c, "border-radius", "50%");
-      poner(c, "opacity", "1");
-      poner(c, "border", "2px solid " + (si ? "#0028ff" : "#8b95a7"));
-      poner(c, "background", si ? "#0028ff" : "transparent");
-      poner(c, "box-shadow", "none");
+  function css(e, reglas) {
+    Object.keys(reglas).forEach(function (k) { e.style.setProperty(k, reglas[k], "important"); });
+  }
+  function dibujar() {
+    document.querySelectorAll("#modalDishOptions .option-row").forEach(function (r) {
+      r.querySelectorAll(".opt-radio").forEach(function (viejo) { viejo.remove(); });
+      let p = r.querySelector("[data-lvradio]");
+      if (!p) {
+        p = document.createElement("span");
+        p.dataset.lvradio = "1";
+        p.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="10"/></svg>';
+        r.appendChild(p);
+      }
+      const si = r.classList.contains("sel");
+      css(p, { order: "3", flex: "0 0 24px", width: "24px", height: "24px", "margin-left": "auto", "line-height": "0" });
+      if (r.querySelector("[data-lvp]")) css(p, { display: "none" }); else css(p, { display: "block" });
+      css(p.querySelector("circle"), { fill: si ? "#0028ff" : "none", stroke: si ? "#0028ff" : "#8b95a7", "stroke-width": "2px" });
     });
   }
-  new MutationObserver(pintar).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
-  pintar();
-})();
-;(function () {
-  const s = document.createElement("style");
-  const f = "#modalDishOptions .option-group-card:not(.lv-multi) .option-row";
-  s.textContent = "#modalDishOptions .option-row .opt-radio{display:none!important}"
-    + f + "::after{content:''!important;display:block!important;order:3;position:static!important;flex:0 0 22px!important;width:22px!important;height:22px!important;box-sizing:border-box!important;margin:0 0 0 auto!important;padding:0!important;border:2px solid #8b95a7!important;border-radius:50%!important;background:transparent!important;box-shadow:none!important;transform:none!important;opacity:1!important}"
-    + f + ".sel::after{border-color:#0028ff!important;background:#0028ff!important}"
-    + "button[data-r]{flex:0 0 22px!important;width:22px!important;height:22px!important;min-height:0!important;padding:0!important;box-shadow:none!important}";
-  document.head.appendChild(s);
+  new MutationObserver(dibujar).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+  dibujar();
 })();
