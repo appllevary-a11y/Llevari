@@ -626,7 +626,7 @@ async function cargarInicioPrincipal() {
       (window.llvElegir || Array.from)(todosLosProductosCache).forEach(p => {
         const k = document.createElement("div"); k.className = "llv-mp-card";
         k.innerHTML = '<div class="llv-mp-img">' + (p.pImg ? '<img src="' + p.pImg + '" class="img-fill" loading="lazy" decoding="async" />' : '<svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#9AA3B2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6a2 2 0 0 0 2 2h3zM21 15v7"/></svg>') + '</div><b>' + esc(p.pNom) + '</b><small>' + esc((p.rNom || "").toUpperCase()) + '</small><div class="llv-mp-pie"><strong>L. ' + Math.round(precioVisible(p.pPrec, p.rLat, p.rLon)) + '</strong><span class="llv-mp-mas">+</span></div>';
-        k.onclick = () => llvAbrirPlato(p, k);
+        k.llvP = p; k.onclick = () => llvAbrirPlato(p, k);
         row.appendChild(k); });
     }, 700); }
 
@@ -11271,4 +11271,46 @@ function llvIcono(nombre) {
     if (c) c.classList.add("llv-cargando");
     return Promise.resolve(original()).finally(function () { if (c) c.classList.remove("llv-cargando"); });
   };
+})();
+
+/* LLV-MINIMO-MP: minimos en "Lo mas pedido" */
+;(function () {
+  const menus = {};
+  function menu(rId) {
+    if (!menus[rId]) {
+      menus[rId] = db.collection("restaurantes").doc(rId).collection("productos").get();
+      menus[rId].catch(function () { delete menus[rId]; });
+    }
+    return menus[rId];
+  }
+  function minimo(p, unit) {
+    const km = kmHaciaSync(p.rLat, p.rLon);
+    const kmMin = typeof cfgKmMinimo === "undefined" ? 5 : cfgKmMinimo;
+    if (!(unit > 0) || unit >= 80 || !(Math.ceil(km) >= kmMin)) return 1;
+    const otros = leerCarrito().filter(i => i.rId === p.rId)
+      .reduce((a, i) => a + i.precio - (parseFloat(i.raw.split("||")[9]) || 0), 0);
+    let n = 1;
+    while (n < 5 && calcularTarifa(km, Math.round(otros + unit * n), 0).aumento > 0.8 * (otros + unit * n)) n++;
+    return n;
+  }
+  function revisar() {
+    document.querySelectorAll(".llv-mp-card").forEach(async function (k) {
+      const p = k.llvP;
+      if (!p) return;
+      try {
+        const hojas = Array.from(k.querySelectorAll("*")).filter(x => !x.children.length);
+        const precio = k.llvPrecio || hojas.find(x => /^L\.\s*\d/.test(x.textContent.trim()));
+        if (!precio) return;
+        if (!k.llvPrecio) { k.llvPrecio = precio; k.llvOriginal = precio.textContent; }
+        const textos = hojas.map(x => x.textContent.trim());
+        let d = null;
+        (await menu(p.rId)).forEach(doc => { const x = doc.data(); if (!d && textos.includes(String(x.nombre || "").trim())) d = x; });
+        if (!d) return;
+        const unit = Number(d.precio), n = minimo(p, unit);
+        const nuevo = n > 1 ? n + " unid. · L. " + Math.round(unit * n) : k.llvOriginal;
+        if (precio.textContent !== nuevo) precio.textContent = nuevo;
+      } catch (e) { console.warn("minimo mp", e); }
+    });
+  }
+  setInterval(revisar, 1000);
 })();
