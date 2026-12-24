@@ -4766,9 +4766,11 @@ if (window.MutationObserver) {
     histDepth = (e.state && e.state.llv) || 0;
     if (window.llvAtrasCarrito && window.llvAtrasCarrito()) return;
     if (esperando) { esperando = false; return; }
+    const mp = document.getElementById("modalPlatoPro");
+    if (mp && !mp.classList.contains("hidden")) { mp.classList.add("hidden"); return; }
     const L = capas();
     if (L.length) cerrarCapa(L[L.length - 1]);
-    else if (histDepth > 0) { esperando = true; history.go(-histDepth); }
+    else llvSalirApp(histDepth);
     agendar();
   });
 
@@ -11528,3 +11530,24 @@ llvMenu = function (rId) {
     b.style.left = (r.right - 54) + "px";
   }, 200);
 })();
+
+/* LLV-SALIR-APP */
+function llvSalirApp(d) {
+  const tab = document.querySelector(".nav-item[data-tab].active");
+  if (tab && tab.getAttribute("data-tab") !== "0") { cambiarTab(0); return; }
+  if (document.getElementById("llvSalirApp")) { history.go(-(d + 1)); return; }
+  const f = document.createElement("div");
+  f.id = "llvSalirApp";
+  f.style.cssText = "position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center";
+  const bt = "display:block;width:100%;height:48px;border:0;border-radius:14px;font-weight:700;font-size:15px;margin-top:10px;";
+  f.innerHTML = '<div style="width:78%;max-width:340px;background:#fff;color:#1f2937;border-radius:24px;padding:22px;text-align:center"><b style="font-size:19px">¿Quieres salir?</b>' +
+    '<button data-a="no" style="' + bt + 'background:#0028ff;color:#fff">Quedarme</button>' +
+    '<button data-a="si" style="' + bt + 'background:none;color:#dc2626">Sí, salir</button></div>';
+  f.onclick = e => {
+    const a = e.target.getAttribute("data-a");
+    if (!a && e.target !== f) return;
+    f.remove();
+    if (a === "si") history.go(-(((history.state && history.state.llv) || 0) + 1));
+  };
+  document.body.appendChild(f);
+}
