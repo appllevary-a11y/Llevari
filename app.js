@@ -4160,7 +4160,7 @@ llvEnvolver("abrirMenuRestaurante", "Abriendo el menú");
 
 // Pantalla de inicio: loader hasta que Firebase confirme la sesión
 (function () {
-  const t = llvShow("Iniciando LLEVARI", { delay: 0, max: 12000 });
+  const t = llvShow("Iniciando LLEVARI", { delay: 600000, max: 12000 });
   try { auth.onAuthStateChanged(() => llvHide(t)); } catch (e) { llvHide(t); }
 })();
 
@@ -10394,20 +10394,6 @@ window.lvElegir = function (rId, p, q, linea, poner) {
   pintar();
   return true;
 };
-;(function () {
-  const frase = "Preparando todo para ti";
-  function ocultar() {
-    Array.from(document.body.children).forEach(function (hijo) {
-      if (hijo.tagName === "SCRIPT" || hijo.textContent.indexOf(frase) < 0) return;
-      const vieja = [hijo].concat(Array.from(hijo.querySelectorAll("div"))).find(function (el) {
-        return el.textContent.indexOf(frase) >= 0 && getComputedStyle(el).position === "fixed";
-      });
-      if (vieja) vieja.style.setProperty("display", "none", "important");
-    });
-  }
-  new MutationObserver(ocultar).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["style", "class"] });
-  ocultar();
-})();
 ;(function () {
   document.addEventListener("click", function (e) {
     const b = e.target.closest && e.target.closest("button.no, button.x");

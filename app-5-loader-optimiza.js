@@ -140,7 +140,7 @@ llvEnvolver("abrirMenuRestaurante", "Abriendo el menú");
 
 // Pantalla de inicio: loader hasta que Firebase confirme la sesión
 (function () {
-  const t = llvShow("Iniciando LLEVARI", { delay: 0, max: 12000 });
+  const t = llvShow("Iniciando LLEVARI", { delay: 600000, max: 12000 });
   try { auth.onAuthStateChanged(() => llvHide(t)); } catch (e) { llvHide(t); }
 })();
 
