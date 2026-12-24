@@ -11109,7 +11109,7 @@ function lvNombreCant(nom) {
   }
   var css = document.createElement("style");
   css.textContent = "#llvFiltrosMenu{display:none!important}#listMenuPlatos{display:flex;flex-direction:column}"
-    + "#llvCats{display:flex;gap:10px;overflow-x:auto;padding:10px 2px}#llvCats button,#llvHoja button{flex:0 0 auto;border:1px solid #e2e8f0;background:#fff;color:#1f2937;border-radius:22px;padding:11px 16px;font-weight:700;font-size:13px}"
+    + "#llvCats{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:10px 2px}#llvCats button,#llvHoja button{flex:0 0 auto;border:1px solid #e2e8f0;background:#fff;color:#1f2937;border-radius:22px;padding:11px 16px;font-weight:700;font-size:13px}"
     + "#llvCats button.menu{background:#ebecee;border-color:#ebecee}#llvCats button.on{background:#0028ff;border-color:#0028ff;color:#fff}"
     + "#llvInfo{font-size:12px;font-weight:700;color:#6b7280;padding:6px 6px 2px}.llv-tit{font-size:18px;font-weight:800;margin:16px 6px 8px}"
     + ".llv-col{display:flex;flex-direction:column;align-items:center;gap:8px;flex:0 0 auto}"
@@ -11171,7 +11171,7 @@ function lvNombreCant(nom) {
         var col = document.createElement("div"); col.className = "llv-col";
         img.parentNode.insertBefore(col, img);
         col.appendChild(img); col.appendChild(b);
-        b.textContent = "+ Agregar";
+        b.textContent = "+ Agregar"; b.style.cssText = "position:static!important;display:block!important;width:100%!important;min-width:0!important;height:36px!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:18px!important;background:#e6eaff!important;color:#001fc4!important;font-size:13px!important;font-weight:700!important;line-height:36px!important;white-space:nowrap!important;box-shadow:none!important;transform:none!important"; /*LLV-BTNAG*/
       }
     });
     cats.forEach(function (c, ci) {
