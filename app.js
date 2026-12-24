@@ -11307,10 +11307,19 @@ function llvIcono(nombre) {
         (await menu(p.rId)).forEach(doc => { const x = doc.data(); if (!d && textos.includes(String(x.nombre || "").trim())) d = x; });
         if (!d) return;
         const unit = Number(d.precio), n = minimo(p, unit);
-        const nuevo = n > 1 ? n + " unid. · L. " + Math.round(unit * n) : k.llvOriginal;
+        const nuevo = n > 1 ? n + " " + llvPalabra(d.nombre) + " · L. " + Math.round(unit * n) : k.llvOriginal;
         if (precio.textContent !== nuevo) precio.textContent = nuevo;
       } catch (e) { console.warn("minimo mp", e); }
     });
   }
   setInterval(revisar, 1000);
 })();
+
+/* LLV-PALABRA: nombre de la cantidad segun el producto */
+function llvPalabra(nombre) {
+  const n = String(nombre || "").toLowerCase();
+  if (/\bcombos?\b/.test(n)) return "combos";
+  if (/\b(pack|paquete)s?\b/.test(n)) return "packs";
+  if (/\b(bebidas?|refrescos?|jugos?|sodas?|coca|pepsi|agua|caf[eé]|licuados?|horchata|chai|smoothie|frapp?[eé])(\s|$)/.test(n)) return "bebidas";
+  return "unid.";
+}
