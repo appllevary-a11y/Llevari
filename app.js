@@ -10940,8 +10940,18 @@ function lvNombreCant(nom) {
   return "unidades";
 }
 
-// LLV-ATRASCARRO: un solo aviso centrado para atras, Inicio y Pedidos
+// LLV-ATRASCARRO: aviso de carrito para atras, Inicio y Pedidos
 (function () {
+  var st = document.createElement("style");
+  st.textContent = "#lvAtras{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:28px;background:rgba(0,0,0,.72)!important;touch-action:none;user-select:none}" +
+    "#lvAtras,#lvAtras *{-webkit-tap-highlight-color:transparent;box-sizing:border-box}" +
+    "#lvAtras .caja{width:100%;max-width:340px;padding:28px 22px 14px;border-radius:28px;text-align:center;background:#1c1c24!important;border:1px solid #2e2e3a;box-shadow:0 24px 60px rgba(0,0,0,.6)}" +
+    "#lvAtras .ico{width:68px;height:68px;margin:0 auto 18px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(0,40,255,.18)!important}" +
+    "#lvAtras h3{margin:0 0 8px;font-size:21px;color:#fff!important}" +
+    "#lvAtras p{margin:0 0 24px;font-size:14px;line-height:1.5;color:#a7abb8!important}" +
+    "#lvAtras button{display:block;width:100%;height:52px;border:0;border-radius:16px;font:700 16px inherit;background:transparent!important;color:#ff6b6b!important}" +
+    "#lvAtras button[data-a=seguir]{background:#0028ff!important;color:#fff!important;margin-bottom:6px}";
+  document.head.appendChild(st);
   function hayCarrito() {
     var c = document.getElementById("contCarrito");
     return !!c && c.getClientRects().length > 0 && leerCarrito().length > 0;
@@ -10950,17 +10960,23 @@ function lvNombreCant(nom) {
     if (document.getElementById("lvAtras")) return;
     var f = document.createElement("div");
     f.id = "lvAtras";
-    f.style.cssText = "position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.7);display:flex;touch-action:none;align-items:center;justify-content:center;padding:24px";
-    var b = "display:block;width:100%;border:0;height:52px;border-radius:16px;font:700 16px inherit;";
-    f.innerHTML = '<div style="width:100%;max-width:360px;background:#fff;border-radius:24px;padding:24px;text-align:center"><div style="font-size:20px;font-weight:700;color:#1f2937">¿Salir del carrito?</div><div style="font-size:14px;color:#6b7280;margin:8px 0 20px">Se eliminarán los productos que agregaste.</div><button data-a="seguir" style="' + b + 'background:#0028ff;color:#fff">Seguir en mi carrito</button><button data-a="salir" style="' + b + 'background:none;color:#dc2626">Salir y vaciar carrito</button></div>';
-    f.onclick = function (ev) {
-      var a = ev.target.getAttribute("data-a");
-      if (!a) return;
+    f.innerHTML = '<div class="caja" role="dialog"><div class="ico"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#6b85ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11h10.2l2.4-8H6M9 19.5h.01M17 19.5h.01"/></svg></div><h3>¿Salir del carrito?</h3><p>Si sales, se eliminarán los productos que agregaste.</p><button data-a="seguir">Seguir en mi carrito</button><button data-a="salir">Salir y vaciar carrito</button></div>';
+    f.addEventListener("click", function (ev) {
+      var b = ev.target.closest("button");
+      if (!b) return;
       f.remove();
-      if (a === "salir") { guardarCarrito([]); actualizarBadgeCarrito(); cambiarTab(destino); }
-    };
+      if (b.getAttribute("data-a") === "salir") { guardarCarrito([]); actualizarBadgeCarrito(); cambiarTab(destino); }
+    });
     document.body.appendChild(f);
   }
+  ["pointerdown", "pointerup", "mousedown", "mouseup", "touchstart", "touchend", "click", "contextmenu"].forEach(function (tipo) {
+    window.addEventListener(tipo, function (e) {
+      var t = e.target;
+      if (!t || !t.closest || !t.closest("#lvAtras") || t.closest("button")) return;
+      e.stopImmediatePropagation();
+      if (e.cancelable) e.preventDefault();
+    }, { capture: true, passive: false });
+  });
   window.llvAtrasCarrito = function () {
     if (document.getElementById("lvAtras")) return true;
     if (!hayCarrito()) return false;
