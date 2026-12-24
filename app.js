@@ -10903,3 +10903,27 @@ window.lvElegir = function (rId, p, q, linea, poner) {
   dibujar();
 })();
 
+
+// LLV-CANT: cantidad minima en la fila del menu, igual que la app
+(function () {
+  var base = precioVisible, datos = {};
+  precioVisible = function (p, la, lo) {
+    var v = base.apply(this, arguments);
+    datos[Number(v).toFixed(2)] = { p: Number(p), la: la, lo: lo };
+    return v;
+  };
+  function marcar() {
+    document.querySelectorAll(".product-row-card .product-price").forEach(function (el) {
+      if (el.dataset.cant) return;
+      var m = /^L\. (\d+\.\d\d)$/.exec(el.textContent.trim()), d = m && datos[m[1]];
+      if (!d) return;
+      el.dataset.cant = "1";
+      var km = kmHaciaSync(d.la, d.lo), n = 1;
+      var aum = function () { return calcularTarifa(km, Math.round(d.p * n), 0).aumento; };
+      while (d.p < 80 && Math.ceil(km) >= cfgKmMinimo && n < 5 && aum() > 0.8 * d.p * n) n++;
+      if (n > 1) el.textContent = n + " unidades · L. " + (Math.round(d.p * n) + aum());
+    });
+  }
+  new MutationObserver(marcar).observe(document.body, { childList: true, subtree: true });
+  marcar();
+})();
