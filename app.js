@@ -11304,7 +11304,7 @@ function llvIcono(nombre) {
         if (!k.llvPrecio) { k.llvPrecio = precio; k.llvOriginal = precio.textContent; }
         const textos = hojas.map(x => x.textContent.trim());
         let d = null;
-        (await menu(p.rId)).forEach(doc => { const x = doc.data(); if (!d && textos.includes(String(x.nombre || "").trim())) d = x; });
+        (await llvMenu(p.rId)).forEach(doc => { const x = doc.data(); if (!d && textos.includes(String(x.nombre || "").trim())) d = x; });
         if (!d) return;
         const unit = Number(d.precio), n = minimo(p, unit);
         const nuevo = n > 1 ? n + " " + llvPalabra(d.nombre) + " · L. " + Math.round(precioVisible(unit * n, p.rLat, p.rLon)) : k.llvOriginal;
@@ -11412,3 +11412,24 @@ function llvMenu(rId) {
   }, true);
   log("diagnostico activo");
 })();
+
+/* LLV-MENU2: no guardar pedidos colgados */
+llvMenu = function (rId) {
+  const ok = window.llvBuenos || (window.llvBuenos = {});
+  const pend = window.llvPend || (window.llvPend = {});
+  const g = ok[rId];
+  if (g && Date.now() - g.t < 300000) return Promise.resolve(g.s);
+  if (!pend[rId]) {
+    const q = db.collection("restaurantes").doc(rId).collection("productos").get().then(s => {
+      if (s.empty) throw new Error("no cargó el menú, intenta otra vez");
+      ok[rId] = { s: s, t: Date.now() };
+      return s;
+    });
+    pend[rId] = q;
+    const soltar = () => { if (pend[rId] === q) delete pend[rId]; };
+    q.then(soltar, soltar);
+    setTimeout(soltar, 8000);
+  }
+  if (g) return Promise.resolve(g.s);
+  return Promise.race([pend[rId], new Promise((_, no) => setTimeout(() => no(new Error("la conexión está lenta, intenta otra vez")), 8000))]);
+};

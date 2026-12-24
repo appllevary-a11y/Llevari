@@ -29,7 +29,7 @@
         if (!k.llvPrecio) { k.llvPrecio = precio; k.llvOriginal = precio.textContent; }
         const textos = hojas.map(x => x.textContent.trim());
         let d = null;
-        (await menu(p.rId)).forEach(doc => { const x = doc.data(); if (!d && textos.includes(String(x.nombre || "").trim())) d = x; });
+        (await llvMenu(p.rId)).forEach(doc => { const x = doc.data(); if (!d && textos.includes(String(x.nombre || "").trim())) d = x; });
         if (!d) return;
         const unit = Number(d.precio), n = minimo(p, unit);
         const nuevo = n > 1 ? n + " " + llvPalabra(d.nombre) + " · L. " + Math.round(precioVisible(unit * n, p.rLat, p.rLon)) : k.llvOriginal;
