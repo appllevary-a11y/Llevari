@@ -10213,102 +10213,93 @@ window.llvBadge = function (e, v) {
   requestAnimationFrame(paso);
 })();
 ;(function () {
-  const s = document.createElement("style");
-  const c = "#modalDishOptions .option-group-card.lv-multi ";
-  s.textContent = c + "[data-lvh]," + c + ".opt-radio{display:none!important}"
-    + c + ".option-row{display:flex!important;align-items:center!important;gap:10px!important;padding:10px 0!important;min-height:58px!important}"
-    + c + ".option-row[data-lvno]{display:none!important}"
-    + c + ".opt-name{order:1!important;flex:1!important;text-align:left!important;margin:0!important}"
-    + c + ".opt-price{order:2!important;margin:0!important;white-space:nowrap}"
-    + c + "[data-lvp]{order:3!important;margin:0!important;gap:2px!important;background:rgba(127,127,127,.16);border-radius:24px;padding:3px}"
-    + c + "[data-lvp] button{width:34px!important;height:34px!important;border:0!important;background:transparent!important;color:inherit!important;padding:0!important}"
-    + c + "[data-lvp] button[data-d='1']{background:#0028ff!important;color:#fff!important}"
-    + c + "[data-lvc]{display:inline-block;background:#0028ff;color:#fff!important;border-radius:20px;padding:5px 12px;margin:8px 0!important;font-size:12px}";
-  document.head.appendChild(s);
-  const cont = document.getElementById("modalDishOptions");
-  if (!cont) return;
-  function vestir() {
-    cont.querySelectorAll(".option-group-card").forEach(function (g) {
-      const etiqueta = g.querySelector("[data-lvc]");
-      g.classList.toggle("lv-multi", !!etiqueta);
-      if (!etiqueta) return;
-      let ayuda = null;
-      g.querySelectorAll("div, span, p, small").forEach(function (e) {
-        if (e === etiqueta || e.closest(".option-row")) return;
-        const t = e.textContent.trim();
-        if (/^Elige /.test(t)) { e.dataset.lvh = "1"; ayuda = e; }
-        else if (/^[●•\s]*(Completado|Requerido|Opcional)$/.test(t)) e.dataset.lvh = "1";
-      });
-      if (ayuda && ayuda.nextSibling !== etiqueta) ayuda.after(etiqueta);
-      const texto = etiqueta.textContent.replace(/^(Repartidas )?/, "Repartidas ");
-      if (etiqueta.textContent !== texto) etiqueta.textContent = texto;
-      g.querySelectorAll(".option-row").forEach(function (r) {
-        if ((r.getAttribute("data-nom") || "").toLowerCase() === "no gracias") r.dataset.lvno = "1";
-      });
-    });
-  }
-  new MutationObserver(vestir).observe(cont, { childList: true, subtree: true });
-})();
-;(function () {
   const grupos = function () { return Array.from(document.querySelectorAll("#modalDishOptions .option-group-card")); };
   const filas = function (g) { return Array.from(g.querySelectorAll(".option-row")); };
-  const libre = function (r) { return (r.getAttribute("data-nom") || "").toLowerCase() === "no gracias"; };
   const num = function (r) { return Number(r.dataset.n || 0); };
-  const suma = function (g) { return filas(g).reduce(function (a, r) { return a + (libre(r) ? 0 : num(r)); }, 0); };
-  const opcional = function (g) { return filas(g).some(function (r) { return libre(r) || r.querySelector(".opt-price"); }); };
+  const suma = function (g) { return filas(g).reduce(function (a, r) { return a + num(r); }, 0); };
   const precio = function (r) { const p = r.querySelector(".opt-price"); return p ? parseFloat(p.textContent.replace("+ L.", "")) || 0 : 0; };
   const bebidas = function () { return Object.values(window.llvSelGet ? window.llvSelGet() : {}).reduce(function (a, v) { return a + Number(v); }, 0); };
   const marcar = function (g, fila) { filas(g).forEach(function (r) { r.classList.toggle("sel", r === fila); }); };
+  const poner = function (e, t) { if (e.textContent !== t) e.textContent = t; };
+  const marcada = function (g) { return filas(g).find(function (r) { return num(r) > 0; }); };
 
+  const s = document.createElement("style");
+  const c = "#modalDishOptions .option-group-card.lv-card";
+  s.textContent = c + "{background:rgba(127,127,127,.12)!important;border:0!important;border-radius:22px!important;padding:18px 16px 8px!important;margin:12px 0!important}"
+    + c + ">:not(.option-row):not([data-lvhd]){display:none!important}"
+    + c + " [data-lvhd] div{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700;text-transform:uppercase}"
+    + c + " [data-lvhd] em{font-style:normal;font-size:12px;text-transform:none;color:#fff;border-radius:20px;padding:5px 12px}"
+    + c + " [data-lvhd] small{display:block;font-size:12px;opacity:.6;margin-top:10px}"
+    + c + " .option-row{display:flex!important;align-items:center!important;gap:12px!important;min-height:60px!important;margin:0!important;padding:6px 0!important;background:transparent!important;border:0!important;box-shadow:none!important}"
+    + c + " .opt-name{order:1;flex:1!important;text-align:left!important;margin:0!important}"
+    + c + " .opt-price{order:2;margin:0!important;white-space:nowrap;font-weight:700;color:#4d6bff!important}"
+    + c + " .opt-radio{order:3;box-sizing:border-box!important;width:28px!important;height:28px!important;min-width:28px;margin:0!important;border-radius:50%!important;border:2px solid #475569!important;background:transparent!important;box-shadow:none!important}"
+    + c + " .option-row.sel .opt-radio{background:#0028ff!important;border-color:#0028ff!important}"
+    + c + " .opt-radio::before," + c + " .opt-radio::after{display:none!important}"
+    + c + " [data-lvp]{order:4;display:flex;align-items:center}"
+    + c + " [data-lvp] button{width:36px;height:40px;border:0;background:transparent;color:inherit;font-size:22px;font-weight:700;padding:0}"
+    + c + " [data-lvp] b{min-width:30px;text-align:center}"
+    + c + ".lv-multi .opt-radio{display:none!important}";
+  document.head.appendChild(s);
+
+  function cabecera() {
+    grupos().forEach(function (g) {
+      let h = g.querySelector("[data-lvhd]");
+      if (!h) {
+        h = document.createElement("span");
+        h.dataset.lvhd = "1";
+        h.style.display = "block";
+        h.innerHTML = "<div><span></span><em></em></div><small>Elige 1 opción</small>";
+        h.querySelector("span").textContent = g.getAttribute("data-grupo");
+        g.prepend(h);
+        g.classList.add("lv-card");
+      }
+      const n = currentDishQty, multi = !!g.dataset.lvini;
+      const ok = multi ? suma(g) === n : !!g.querySelector(".option-row.sel");
+      const e = h.querySelector("em");
+      poner(e, ok ? "Completado" : (multi ? suma(g) + " de " + n : "Requerido"));
+      const color = ok ? "#16a34a" : "#0f172a";
+      if (e.dataset.c !== color) { e.dataset.c = color; e.style.background = color; }
+    });
+  }
   function ajustar() {
     if (currentDishQty < 2 || !grupos().some(function (g) { return g.dataset.lvini; })) return;
     let total = 0;
-    grupos().forEach(function (g) { filas(g).forEach(function (r) { if (!libre(r)) total += num(r) * precio(r); }); });
+    grupos().forEach(function (g) { filas(g).forEach(function (r) { total += num(r) * precio(r); }); });
     currentDishExtra = bebidas() + total / currentDishQty;
   }
   function preparar(g) {
     if (g.dataset.lvini) return;
     g.dataset.lvini = "1";
+    g.classList.add("lv-multi");
     filas(g).forEach(function (r) {
-      r.dataset.n = r.classList.contains("sel") && !libre(r) ? "1" : "0";
+      r.dataset.n = r.classList.contains("sel") ? "1" : "0";
       const paso = document.createElement("span");
       paso.dataset.lvp = "1";
-      paso.style.cssText = "margin-left:auto;display:flex;align-items:center;gap:6px";
-      const b = "width:36px;height:36px;border-radius:50%;border:1px solid #cbd5e1;background:#fff;color:#111827;font-size:20px";
-      paso.innerHTML = '<button type="button" data-d="-1" style="' + b + '">−</button><b style="min-width:20px;text-align:center"></b><button type="button" data-d="1" style="' + b + '">+</button>';
-      if (libre(r)) paso.style.visibility = "hidden";
+      paso.innerHTML = '<button type="button" data-d="-1">−</button><b></b><button type="button" data-d="1">+</button>';
       r.appendChild(paso);
     });
-    const c = document.createElement("div");
-    c.dataset.lvc = "1";
-    c.style.cssText = "font-size:12px;font-weight:700;color:#0028ff;margin:4px 0";
-    g.prepend(c);
   }
   function sync() {
     const n = currentDishQty;
-    let cambio = false;
+    let volvio = false;
     grupos().forEach(function (g) {
       if (n > 1) {
         preparar(g);
         filas(g).slice().reverse().forEach(function (r) { while (suma(g) > n && num(r) > 0) r.dataset.n = num(r) - 1; });
-        filas(g).forEach(function (r) {
-          const t = r.querySelector("[data-lvp] b"), radio = r.querySelector(".opt-radio");
-          if (t.textContent !== String(num(r))) t.textContent = num(r);
-          if (radio) radio.style.display = "none";
-        });
-        const c = g.querySelector("[data-lvc]"), texto = suma(g) + " de " + n + (opcional(g) ? " (opcional)" : "");
-        if (c.textContent !== texto) c.textContent = texto;
-        marcar(g, filas(g).find(function (r) { return num(r) > 0; }));
+        filas(g).forEach(function (r) { poner(r.querySelector("[data-lvp] b"), String(num(r))); });
+        marcar(g, marcada(g));
       } else if (g.dataset.lvini) {
-        marcar(g, filas(g).find(function (r) { return num(r) > 0; }));
-        g.querySelectorAll("[data-lvp], [data-lvc]").forEach(function (e) { e.remove(); });
-        g.querySelectorAll(".opt-radio").forEach(function (e) { e.style.display = ""; });
+        marcar(g, marcada(g));
+        g.querySelectorAll("[data-lvp]").forEach(function (e) { e.remove(); });
+        g.classList.remove("lv-multi");
         delete g.dataset.lvini;
-        cambio = true;
+        volvio = true;
       }
     });
-    if (cambio) actualizarExtrasPlato();
-    if (cambio || n > 1) recalcularModalPlato();
+    if (volvio) actualizarExtrasPlato();
+    if (volvio || n > 1) recalcularModalPlato();
+    cabecera();
   }
 
   const antesRecalc = recalcularModalPlato;
@@ -10325,7 +10316,6 @@ window.llvBadge = function (e, v) {
       grupos().forEach(function (g) {
         let resto = u;
         marcar(g, filas(g).find(function (r) {
-          if (libre(r)) return false;
           if (resto < num(r)) return true;
           resto -= num(r);
           return false;
@@ -10335,7 +10325,7 @@ window.llvBadge = function (e, v) {
       juntos[t] = (juntos[t] || 0) + 1;
     }
     window.llvSinBeb = previo;
-    grupos().forEach(function (g) { marcar(g, filas(g).find(function (r) { return num(r) > 0; })); });
+    grupos().forEach(function (g) { marcar(g, marcada(g)); });
     return Object.keys(juntos).map(function (t) { return juntos[t] + "× " + t; }).join(" + ") + todo.slice(sinBebidas.length);
   };
 
@@ -10354,7 +10344,7 @@ window.llvBadge = function (e, v) {
     }
     const boton = e.target.closest("#modalPlatoPro button");
     if (boton && currentDishQty > 1 && /Agregar|Pedir|Ordenar/i.test(boton.textContent)) {
-      const falta = grupos().find(function (g) { return !opcional(g) && suma(g) !== currentDishQty; });
+      const falta = grupos().find(function (g) { return g.dataset.lvini && suma(g) !== currentDishQty; });
       if (falta) {
         e.stopPropagation();
         e.preventDefault();
@@ -10364,6 +10354,9 @@ window.llvBadge = function (e, v) {
     }
     setTimeout(sync, 0);
   }, true);
+
+  const cont = document.getElementById("modalDishOptions");
+  if (cont) new MutationObserver(cabecera).observe(cont, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
 })();
 ;(function () {
   const s = document.createElement("style");
