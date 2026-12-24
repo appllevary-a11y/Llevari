@@ -11076,3 +11076,23 @@ function lvNombreCant(nom) {
   limpiar();
   setInterval(limpiar, 1500);
 })();
+
+// LLV-CONTADOR: el numero de productos se actualiza cuando carga el menu
+(function () {
+  var cont = document.getElementById("contRestaurantes");
+  if (!cont) return;
+  function contar() {
+    var s = cont.querySelector(".section-header .sub-muted");
+    var lista = document.getElementById("listMenuPlatos");
+    if (!s || !lista) return;
+    var n = lista.querySelectorAll(".product-row-card").length;
+    if (!n) return;
+    var w = document.createTreeWalker(s, NodeFilter.SHOW_TEXT), t;
+    while ((t = w.nextNode())) {
+      var nuevo = t.nodeValue.replace(/\d+ productos?/, n + (n === 1 ? " producto" : " productos"));
+      if (nuevo !== t.nodeValue) t.nodeValue = nuevo;
+    }
+  }
+  new MutationObserver(contar).observe(cont, { childList: true, subtree: true });
+  contar();
+})();
