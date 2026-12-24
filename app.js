@@ -10939,16 +10939,11 @@ function lvNombreCant(nom) {
   return "unidades";
 }
 
-// LLV-ATRASCARRO: aviso propio al tocar atras en el carrito
+// LLV-ATRASCARRO: en el carrito, atras nunca sale; solo muestra el aviso
 (function () {
-  window.addEventListener("popstate", function (e) {
-    var viejo = document.getElementById("lvAtras") || document.getElementById("lvSalir");
-    if (viejo) { e.stopImmediatePropagation(); viejo.remove(); return; }
-    var cont = document.getElementById("contCarrito");
-    if (!cont || !cont.getClientRects().length || !leerCarrito().length) return;
-    var capas = window.LLVNav ? window.LLVNav.capas() : [];
-    if (capas.some(function (c) { return !/^(tab|vista\d+)$/.test(c); })) return;
-    e.stopImmediatePropagation();
+  var volviendo = 0;
+  function aviso() {
+    if (document.getElementById("lvAtras") || document.getElementById("lvSalir")) return;
     var f = document.createElement("div");
     f.id = "lvAtras";
     f.style.cssText = "position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.55);display:flex;align-items:flex-end";
@@ -10961,5 +10956,19 @@ function lvNombreCant(nom) {
       if (a === "salir") { guardarCarrito([]); actualizarBadgeCarrito(); cambiarTab(0); }
     };
     document.body.appendChild(f);
+  }
+  window.addEventListener("popstate", function (e) {
+    if (Date.now() - volviendo < 800) { volviendo = 0; e.stopImmediatePropagation(); return; }
+    var abierto = document.getElementById("lvAtras") || document.getElementById("lvSalir");
+    var cont = document.getElementById("contCarrito");
+    if (!abierto) {
+      if (!cont || !cont.getClientRects().length || !leerCarrito().length) return;
+      var capas = window.LLVNav ? window.LLVNav.capas() : [];
+      if (capas.some(function (c) { return !/^(tab|vista\d+)$/.test(c); })) return;
+    }
+    e.stopImmediatePropagation();
+    volviendo = Date.now();
+    history.go(1);
+    aviso();
   }, true);
 })();
