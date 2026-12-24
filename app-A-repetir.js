@@ -20,7 +20,7 @@
     var p = s.docs[0].data();
     var res = await Promise.all([
       db.collection("restaurantes").doc(p.rId).get(),
-      window.llvProdsCache(p.rId)
+      db.collection("restaurantes").doc(p.rId).collection("productos").get()
     ]);
     return { p: p, rd: res[0].data() || {}, snap: res[1] };
   }
