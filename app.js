@@ -10650,6 +10650,11 @@ window.lvElegir = function (rId, p, q, linea, poner) {
   };
 })();
 ;(function () {
+  const s = document.createElement("style");
+  s.textContent = "#modalDishOptions .option-group-card .option-row:has([data-lvp]) .opt-radio{display:none!important}";
+  document.head.appendChild(s);
+})();
+;(function () {
   try {
     if (sessionStorage.getItem("lvAbierta")) return;
     sessionStorage.setItem("lvAbierta", "1");
