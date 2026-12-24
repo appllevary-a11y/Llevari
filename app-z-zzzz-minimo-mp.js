@@ -34,7 +34,7 @@
         const unit = Number(d.precio), n = minimo(p, unit);
         const nuevo = n > 1 ? n + " " + llvPalabra(d.nombre) + " · L. " + Math.round(precioVisible(unit * n, p.rLat, p.rLon)) : k.llvOriginal;
         if (precio.textContent !== nuevo) precio.textContent = nuevo;
-      } catch (e) { console.warn("minimo mp", e); }
+      } catch (e) { console.warn("minimo mp", e); } finally { k.llvListo = true; }
     });
   }
   setInterval(revisar, 1000);
