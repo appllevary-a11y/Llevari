@@ -11096,3 +11096,105 @@ function lvNombreCant(nom) {
   new MutationObserver(contar).observe(cont, { childList: true, subtree: true });
   contar();
 })();
+
+// LLV-CATS: categorias en el menu del local, igual que la app
+(function () {
+  var cont = document.getElementById("contRestaurantes");
+  if (!cont) return;
+  var TB = [["Paquetes","paquete|combo|promo| duo | trio |box|familiar"],["Bebidas","bebida|refresco|jugo|agua |cafe|malteada|smoothie|limonada|cerveza|soda|licuado|frappe| te |coca cola|coca-cola"],["Pizzas","pizza|calzone"],["Hamburguesas","hamburguesa|burger"],["Hot Dogs","hot dog|hotdog"],["Pollo","pollo|alita|wing|nugget|tender"],["Tacos","taco"],["Burritos","burrito"],["Quesadillas","quesadilla"],["Baleadas","baleada"],["Postres","postre|helado|pastel|dona|galleta|brownie|flan|churro|cheesecake"],["Ensaladas","ensalada"],["Desayunos","desayuno|huevo|pancake"],["Complementos","papas| aros |dip|salsa|extra|adicional"]];
+  function auto(n) {
+    var t = " " + String(n || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase() + " ";
+    for (var i = 0; i < TB.length; i++) if (TB[i][1].split("|").some(function (k) { return t.indexOf(k) >= 0; })) return TB[i][0];
+    return "Otros";
+  }
+  var css = document.createElement("style");
+  css.textContent = "#llvFiltrosMenu{display:none!important}#listMenuPlatos{display:flex;flex-direction:column}"
+    + "#llvCats{display:flex;gap:10px;overflow-x:auto;padding:10px 2px}#llvCats button,#llvHoja button{flex:0 0 auto;border:1px solid #e2e8f0;background:#fff;color:#1f2937;border-radius:22px;padding:11px 16px;font-weight:700;font-size:13px}"
+    + "#llvCats button.menu{background:#ebecee;border-color:#ebecee}#llvCats button.on{background:#0028ff;border-color:#0028ff;color:#fff}"
+    + "#llvInfo{font-size:12px;font-weight:700;color:#6b7280;padding:6px 6px 2px}.llv-tit{font-size:18px;font-weight:800;margin:16px 6px 8px}"
+    + ".llv-col{display:flex;flex-direction:column;align-items:center;gap:8px;flex:0 0 auto}"
+    + "#listMenuPlatos .llv-col .btn-plus-abs{position:static!important;width:100%!important;height:auto!important;border:0!important;border-radius:20px!important;padding:9px 0!important;background:#e6eaff!important;color:#001fc4!important;font-size:13px!important;font-weight:700!important;box-shadow:none!important}"
+    + "#llvHoja{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:9999;display:flex;align-items:flex-end}#llvHoja div{background:#fff;width:100%;max-height:70vh;overflow:auto;border-radius:22px 22px 0 0;padding:16px;display:flex;flex-direction:column;gap:8px}";
+  document.head.appendChild(css);
+  var lista = null, datos = {}, listo = false, sel = "", firma = "", obs;
+  function nombre(r) { return ((r.querySelector("h4") || {}).textContent || "").trim(); }
+  function info(r) { return datos[nombre(r)] || { cat: auto(nombre(r)), de: "" }; }
+  function entra(r) {
+    if (!sel) return true;
+    var x = info(r);
+    if (x.cat === sel) return true;
+    var k = sel.toLowerCase().replace(/s$/, ""), n = nombre(r).toLowerCase();
+    return (n.indexOf(k) === 0 || x.de.indexOf(k) === 0) && !/combo|pack|paquete/.test(n);
+  }
+  function boton(texto, clase, fn) {
+    var b = document.createElement("button");
+    b.type = "button"; b.textContent = texto; b.className = clase; b.onclick = fn;
+    return b;
+  }
+  function elegir(c) { sel = c; firma = ""; pintar(); }
+  function hoja(cats) {
+    var f = document.createElement("div"), d = document.createElement("div");
+    f.id = "llvHoja";
+    f.onclick = function () { f.remove(); };
+    ["Todos"].concat(cats).forEach(function (c) { d.appendChild(boton(c, "", function () { elegir(c === "Todos" ? "" : c); })); });
+    f.appendChild(d); document.body.appendChild(f);
+  }
+  function pintar() {
+    var l = document.getElementById("listMenuPlatos");
+    if (!l || !listo || l !== lista) return;
+    var rows = Array.prototype.slice.call(l.querySelectorAll(":scope > .product-row-card"));
+    var hd = cont.querySelector(".section-header"), s = hd && hd.querySelector(".sub-muted");
+    if (!rows.length || !s) return;
+    var nueva = rows.length + "|" + sel + "|" + s.innerHTML;
+    if (nueva === firma && document.getElementById("llvCats")) return;
+    firma = nueva;
+    obs.disconnect();
+    rows.forEach(function (r, i) { if (!r.dataset.llvi) r.dataset.llvi = i; });
+    rows.sort(function (a, b) { return a.dataset.llvi - b.dataset.llvi; });
+    var cats = [];
+    rows.forEach(function (r) { var c = info(r).cat; if (cats.indexOf(c) < 0) cats.push(c); });
+    ["llvCats", "llvInfo"].forEach(function (id) { var e = document.getElementById(id); if (e) e.remove(); });
+    l.querySelectorAll(".llv-tit").forEach(function (e) { e.remove(); });
+    var barra = document.createElement("div"); barra.id = "llvCats";
+    barra.appendChild(boton("🍴 Menú ⌄", "menu", function () { hoja(cats); }));
+    cats.forEach(function (c) { barra.appendChild(boton(c, c === sel ? "on" : "", function () { elegir(c === sel ? "" : c); })); });
+    var linea = document.createElement("div"); linea.id = "llvInfo"; linea.innerHTML = s.innerHTML;
+    s.style.display = "none";
+    l.parentNode.insertBefore(barra, l);
+    l.parentNode.insertBefore(linea, l);
+    rows.forEach(function (r) {
+      var ci = cats.indexOf(info(r).cat);
+      r.style.order = ci * 10000 + Number(r.dataset.llvi) + 1;
+      r.style.display = entra(r) ? "" : "none";
+      var img = r.querySelector(".product-thumb-box"), b = r.querySelector(".btn-plus-abs");
+      if (img && b && img.contains(b)) {
+        var col = document.createElement("div"); col.className = "llv-col";
+        img.parentNode.insertBefore(col, img);
+        col.appendChild(img); col.appendChild(b);
+        b.textContent = "+ Agregar";
+      }
+    });
+    cats.forEach(function (c, ci) {
+      if (!rows.some(function (r) { return info(r).cat === c && entra(r); })) return;
+      var t = document.createElement("div"); t.className = "llv-tit"; t.textContent = c; t.style.order = ci * 10000;
+      l.appendChild(t);
+    });
+    mirar();
+  }
+  function revisar() {
+    var l = document.getElementById("listMenuPlatos");
+    if (!l) return;
+    if (l !== lista) {
+      lista = l; datos = {}; listo = false; sel = ""; firma = "";
+      db.collection("restaurantes").doc(restIdSeleccionadoTemp).collection("productos").get().then(function (snap) {
+        snap.forEach(function (doc) {
+          var p = doc.data(), n = String(p.nombre || "").trim();
+          datos[n] = { cat: String(p.categoria || "").trim() || auto(n), de: String(p.descripcion || "").toLowerCase().trim() };
+        });
+      }).catch(function () {}).then(function () { if (lista === l) { listo = true; pintar(); } });
+    } else pintar();
+  }
+  function mirar() { obs.observe(cont, { childList: true, subtree: true, characterData: true }); }
+  obs = new MutationObserver(revisar);
+  mirar();
+})();
