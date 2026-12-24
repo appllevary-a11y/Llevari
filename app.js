@@ -10955,7 +10955,7 @@ function lvNombreCant(nom) {
       f.remove();
       if (a === "salir") { guardarCarrito([]); actualizarBadgeCarrito(); cambiarTab(0); }
     };
-    document.body.appendChild(f);
+    document.body.appendChild(f); var t = setInterval(function () { if (!f.isConnected) { clearInterval(t); return; } var c = document.getElementById("contCarrito"); if (!c.getClientRects().length) cambiarTab(1); }, 100); /* LLV-FIJO */
   }
   window.addEventListener("popstate", function (e) {
     if (Date.now() - volviendo < 800) { volviendo = 0; e.stopImmediatePropagation(); return; }
