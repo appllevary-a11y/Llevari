@@ -36,7 +36,7 @@
     else cache = null;
   }).observe(b);
 
-  window.llvRepetir = function () { return repetir(); };
+  window.llvRepetir = function () { return repetir().catch(function (e) { cache = null; alert("No se pudo repetir: " + e.message); }); };
   async function repetir() {
     var D = await preparar();
     var p = D.p, rd = D.rd;
@@ -48,11 +48,13 @@
       var x = d.data();
       prods[low(x.nombre)] = x;
     });
-    var lineas = [], descs = [], total = 0, extras = 0, img = "";
+    var lineas = [], descs = [], total = 0, extras = 0, img = "", conOps = false;
     var viejas = String(p.nombre_plato || "").split("\n");
     for (var i = 0; i < viejas.length; i++) {
       var m = viejas[i].trim().match(/^(\d+)x (.+)$/);
-      var x = m && prods[low(m[2])];
+      var k = m && Object.keys(prods).filter(function (n) { return low(m[2]) === n || low(m[2]).indexOf(n + " (") === 0; }).sort(function (y, z) { return z.length - y.length; })[0];
+      var x = k && prods[k];
+      if (x && k !== low(m[2])) conOps = true;
       if (!x || x.disponible === false || !(Number(x.precio) > 0))
         return alert("Ese pedido tiene opciones o productos que cambiaron. Ármalo desde el menú de " + p.restaurante_nombre + ".");
       var v = Number(x.precio) * Number(m[1]);
@@ -61,6 +63,10 @@
       else img = formatearImagen(x.imagenUrl);
       lineas.push(viejas[i].trim());
       descs.push(String(x.descripcion || "").replace(/\n/g, " "));
+    }
+    if (conOps) {
+      if (!(Number(p.subtotal) >= total)) return alert("Los precios cambiaron. Arma el pedido desde el menú.");
+      total = Number(p.subtotal);
     }
     carritoRestPendiente = null;
     restIdSeleccionadoTemp = p.rId;
