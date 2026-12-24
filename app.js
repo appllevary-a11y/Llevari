@@ -10174,7 +10174,7 @@ window.llvBadge = function (e, v) {
       if (typeof db === "undefined" || !miTelefono) return;
       cargando = true;
       db.collection("clientes").doc(miTelefono).collection("mis_pedidos").orderBy("timestamp", "desc").limit(1).get()
-        .then(function (s) { if (!s.empty) { datos = s.docs[0].data(); t = Date.now(); } })
+        .then(function (s) { if (!s.empty) { var d = s.docs[0].data(); if (datos && (datos.nombre_plato !== d.nombre_plato || datos.restaurante_nombre !== d.restaurante_nombre)) document.querySelectorAll(".llv-repetir").forEach(function (x) { x.remove(); }); datos = d; t = Date.now(); try { localStorage.setItem("llvUlt", JSON.stringify({ tel: miTelefono, d: d })); } catch (e) {} } })
         .catch(function () {})
         .then(function () { cargando = false; });
     } catch (e) { cargando = false; }
@@ -10185,7 +10185,7 @@ window.llvBadge = function (e, v) {
       if (!cont) return;
       var hero = cont.querySelector(".hero-slider-wrap");
       if (!hero) return;
-      if (!datos) { traer(); return; }
+      if (!datos) { try { var g = JSON.parse(localStorage.getItem("llvUlt")); if (g && g.tel === miTelefono) datos = g.d; } catch (e) {} } traer(); if (!datos) return;
       var ya = cont.querySelectorAll(".llv-repetir"); if (ya.length) { for (var k = 1; k < ya.length; k++) ya[k].remove(); return; }
       var c = document.createElement("div");
       c.className = "llv-repetir";
@@ -10194,7 +10194,7 @@ window.llvBadge = function (e, v) {
       hero.insertAdjacentElement("afterend", c);
     } catch (e) {}
   }
-  setInterval(pintar, 1500);
+  setInterval(pintar, 200);
 })();
 ;(function () {
   const antes = seleccionarUbicacion;
@@ -11257,4 +11257,18 @@ function llvIcono(nombre) {
     }
   }
   setInterval(revisar, 200);
+})();
+
+/* LLV-CARGANDO: aviso mientras se repite el pedido */
+;(function () {
+  var st = document.createElement("style");
+  st.textContent = ".llv-repetir{position:relative}.llv-repetir.llv-cargando{pointer-events:none}.llv-cargando::after{content:'Preparando tu pedido…';position:absolute;inset:0;border-radius:inherit;background:rgba(0,30,190,.94);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;padding-left:34px}.llv-cargando::before{content:'';position:absolute;z-index:1;top:50%;left:calc(50% - 100px);width:20px;height:20px;margin-top:-12px;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:llvGira .7s linear infinite}@keyframes llvGira{to{transform:rotate(360deg)}}";
+  document.head.appendChild(st);
+  var original = window.llvRepetir;
+  if (!original) return;
+  window.llvRepetir = function () {
+    var c = document.querySelector(".llv-repetir");
+    if (c) c.classList.add("llv-cargando");
+    return Promise.resolve(original()).finally(function () { if (c) c.classList.remove("llv-cargando"); });
+  };
 })();

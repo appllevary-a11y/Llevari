@@ -7,7 +7,7 @@
       if (typeof db === "undefined" || !miTelefono) return;
       cargando = true;
       db.collection("clientes").doc(miTelefono).collection("mis_pedidos").orderBy("timestamp", "desc").limit(1).get()
-        .then(function (s) { if (!s.empty) { datos = s.docs[0].data(); t = Date.now(); } })
+        .then(function (s) { if (!s.empty) { var d = s.docs[0].data(); if (datos && (datos.nombre_plato !== d.nombre_plato || datos.restaurante_nombre !== d.restaurante_nombre)) document.querySelectorAll(".llv-repetir").forEach(function (x) { x.remove(); }); datos = d; t = Date.now(); try { localStorage.setItem("llvUlt", JSON.stringify({ tel: miTelefono, d: d })); } catch (e) {} } })
         .catch(function () {})
         .then(function () { cargando = false; });
     } catch (e) { cargando = false; }
@@ -18,7 +18,7 @@
       if (!cont) return;
       var hero = cont.querySelector(".hero-slider-wrap");
       if (!hero) return;
-      if (!datos) { traer(); return; }
+      if (!datos) { try { var g = JSON.parse(localStorage.getItem("llvUlt")); if (g && g.tel === miTelefono) datos = g.d; } catch (e) {} } traer(); if (!datos) return;
       var ya = cont.querySelectorAll(".llv-repetir"); if (ya.length) { for (var k = 1; k < ya.length; k++) ya[k].remove(); return; }
       var c = document.createElement("div");
       c.className = "llv-repetir";
@@ -27,5 +27,5 @@
       hero.insertAdjacentElement("afterend", c);
     } catch (e) {}
   }
-  setInterval(pintar, 1500);
+  setInterval(pintar, 200);
 })();
