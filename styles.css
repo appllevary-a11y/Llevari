@@ -3886,3 +3886,9 @@ html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not
 html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25) #modalDishTitle{font-size:26px!important;font-weight:800!important;letter-spacing:-.4px;line-height:1.2}
 html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25) #modalDishDesc{font-size:15px!important;line-height:1.55;opacity:.75;margin-top:10px!important}
 html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25) #modalHeroImg{width:100%;height:280px!important;object-fit:cover}
+
+/* LLV-TRANSICION */
+.llv-mp-card{animation:llvEntra .6s ease both!important}
+@keyframes llvEntra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.llv-mp-card .llv-mp-pie strong{opacity:0;transition:opacity .4s ease}
+.llv-mp-card.llv-listo .llv-mp-pie strong{opacity:1}
