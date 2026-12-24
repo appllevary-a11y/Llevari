@@ -10994,31 +10994,57 @@ function lvNombreCant(nom) {
   }, true);
 })();
 
-// LLV-BANCANT: cantidad minima en la etiqueta de precio del banner
+// LLV-BANCANT: cantidad en etiqueta y subtitulo del banner, y texto del envio
 (function () {
-  function marcar() {
+  function hojas(raiz) { return Array.from(raiz.querySelectorAll("*")).filter(function (e) { return !e.children.length && !/^(SCRIPT|STYLE)$/.test(e.tagName); }); }
+  function banner() {
     var wrap = document.querySelector(".hero-slider-wrap");
     if (!wrap) return;
-    wrap.querySelectorAll("*").forEach(function (el) {
-      if (el.children.length) return;
+    hojas(wrap).forEach(function (el) {
       var m = /^L\. (\d+)$/.exec(el.textContent.trim());
       if (!m) return;
       var lista = todosLosProductosCache.filter(function (p) {
         return p.pNom && Math.round(precioVisible(p.pPrec, Number(p.rLat), Number(p.rLon))) === Number(m[1]);
       }).sort(function (a, b) { return b.pNom.length - a.pNom.length; });
-      var caja = el.parentElement, p = null;
+      var caja = el.parentElement, lamina = null, p = null;
       while (lista.length && caja && caja !== wrap && !p) {
-        var texto = caja.textContent;
-        p = lista.find(function (x) { return texto.indexOf(x.pNom) >= 0; });
+        p = lista.find(function (x) { return caja.textContent.indexOf(x.pNom) >= 0; });
+        lamina = caja;
         caja = caja.parentElement;
       }
       if (!p) return;
       var base = Number(p.pPrec), km = kmHaciaSync(Number(p.rLat), Number(p.rLon)), n = 1;
       var aum = function () { return calcularTarifa(km, Math.round(base * n), 0).aumento; };
       while (base < 80 && Math.ceil(km) >= cfgKmMinimo && n < 5 && aum() > 0.8 * base * n) n++;
-      if (n > 1) el.textContent = n + " " + lvNombreCant(p.pNom) + " · L. " + (Math.round(base * n) + aum());
+      if (n <= 1) return;
+      var total = Math.round(base * n) + aum(), cant = n + " " + lvNombreCant(p.pNom);
+      el.textContent = cant + " · L. " + total;
+      var viejo = new RegExp("L\\. " + m[1] + "(?!\\d)");
+      hojas(lamina).forEach(function (s) {
+        if (s === el || !viejo.test(s.textContent)) return;
+        s.textContent = /promedio/.test(s.textContent)
+          ? s.textContent.replace(/^[^•]*/, cant + " por L. " + total + " ")
+          : s.textContent.replace(viejo, "L. " + total + " (" + cant + ")");
+      });
     });
   }
-  new MutationObserver(marcar).observe(document.body, { childList: true, subtree: true, characterData: true });
-  marcar();
+  function envio() {
+    hojas(document.body).forEach(function (el) {
+      var t = el.textContent.trim(), m = /^🛵 ?L\. (\d+)$/.exec(t);
+      if (m) {
+        el.textContent = Number(m[1]) ? "🛵 Envío L. " + m[1] : "🛵 Envío gratis";
+        if (!Number(m[1])) el.style.cssText += ";background:#16a34a!important;color:#fff!important";
+        return;
+      }
+      var cero = /Envío L\. 0(\.00)?(?![\d.])/;
+      if (cero.test(t)) el.textContent = el.textContent.replace(cero, "Envío gratis");
+      else if (/^L\. 0(\.00)?$/.test(t) && el.previousElementSibling && /Envío$/.test(el.previousElementSibling.textContent.trim())) { el.textContent = "Gratis"; el.style.color = "#22c55e"; }
+    });
+  }
+  var espera = null;
+  new MutationObserver(function () {
+    if (espera) return;
+    espera = setTimeout(function () { espera = null; banner(); envio(); }, 60);
+  }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  banner(); envio();
 })();
