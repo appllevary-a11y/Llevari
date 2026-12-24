@@ -7737,7 +7737,7 @@ document.getElementById("btnDishAddToCart").addEventListener("click", function (
         var v = it.precio + (!(P && esAntojo(it)) && base > 0 ? t.aumento * Math.max(0, it.precio - (it.ext || 0)) / base : 0);
         resumen += '<div class="llc-row"><span>' + esc(x.n) + " x" + x.q + "</span><b>L. " + v.toFixed(2) + "</b></div>";
         var c = el("div", "llc-card", (it.img ? '<img class="llc-img" alt="">' : "") +
-          '<div class="llc-info"><b style="color:#6C8BFF">' + esc(x.n) + "</b>" + (it.ops ? "<br><small>" + esc(it.ops) + "</small>" : "") +
+          '<div class="llc-info"><b style="color:#6C8BFF">' + esc(x.n) + "</b>" + (it.ops ? "<br><small>" + esc(it.ops).split(" + ").join("<br>").split(" / ").join(", ") + "</small>" : "") +
           '<div class="llc-line"><b>L. ' + v.toFixed(2) + '</b><span class="llc-qty"><button class="m">−</button><b>' + x.q + '</b><button class="p">+</button></span></div>' +
           '<div class="llc-line"><button class="llc-pill r">↻ Reemplazar</button><button class="llc-pill d">Descripción</button></div></div><button class="llc-del"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"#DC2626\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"vertical-align:middle\"><path d=\"M4 6.5h16M9 6.5V5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5v1.5M6 6.5V18a2.5 2.5 0 0 0 2.5 2.5h7A2.5 2.5 0 0 0 18 18V6.5M10 10.5v6M14 10.5v6\"/></svg></button>');
         if (it.img) c.querySelector("img").src = it.img;
