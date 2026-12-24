@@ -10939,18 +10939,27 @@ function lvNombreCant(nom) {
   return "unidades";
 }
 
-// LLV-ATRASCARRO: avisar antes de salir del carrito con el boton atras
+// LLV-ATRASCARRO: aviso propio al tocar atras en el carrito
 (function () {
   window.addEventListener("popstate", function (e) {
-    if (location.search.indexOf("diag") >= 0) { var x = document.getElementById("llvLog") || document.body.appendChild(Object.assign(document.createElement("pre"), { id: "llvLog" })); x.style.cssText = "position:fixed;left:6px;right:6px;top:6px;z-index:999999;background:#000;color:#0f0;font:11px monospace;padding:6px;white-space:pre-wrap;pointer-events:none"; x.textContent += "llv=" + ((e.state && e.state.llv) || 0) + " tab=" + tabActualIndex + " prods=" + leerCarrito().length + " aviso=" + !!document.getElementById("lvSalir") + " capas=" + (window.LLVNav ? window.LLVNav.capas().join(",") : "") + String.fromCharCode(10); } /* LLV-LOG */
-    var abierto = document.getElementById("lvSalir");
-    if (abierto) { e.stopImmediatePropagation(); abierto.remove(); return; }
-    if (tabActualIndex !== 1 || !leerCarrito().length) return;
+    var viejo = document.getElementById("lvAtras") || document.getElementById("lvSalir");
+    if (viejo) { e.stopImmediatePropagation(); viejo.remove(); return; }
+    var cont = document.getElementById("contCarrito");
+    if (!cont || !cont.getClientRects().length || !leerCarrito().length) return;
     var capas = window.LLVNav ? window.LLVNav.capas() : [];
     if (capas.some(function (c) { return !/^(tab|vista\d+)$/.test(c); })) return;
-    var inicio = document.querySelector('.nav-item[data-tab="0"]');
-    if (!inicio) return;
     e.stopImmediatePropagation();
-    inicio.click();
+    var f = document.createElement("div");
+    f.id = "lvAtras";
+    f.style.cssText = "position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.55);display:flex;align-items:flex-end";
+    var b = "display:block;width:100%;border:0;height:52px;border-radius:16px;font:700 16px inherit;";
+    f.innerHTML = '<div style="width:100%;background:#fff;border-radius:28px 28px 0 0;padding:24px;text-align:center"><div style="font-size:20px;font-weight:700;color:#1f2937">¿Salir del carrito?</div><div style="font-size:14px;color:#6b7280;margin:8px 0 20px">Se eliminarán los productos que agregaste.</div><button data-a="seguir" style="' + b + 'background:#0028ff;color:#fff">Seguir en mi carrito</button><button data-a="salir" style="' + b + 'background:none;color:#dc2626">Salir y vaciar carrito</button></div>';
+    f.onclick = function (ev) {
+      var a = ev.target.getAttribute("data-a");
+      if (!a && ev.target !== f) return;
+      f.remove();
+      if (a === "salir") { guardarCarrito([]); actualizarBadgeCarrito(); cambiarTab(0); }
+    };
+    document.body.appendChild(f);
   }, true);
 })();
