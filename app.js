@@ -131,7 +131,7 @@ function escucharTarifas() {
     if (!doc.exists) return;
     const d = doc.data();
     if (d.tope_aumento_pct) cfgTopePct = d.tope_aumento_pct;
-    if (d.envio_visible_max) cfgEnvioMax = d.envio_visible_max;
+    if (d.envio_visible_max != null) cfgEnvioMax = Number(d.envio_visible_max);
     if (d.ganancia_pedido) cfgGanancia = d.ganancia_pedido;
     if (d.ganancia_extra_pct) cfgExtraPct = d.ganancia_extra_pct;
     if (d.pedido_minimo) cfgMinimoLargo = d.pedido_minimo;
@@ -11032,8 +11032,7 @@ function lvNombreCant(nom) {
     hojas(document.body).forEach(function (el) {
       var t = el.textContent.trim(), m = /^🛵 ?L\. (\d+)$/.exec(t);
       if (m) {
-        el.textContent = Number(m[1]) ? "🛵 Envío L. " + m[1] : "🛵 Envío gratis";
-        if (!Number(m[1])) el.style.cssText += ";background:#16a34a!important;color:#fff!important";
+        var col = Number(m[1]) ? "#0028ff" : "#15803d"; el.innerHTML = '<svg width="22" height="16" viewBox="0 0 30 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 5h6M1 10h4M1 15h3"/><path fill="currentColor" d="M9 3h7v7H9z"/><path d="M9 14h11l3-9h3M23 5l3 11"/><circle cx="12" cy="17" r="3"/><circle cx="25" cy="17" r="3"/></svg><span>' + (Number(m[1]) ? "Envío L. " + m[1] : "Envío gratis") + '</span>'; el.style.cssText += ";display:inline-flex;align-items:center;gap:8px;background:#fff!important;color:" + col + "!important;font-weight:700;border-radius:999px";
         return;
       }
       var cero = /Envío L\. 0(\.00)?(?![\d.])/;
