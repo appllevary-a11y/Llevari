@@ -10911,7 +10911,7 @@ window.lvElegir = function (rId, p, q, linea, poner) {
   document.body.appendChild(box);
   calcularTarifa = function (km, sub, ext) {
     var t = base.apply(this, arguments);
-    if (sub > 0) box.textContent = "km=" + Number(km).toFixed(3) + " tramo=" + t.kmCobro + " pago=" + t.pago + " envio=" + t.envio + " aumento=" + t.aumento + " sub=" + sub + " | ganancia=" + cfgGanancia + " envMax=" + cfgEnvioMax + " pagos=" + cfgPagoKm.join(",");
+    if (sub > 0) box.textContent = "km=" + Number(km).toFixed(3) + " tramo=" + t.kmCobro + " pago=" + t.pago + " envio=" + t.envio + " aumento=" + t.aumento + " ruta=" + Object.keys(cacheKmRuta).filter(function(k){return cacheKmRuta[k]===km;}).join(";") + " sub=" + sub + " | ganancia=" + cfgGanancia + " envMax=" + cfgEnvioMax + " pagos=" + cfgPagoKm.join(",");
     return t;
   };
 })();
