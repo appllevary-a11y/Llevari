@@ -1,0 +1,13 @@
+/* LLV: abrir directo el producto desde "Lo mas pedido" */
+async function llvAbrirPlato(p, k) {
+  if (p.rCerrado) { alert({ titulo: p.rNom || "Local", mensaje: "Este local está cerrado actualmente" }); return; }
+  try {
+    const textos = Array.from(k.querySelectorAll("*")).filter(x => !x.children.length).map(x => x.textContent.trim());
+    const snap = await db.collection("restaurantes").doc(p.rId).collection("productos").get();
+    let d = null;
+    snap.forEach(doc => { const x = doc.data(); if (!d && textos.includes(String(x.nombre || "").trim())) d = x; });
+    if (!d) { alert("No se encontró el producto"); return; }
+    const img = formatearImagen(d.imagenHD || d.imagenUrl || p.rLogo);
+    mostrarPlatoPro(p.rId, p.rNom, d.nombre, d.descripcion || "", d.precio, img, d.opciones || "", p.rLat, p.rLon);
+  } catch (e) { alert("No se pudo abrir el producto, intenta de nuevo"); }
+}

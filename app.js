@@ -626,7 +626,7 @@ async function cargarInicioPrincipal() {
       (window.llvElegir || Array.from)(todosLosProductosCache).forEach(p => {
         const k = document.createElement("div"); k.className = "llv-mp-card";
         k.innerHTML = '<div class="llv-mp-img">' + (p.pImg ? '<img src="' + p.pImg + '" class="img-fill" loading="lazy" decoding="async" />' : '<svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#9AA3B2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6a2 2 0 0 0 2 2h3zM21 15v7"/></svg>') + '</div><b>' + esc(p.pNom) + '</b><small>' + esc((p.rNom || "").toUpperCase()) + '</small><div class="llv-mp-pie"><strong>L. ' + Math.round(precioVisible(p.pPrec, p.rLat, p.rLon)) + '</strong><span class="llv-mp-mas">+</span></div>';
-        k.onclick = () => abrirMenuRestaurante(p.rId, p.rNom, p.rLat, p.rLon, p.rLogo);
+        k.onclick = () => llvAbrirPlato(p, k);
         row.appendChild(k); });
     }, 700); }
 
@@ -11197,3 +11197,17 @@ function lvNombreCant(nom) {
   obs = new MutationObserver(revisar);
   mirar();
 })();
+
+/* LLV: abrir directo el producto desde "Lo mas pedido" */
+async function llvAbrirPlato(p, k) {
+  if (p.rCerrado) { alert({ titulo: p.rNom || "Local", mensaje: "Este local está cerrado actualmente" }); return; }
+  try {
+    const textos = Array.from(k.querySelectorAll("*")).filter(x => !x.children.length).map(x => x.textContent.trim());
+    const snap = await db.collection("restaurantes").doc(p.rId).collection("productos").get();
+    let d = null;
+    snap.forEach(doc => { const x = doc.data(); if (!d && textos.includes(String(x.nombre || "").trim())) d = x; });
+    if (!d) { alert("No se encontró el producto"); return; }
+    const img = formatearImagen(d.imagenHD || d.imagenUrl || p.rLogo);
+    mostrarPlatoPro(p.rId, p.rNom, d.nombre, d.descripcion || "", d.precio, img, d.opciones || "", p.rLat, p.rLon);
+  } catch (e) { alert("No se pudo abrir el producto, intenta de nuevo"); }
+}
