@@ -10938,3 +10938,25 @@ function lvNombreCant(nom) {
   for (var i = 0; i < r.length; i++) if (s.indexOf(r[i][0]) === 0) return r[i][1];
   return "unidades";
 }
+
+// LLV-ATRASCARRO: avisar antes de salir del carrito con atras o la flecha
+(function () {
+  function enCarrito() { return tabActualIndex === 1 && leerCarrito().length > 0; }
+  function preguntar() {
+    var b = document.querySelector('.nav-item[data-tab="0"]');
+    if (b) b.click();
+  }
+  window.addEventListener("popstate", function (e) {
+    var abierto = document.getElementById("lvSalir");
+    if (abierto) { e.stopImmediatePropagation(); abierto.remove(); return; }
+    var c = window.LLVNav ? window.LLVNav.capas() : [];
+    var arriba = c[c.length - 1] || "";
+    if (enCarrito() && /^(tab|vista\d+)$/.test(arriba)) { e.stopImmediatePropagation(); preguntar(); }
+  }, true);
+  window.addEventListener("click", function (e) {
+    var t = e.target;
+    if (!enCarrito() || !t || !t.closest || !t.closest("#contCarrito")) return;
+    var b = t.closest("button, a, span, div");
+    if (b && /^(←|❮|‹)$/.test(b.textContent.trim())) { e.stopImmediatePropagation(); e.preventDefault(); preguntar(); }
+  }, true);
+})();
