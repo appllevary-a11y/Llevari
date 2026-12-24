@@ -11494,7 +11494,13 @@ llvMenu = function (rId) {
     v.style.cssText = "position:fixed;inset:0;" +
       "z-index:2147483647;background:#000 center/contain no-repeat";
     v.style.backgroundImage = 'url("' + src + '")';
-    v.onclick = () => v.remove();
+    v.onclick = () => history.back();
+    history.pushState(history.state, "");
+    addEventListener("popstate", function cerrar(e) {
+      e.stopImmediatePropagation();
+      removeEventListener("popstate", cerrar, true);
+      v.remove();
+    }, true);
     document.body.appendChild(v);
   }
   setInterval(function () {
