@@ -2502,7 +2502,7 @@ function sumaAntojos(items) { return items.reduce(function (a, it) { if (esAntoj
       var l = [];
       snap.forEach(function (doc) {
         var x = doc.data() || {};
-        if (x.nombre && Number(x.precio) > 0) l.push({ comp: x.complemento === true, n: x.nombre, d: x.descripcion || "", p: Number(x.precio), img: formatearImagen(x.imagenHD || x.imagenUrl) });
+        if (x.nombre && Number(x.precio) > 0) l.push({ o: x.opciones || "", comp: x.complemento === true, n: x.nombre, d: x.descripcion || "", p: Number(x.precio), img: formatearImagen(x.imagenHD || x.imagenUrl) });
       });
       return l;
     } catch (e) { toast("No se pudieron cargar las sugerencias"); return []; }
@@ -2530,14 +2530,14 @@ function sumaAntojos(items) { return items.reduce(function (a, it) { if (esAntoj
     function pie() { no.textContent = leerCarrito().some(function (i) { return i.rId === rId && esAntojo(i); }) ? "Continuar ➔" : "No, gracias"; }
 
     function poner(p, q) {
-      var a = leerCarrito(), i = linea(a, p);
+      var a = leerCarrito(), i = linea(a, p); if (window.lvElegir && window.lvElegir(rId, p, q, i < 0 ? null : a[i], poner)) return;
       if (i < 0) {
         if (q < 1) return;
         descCarritoTemp = p.d;
-        extraCarritoTemp = 0;
+        extraCarritoTemp = p.sel ? p.sel.extra : 0;
         marcarAntojo(rId, p.n);
         if (p.comp) localStorage.setItem("lv_comps", JSON.stringify(lista("lv_comps").concat(claveAntojo(rId, p.n))));
-        agregarAlCarrito(rId, base.rNom, "1x " + p.n, p.p, "", p.img, base.lat, base.lon);
+        agregarAlCarrito(rId, base.rNom, (p.sel ? p.sel.q : 1) + "x " + p.n, p.sel ? p.sel.total : p.p, p.sel ? p.sel.ops : "", p.img, base.lat, base.lon);
         toast("🛒 Agregado al carrito");
       } else {
         if (q < 1) a.splice(i, 1);
