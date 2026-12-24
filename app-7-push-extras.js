@@ -456,7 +456,7 @@ function llvGuiaAndroid() {
         items = [];
         snap.forEach(doc => {
           const x = doc.data();
-          items.push({ pComp: x.complemento === true, pNom: x.nombre, pDesc: x.descripcion || "", pPrec: Number(x.precio) || 0, pImg: formatearImagen(x.imagenHD || x.imagenUrl), pOps: x.opciones || "" });
+          items.push({ pComp: x.complemento === true, pNom: x.nombre, pDesc: x.descripcion || "", pPrec: Number(x.precio) || 0, pImg: ((x.imagenHD || x.imagenUrl) ? formatearImagen(x.imagenHD || x.imagenUrl) : llvIcono(x.nombre)), pOps: x.opciones || "" });
         });
       } catch (e) { return; }
     }
@@ -2502,7 +2502,7 @@ function sumaAntojos(items) { return items.reduce(function (a, it) { if (esAntoj
       var l = [];
       snap.forEach(function (doc) {
         var x = doc.data() || {};
-        if (x.nombre && Number(x.precio) > 0) l.push({ o: x.opciones || "", comp: x.complemento === true, n: x.nombre, d: x.descripcion || "", p: Number(x.precio), img: formatearImagen(x.imagenHD || x.imagenUrl) });
+        if (x.nombre && Number(x.precio) > 0) l.push({ o: x.opciones || "", comp: x.complemento === true, n: x.nombre, d: x.descripcion || "", p: Number(x.precio), img: ((x.imagenHD || x.imagenUrl) ? formatearImagen(x.imagenHD || x.imagenUrl) : llvIcono(x.nombre)) });
       });
       return l;
     } catch (e) { toast("No se pudieron cargar las sugerencias"); return []; }
@@ -2914,7 +2914,7 @@ function llvConCarga(fn) {
             var x = pd.data();
             if (n >= 3 || !x.nombre || !(x.precio > 0) || x.complemento === true) return;
             n++;
-            pool.push({ rId: d.id, rNom: r.nombre, rLat: r.latitud || 0, rLon: r.longitud || 0, rLogo: formatearImagen(r.logoUrl), rCerrado: false, pComp: false, pNom: x.nombre, pDesc: x.descripcion || "", pPrec: x.precio, pImg: formatearImagen(x.imagenHD || x.imagenUrl || r.logoUrl), pOps: x.opciones || "" });
+            pool.push({ rId: d.id, rNom: r.nombre, rLat: r.latitud || 0, rLon: r.longitud || 0, rLogo: formatearImagen(r.logoUrl), rCerrado: false, pComp: false, pNom: x.nombre, pDesc: x.descripcion || "", pPrec: x.precio, pImg: ((x.imagenHD || x.imagenUrl) ? formatearImagen(x.imagenHD || x.imagenUrl) : llvIcono(x.nombre)), pOps: x.opciones || "" });
           });
         }).catch(function (e) { console.error(e); });
       });

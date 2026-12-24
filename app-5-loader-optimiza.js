@@ -448,7 +448,7 @@ if (window.MutationObserver) {
            bajados.push({
              rId: rId, rNom: rNom, rLat: rLat, rLon: rLon, rLogo: formatearImagen(logoUrl),
              pComp: pt.complemento === true, pNom: pt.nombre, pDesc: pt.descripcion || "", pPrec: pt.precio,
-             pImg: formatearImagen(pt.imagenHD || pt.imagenUrl || logoUrl), pOps: pt.opciones || ""
+             pImg: ((pt.imagenHD || pt.imagenUrl) ? formatearImagen(pt.imagenHD || pt.imagenUrl) : llvIcono(pt.nombre)), pOps: pt.opciones || ""
            });
         });
         if (!todosLosProductosCache.some(x => x.rId === rId)) bajados.forEach(b => todosLosProductosCache.push(b));

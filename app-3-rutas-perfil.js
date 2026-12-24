@@ -925,7 +925,7 @@ async function cargarSugerenciasPlato(token) {
       items = [];
       snap.forEach(doc => {
         const x = doc.data();
-        items.push({ pComp: x.complemento === true, pNom: x.nombre, pDesc: x.descripcion || "", pPrec: Number(x.precio) || 0, pImg: formatearImagen(x.imagenHD || x.imagenUrl), pOps: x.opciones || "" });
+        items.push({ pComp: x.complemento === true, pNom: x.nombre, pDesc: x.descripcion || "", pPrec: Number(x.precio) || 0, pImg: ((x.imagenHD || x.imagenUrl) ? formatearImagen(x.imagenHD || x.imagenUrl) : llvIcono(x.nombre)), pOps: x.opciones || "" });
       });
     } catch (e) { return; }
   }

@@ -688,7 +688,7 @@ async function cargarInicioPrincipal() {
           const itemProd = {
             rId: doc.id, rNom: r.nombre, rLat, rLon, rLogo: formatearImagen(r.logoUrl), rCerrado: cerrado,
             pComp: pData.complemento === true, pNom: pData.nombre, pDesc: pData.descripcion || "",
-            pPrec: pData.precio, pImg: formatearImagen(pData.imagenHD || pData.imagenUrl || r.logoUrl),
+            pPrec: pData.precio, pImg: ((pData.imagenHD || pData.imagenUrl) ? formatearImagen(pData.imagenHD || pData.imagenUrl) : llvIcono(pData.nombre)),
             pOps: pData.opciones || ""
           };
           todosLosProductosCache.push(itemProd);
@@ -789,7 +789,7 @@ async function abrirMenuRestaurante(rId, rNom, rLat, rLon, logoUrl) {
   snap.forEach(doc => {
     const p = doc.data();
     const finalPrice = precioVisible(p.precio, rLat, rLon);
-    const imgSrc = formatearImagen(p.imagenHD || p.imagenUrl || logoUrl);
+    const imgSrc = ((p.imagenHD || p.imagenUrl) ? formatearImagen(p.imagenHD || p.imagenUrl) : llvIcono(p.nombre));
     const row = document.createElement("div");
     row.className = "product-row-card";
     row.innerHTML = `

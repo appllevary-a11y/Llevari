@@ -64,7 +64,7 @@
         if (x.complemento !== true || !x.nombre) return;
         if (x.nombre === d.plato) { propio = true; return; }
         if (!(Number(x.precio) > 0)) return;
-        items.push({ pNom: x.nombre, pDesc: x.descripcion || "", pPrec: Number(x.precio) || 0, pImg: formatearImagen(x.imagenHD || x.imagenUrl) });
+        items.push({ pNom: x.nombre, pDesc: x.descripcion || "", pPrec: Number(x.precio) || 0, pImg: ((x.imagenHD || x.imagenUrl) ? formatearImagen(x.imagenHD || x.imagenUrl) : llvIcono(x.nombre)) });
       });
       if (propio || !items.length) return;
       var wrap = document.createElement("div");

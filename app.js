@@ -688,7 +688,7 @@ async function cargarInicioPrincipal() {
           const itemProd = {
             rId: doc.id, rNom: r.nombre, rLat, rLon, rLogo: formatearImagen(r.logoUrl), rCerrado: cerrado,
             pComp: pData.complemento === true, pNom: pData.nombre, pDesc: pData.descripcion || "",
-            pPrec: pData.precio, pImg: formatearImagen(pData.imagenHD || pData.imagenUrl || r.logoUrl),
+            pPrec: pData.precio, pImg: ((pData.imagenHD || pData.imagenUrl) ? formatearImagen(pData.imagenHD || pData.imagenUrl) : llvIcono(pData.nombre)),
             pOps: pData.opciones || ""
           };
           todosLosProductosCache.push(itemProd);
@@ -789,7 +789,7 @@ async function abrirMenuRestaurante(rId, rNom, rLat, rLon, logoUrl) {
   snap.forEach(doc => {
     const p = doc.data();
     const finalPrice = precioVisible(p.precio, rLat, rLon);
-    const imgSrc = formatearImagen(p.imagenHD || p.imagenUrl || logoUrl);
+    const imgSrc = ((p.imagenHD || p.imagenUrl) ? formatearImagen(p.imagenHD || p.imagenUrl) : llvIcono(p.nombre));
     const row = document.createElement("div");
     row.className = "product-row-card";
     row.innerHTML = `
@@ -3110,7 +3110,7 @@ async function cargarSugerenciasPlato(token) {
       items = [];
       snap.forEach(doc => {
         const x = doc.data();
-        items.push({ pComp: x.complemento === true, pNom: x.nombre, pDesc: x.descripcion || "", pPrec: Number(x.precio) || 0, pImg: formatearImagen(x.imagenHD || x.imagenUrl), pOps: x.opciones || "" });
+        items.push({ pComp: x.complemento === true, pNom: x.nombre, pDesc: x.descripcion || "", pPrec: Number(x.precio) || 0, pImg: ((x.imagenHD || x.imagenUrl) ? formatearImagen(x.imagenHD || x.imagenUrl) : llvIcono(x.nombre)), pOps: x.opciones || "" });
       });
     } catch (e) { return; }
   }
@@ -4468,7 +4468,7 @@ if (window.MutationObserver) {
            bajados.push({
              rId: rId, rNom: rNom, rLat: rLat, rLon: rLon, rLogo: formatearImagen(logoUrl),
              pComp: pt.complemento === true, pNom: pt.nombre, pDesc: pt.descripcion || "", pPrec: pt.precio,
-             pImg: formatearImagen(pt.imagenHD || pt.imagenUrl || logoUrl), pOps: pt.opciones || ""
+             pImg: ((pt.imagenHD || pt.imagenUrl) ? formatearImagen(pt.imagenHD || pt.imagenUrl) : llvIcono(pt.nombre)), pOps: pt.opciones || ""
            });
         });
         if (!todosLosProductosCache.some(x => x.rId === rId)) bajados.forEach(b => todosLosProductosCache.push(b));
@@ -5170,7 +5170,7 @@ if (window.MutationObserver) {
     const r = [];
     snap.forEach(function (d) {
       const pt = d.data();
-      if (pt.nombre && pt.precio > 0) r.push({ rId: rId, rNom: rNom, rLat: rLat, rLon: rLon, rLogo: formatearImagen(logoUrl), rCerrado: false, pComp: pt.complemento === true, pNom: pt.nombre, pDesc: pt.descripcion || "", pPrec: pt.precio, pImg: formatearImagen(pt.imagenHD || pt.imagenUrl || logoUrl), pOps: pt.opciones || "" });
+      if (pt.nombre && pt.precio > 0) r.push({ rId: rId, rNom: rNom, rLat: rLat, rLon: rLon, rLogo: formatearImagen(logoUrl), rCerrado: false, pComp: pt.complemento === true, pNom: pt.nombre, pDesc: pt.descripcion || "", pPrec: pt.precio, pImg: ((pt.imagenHD || pt.imagenUrl) ? formatearImagen(pt.imagenHD || pt.imagenUrl) : llvIcono(pt.nombre)), pOps: pt.opciones || "" });
     });
     return r;
   }
@@ -5292,7 +5292,7 @@ if (window.MutationObserver) {
     const t0 = performance.now();
     const docs = await pedirRest(rId);
     const items = (docs || []).filter(function (pt) { return pt.nombre && pt.precio > 0; }).map(function (pt) {
-      return { rId: rId, rNom: rNom, rLat: rLat, rLon: rLon, rLogo: formatearImagen(logoUrl), rCerrado: false, pComp: pt.complemento === true, pNom: pt.nombre, pDesc: pt.descripcion || "", pPrec: pt.precio, pImg: formatearImagen(pt.imagenHD || pt.imagenUrl || logoUrl), pOps: pt.opciones || "" };
+      return { rId: rId, rNom: rNom, rLat: rLat, rLon: rLon, rLogo: formatearImagen(logoUrl), rCerrado: false, pComp: pt.complemento === true, pNom: pt.nombre, pDesc: pt.descripcion || "", pPrec: pt.precio, pImg: ((pt.imagenHD || pt.imagenUrl) ? formatearImagen(pt.imagenHD || pt.imagenUrl) : llvIcono(pt.nombre)), pOps: pt.opciones || "" };
     });
     if (!items.length) return _o.apply(this, args);
     todosLosProductosCache.push.apply(todosLosProductosCache, items);
@@ -5776,7 +5776,7 @@ function llvGuiaAndroid() {
         items = [];
         snap.forEach(doc => {
           const x = doc.data();
-          items.push({ pComp: x.complemento === true, pNom: x.nombre, pDesc: x.descripcion || "", pPrec: Number(x.precio) || 0, pImg: formatearImagen(x.imagenHD || x.imagenUrl), pOps: x.opciones || "" });
+          items.push({ pComp: x.complemento === true, pNom: x.nombre, pDesc: x.descripcion || "", pPrec: Number(x.precio) || 0, pImg: ((x.imagenHD || x.imagenUrl) ? formatearImagen(x.imagenHD || x.imagenUrl) : llvIcono(x.nombre)), pOps: x.opciones || "" });
         });
       } catch (e) { return; }
     }
@@ -7822,7 +7822,7 @@ function sumaAntojos(items) { return items.reduce(function (a, it) { if (esAntoj
       var l = [];
       snap.forEach(function (doc) {
         var x = doc.data() || {};
-        if (x.nombre && Number(x.precio) > 0) l.push({ o: x.opciones || "", comp: x.complemento === true, n: x.nombre, d: x.descripcion || "", p: Number(x.precio), img: formatearImagen(x.imagenHD || x.imagenUrl) });
+        if (x.nombre && Number(x.precio) > 0) l.push({ o: x.opciones || "", comp: x.complemento === true, n: x.nombre, d: x.descripcion || "", p: Number(x.precio), img: ((x.imagenHD || x.imagenUrl) ? formatearImagen(x.imagenHD || x.imagenUrl) : llvIcono(x.nombre)) });
       });
       return l;
     } catch (e) { toast("No se pudieron cargar las sugerencias"); return []; }
@@ -8234,7 +8234,7 @@ function llvConCarga(fn) {
             var x = pd.data();
             if (n >= 3 || !x.nombre || !(x.precio > 0) || x.complemento === true) return;
             n++;
-            pool.push({ rId: d.id, rNom: r.nombre, rLat: r.latitud || 0, rLon: r.longitud || 0, rLogo: formatearImagen(r.logoUrl), rCerrado: false, pComp: false, pNom: x.nombre, pDesc: x.descripcion || "", pPrec: x.precio, pImg: formatearImagen(x.imagenHD || x.imagenUrl || r.logoUrl), pOps: x.opciones || "" });
+            pool.push({ rId: d.id, rNom: r.nombre, rLat: r.latitud || 0, rLon: r.longitud || 0, rLogo: formatearImagen(r.logoUrl), rCerrado: false, pComp: false, pNom: x.nombre, pDesc: x.descripcion || "", pPrec: x.precio, pImg: ((x.imagenHD || x.imagenUrl) ? formatearImagen(x.imagenHD || x.imagenUrl) : llvIcono(x.nombre)), pOps: x.opciones || "" });
           });
         }).catch(function (e) { console.error(e); });
       });
@@ -8423,7 +8423,7 @@ function llvConCarga(fn) {
         if (x.complemento !== true || !x.nombre) return;
         if (x.nombre === d.plato) { propio = true; return; }
         if (!(Number(x.precio) > 0)) return;
-        items.push({ pNom: x.nombre, pDesc: x.descripcion || "", pPrec: Number(x.precio) || 0, pImg: formatearImagen(x.imagenHD || x.imagenUrl) });
+        items.push({ pNom: x.nombre, pDesc: x.descripcion || "", pPrec: Number(x.precio) || 0, pImg: ((x.imagenHD || x.imagenUrl) ? formatearImagen(x.imagenHD || x.imagenUrl) : llvIcono(x.nombre)) });
       });
       if (propio || !items.length) return;
       var wrap = document.createElement("div");
@@ -11207,7 +11207,24 @@ async function llvAbrirPlato(p, k) {
     let d = null;
     snap.forEach(doc => { const x = doc.data(); if (!d && textos.includes(String(x.nombre || "").trim())) d = x; });
     if (!d) { alert("No se encontró el producto"); return; }
-    const img = formatearImagen(d.imagenHD || d.imagenUrl || p.rLogo);
+    const img = ((d.imagenHD || d.imagenUrl) ? formatearImagen(d.imagenHD || d.imagenUrl) : llvIcono(d.nombre));
     mostrarPlatoPro(p.rId, p.rNom, d.nombre, d.descripcion || "", d.precio, img, d.opciones || "", p.rLat, p.rLon);
   } catch (e) { alert("No se pudo abrir el producto, intenta de nuevo"); }
+}
+
+/* LLV-ICONO: dibujo para productos sin foto */
+function llvIcono(nombre) {
+  const n = String(nombre || "").toLowerCase();
+  const tipos = [
+    [/hamburg|burger/, '<path d="M4 10a8 6 0 0 1 16 0zM3 13.500h18M4 17h16a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z"/>'],
+    [/pizza/, '<path d="M12 21L3 6q9-5 18 0zM5 9q7-3 14 0"/><circle cx="10" cy="11" r="1"/><circle cx="13" cy="15" r="1"/>'],
+    [/taco|burrito|pupusa|torta|quesadilla|baleada/, '<path d="M3 18a9 10 0 0 1 18 0zM6 11l2-2 2 1 2-2 2 2 2-1 2 2"/>'],
+    [/pollo|alita|chicken/, '<path d="M14 4a5.500 5.500 0 0 1 2 10c-3 1-4 0-6 1l-3-3c1-2 0-3 1-5a5.500 5.500 0 0 1 6-3zM8.500 13.500L5 17m0 0a2 2 0 1 0-1 2a2 2 0 1 0 2 1a2 2 0 0 0-1-3"/>'],
+    [/refresco|bebida|jugo|soda|coca|pepsi|agua|caf[eé]|licuado|horchata/, '<path d="M6 8h12l-1.500 13h-9zM5 8h14M12 8l2-6h3"/>'],
+    [/pastel|postre|helado|dona|cake/, '<path d="M7 11a5 5 0 0 1 10 0zM7 11l5 11 5-11"/>']
+  ];
+  const t = tipos.find(x => x[0].test(n));
+  const d = t ? t[1] : '<path d="M3 17h18M5 17a7 7 0 0 1 14 0M12 10V8M10.500 7h3M5 20h14"/>';
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="400" height="400"><rect width="48" height="48" fill="#E9EDFF"/><g transform="translate(12 12)" fill="none" stroke="#3D5AFE" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">' + d + '</g></svg>';
+  return "data:image/svg+xml," + encodeURIComponent(svg);
 }

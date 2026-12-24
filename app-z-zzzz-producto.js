@@ -7,7 +7,7 @@ async function llvAbrirPlato(p, k) {
     let d = null;
     snap.forEach(doc => { const x = doc.data(); if (!d && textos.includes(String(x.nombre || "").trim())) d = x; });
     if (!d) { alert("No se encontró el producto"); return; }
-    const img = formatearImagen(d.imagenHD || d.imagenUrl || p.rLogo);
+    const img = ((d.imagenHD || d.imagenUrl) ? formatearImagen(d.imagenHD || d.imagenUrl) : llvIcono(d.nombre));
     mostrarPlatoPro(p.rId, p.rNom, d.nombre, d.descripcion || "", d.precio, img, d.opciones || "", p.rLat, p.rLon);
   } catch (e) { alert("No se pudo abrir el producto, intenta de nuevo"); }
 }
