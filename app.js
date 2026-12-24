@@ -11047,3 +11047,32 @@ function lvNombreCant(nom) {
   }).observe(document.body, { childList: true, subtree: true, characterData: true });
   banner(); envio();
 })();
+
+// LLV-DIAS: productos con nombre de dia solo se ven ese dia
+(function () {
+  var D = ["domingo", "lunes", "martes", "miercoles", "jueves", "viernes", "sabado"];
+  function deHoy(nombre) {
+    var s = String(nombre || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    var dias = s.match(/\b(domingos?|lunes|martes|miercoles|jueves|viernes|sabados?)\b/g);
+    if (!dias) return true;
+    var n = dias.map(function (d) { return D.indexOf(D.indexOf(d) >= 0 ? d : d.replace(/s$/, "")); });
+    var hoy = new Date().getDay();
+    var rango = /\b(domingo|lunes|martes|miercoles|jueves|viernes|sabado) a (domingo|lunes|martes|miercoles|jueves|viernes|sabado)\b/.exec(s);
+    if (rango) { var a = D.indexOf(rango[1]), b = D.indexOf(rango[2]); return (hoy - a + 7) % 7 <= (b - a + 7) % 7; }
+    return n.indexOf(hoy) >= 0;
+  }
+  function sirve(doc) {
+    if (!doc.ref || doc.ref.parent.id !== "productos") return true;
+    return deHoy((doc.data() || {}).nombre);
+  }
+  var P = firebase.firestore.QuerySnapshot.prototype;
+  var lista = Object.getOwnPropertyDescriptor(P, "docs");
+  Object.defineProperty(P, "docs", { configurable: true, get: function () { return lista.get.call(this).filter(sirve); } });
+  var cada = P.forEach;
+  P.forEach = function (fn, ctx) { return cada.call(this, function (doc) { if (sirve(doc)) fn.call(ctx, doc); }); };
+  function limpiar() {
+    for (var i = todosLosProductosCache.length - 1; i >= 0; i--) if (!deHoy(todosLosProductosCache[i].pNom)) todosLosProductosCache.splice(i, 1);
+  }
+  limpiar();
+  setInterval(limpiar, 1500);
+})();
