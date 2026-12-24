@@ -41,7 +41,7 @@
       const on = puestas.indexOf(op) >= 0;
       const b = document.createElement("button");
       b.type = "button";
-      b.dataset.lvn = "1";
+      b.dataset.lvn = "1"; b.dataset.on = on ? "1" : "0";
       b.textContent = (on ? "✓ " : "") + op;
       b.style.cssText = "border-radius:8px;padding:8px 13px;font-size:13px;font-weight:600;font-family:inherit;border:1px solid "
         + (on ? "#0028ff;background:#0028ff;color:#fff" : "#D5D8E2;background:transparent;color:#3A3F50");
