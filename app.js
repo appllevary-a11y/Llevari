@@ -4764,13 +4764,15 @@ if (window.MutationObserver) {
 
   window.addEventListener("popstate", e => {
     histDepth = (e.state && e.state.llv) || 0;
+    const vp = document.getElementById("llvVista");
+    if (vp) { vp.remove(); return; }
     if (window.llvAtrasCarrito && window.llvAtrasCarrito()) return;
     if (esperando) { esperando = false; return; }
     const mp = document.getElementById("modalPlatoPro");
     if (mp && !mp.classList.contains("hidden")) { mp.classList.add("hidden"); return; }
     const L = capas();
     if (L.length) cerrarCapa(L[L.length - 1]);
-    else llvSalirApp(histDepth);
+    else { llvSalirApp(histDepth); esperando = true; history.forward(); }
     agendar();
   });
 
@@ -11496,13 +11498,8 @@ llvMenu = function (rId) {
     v.style.cssText = "position:fixed;inset:0;" +
       "z-index:2147483647;background:#000 center/contain no-repeat";
     v.style.backgroundImage = 'url("' + src + '")';
-    v.onclick = () => history.back();
-    history.pushState(history.state, "");
-    addEventListener("popstate", function cerrar(e) {
-      e.stopImmediatePropagation();
-      removeEventListener("popstate", cerrar, true);
-      v.remove();
-    }, true);
+    v.id = "llvVista";
+    v.onclick = () => v.remove();
     document.body.appendChild(v);
   }
   setInterval(function () {
@@ -11535,7 +11532,7 @@ llvMenu = function (rId) {
 function llvSalirApp(d) {
   const tab = document.querySelector(".nav-item[data-tab].active");
   if (tab && tab.getAttribute("data-tab") !== "0") { cambiarTab(0); return; }
-  if (document.getElementById("llvSalirApp")) { history.go(-(d + 1)); return; }
+  if (document.getElementById("llvSalirApp")) return;
   const f = document.createElement("div");
   f.id = "llvSalirApp";
   f.style.cssText = "position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center";

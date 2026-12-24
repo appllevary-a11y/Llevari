@@ -156,12 +156,14 @@
 
   window.addEventListener("popstate", e => {
     histDepth = (e.state && e.state.llv) || 0;
+    const vp = document.getElementById("llvVista");
+    if (vp) { vp.remove(); return; }
     if (esperando) { esperando = false; return; }
     const mp = document.getElementById("modalPlatoPro");
     if (mp && !mp.classList.contains("hidden")) { mp.classList.add("hidden"); return; }
     const L = capas();
     if (L.length) cerrarCapa(L[L.length - 1]);
-    else llvSalirApp(histDepth);
+    else { llvSalirApp(histDepth); esperando = true; history.forward(); }
     agendar();
   });
 
@@ -716,7 +718,7 @@ function armarProductosDetalleWeb() {
 function llvSalirApp(d) {
   const tab = document.querySelector(".nav-item[data-tab].active");
   if (tab && tab.getAttribute("data-tab") !== "0") { cambiarTab(0); return; }
-  if (document.getElementById("llvSalirApp")) { history.go(-(d + 1)); return; }
+  if (document.getElementById("llvSalirApp")) return;
   const f = document.createElement("div");
   f.id = "llvSalirApp";
   f.style.cssText = "position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center";

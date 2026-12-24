@@ -6,13 +6,8 @@
     v.style.cssText = "position:fixed;inset:0;" +
       "z-index:2147483647;background:#000 center/contain no-repeat";
     v.style.backgroundImage = 'url("' + src + '")';
-    v.onclick = () => history.back();
-    history.pushState(history.state, "");
-    addEventListener("popstate", function cerrar(e) {
-      e.stopImmediatePropagation();
-      removeEventListener("popstate", cerrar, true);
-      v.remove();
-    }, true);
+    v.id = "llvVista";
+    v.onclick = () => v.remove();
     document.body.appendChild(v);
   }
   setInterval(function () {
