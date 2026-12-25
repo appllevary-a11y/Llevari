@@ -1,5 +1,6 @@
 ;(function () {
   const antes = cambiarTab;
+  let atrasT = 0; window.addEventListener("popstate", function () { atrasT = Date.now(); }, true);
   function aviso(salir) {
     if (document.getElementById("lvSalir")) return;
     const f = document.createElement("div");
@@ -25,7 +26,7 @@
   cambiarTab = function (idx) {
     const ev = window.event;
     const toco = ev && ev.target && ev.target.closest && ev.target.closest(".nav-item[data-tab]");
-    if (toco && tabActualIndex === 1 && idx !== 1 && leerCarrito().length) {
+    if ((toco || Date.now() - atrasT < 500) && tabActualIndex === 1 && idx !== 1 && leerCarrito().length) {
       aviso(function () { guardarCarrito([]); actualizarBadgeCarrito(); antes(idx); });
       return;
     }

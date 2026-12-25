@@ -131,7 +131,7 @@ function escucharTarifas() {
     if (!doc.exists) return;
     const d = doc.data();
     if (d.tope_aumento_pct) cfgTopePct = d.tope_aumento_pct;
-    if (d.envio_visible_max != null) cfgEnvioMax = Number(d.envio_visible_max);
+    if (d.envio_visible_max) cfgEnvioMax = d.envio_visible_max;
     if (d.ganancia_pedido) cfgGanancia = d.ganancia_pedido;
     if (d.ganancia_extra_pct) cfgExtraPct = d.ganancia_extra_pct;
     if (d.pedido_minimo) cfgMinimoLargo = d.pedido_minimo;
@@ -4766,7 +4766,6 @@ if (window.MutationObserver) {
     histDepth = (e.state && e.state.llv) || 0;
     const vp = document.getElementById("llvVista");
     if (vp) { vp.remove(); return; }
-    if (window.llvAtrasCarrito && window.llvAtrasCarrito()) return;
     if (esperando) { esperando = false; return; }
     const mp = document.getElementById("modalPlatoPro");
     if (mp && !mp.classList.contains("hidden")) { mp.classList.add("hidden"); return; }
@@ -5322,6 +5321,27 @@ function armarProductosDetalleWeb() {
   return r;
 }
 
+
+/* LLV-SALIR-APP */
+function llvSalirApp(d) {
+  const tab = document.querySelector(".nav-item[data-tab].active");
+  if (tab && tab.getAttribute("data-tab") !== "0") { cambiarTab(0); return; }
+  if (document.getElementById("llvSalirApp")) return;
+  const f = document.createElement("div");
+  f.id = "llvSalirApp";
+  f.style.cssText = "position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center";
+  const bt = "display:block;width:100%;height:48px;border:0;border-radius:14px;font-weight:700;font-size:15px;margin-top:10px;";
+  f.innerHTML = '<div style="width:78%;max-width:340px;background:#fff;color:#1f2937;border-radius:24px;padding:22px;text-align:center"><b style="font-size:19px">¿Quieres salir?</b>' +
+    '<button data-a="no" style="' + bt + 'background:#0028ff;color:#fff">Quedarme</button>' +
+    '<button data-a="si" style="' + bt + 'background:none;color:#dc2626">Sí, salir</button></div>';
+  f.onclick = e => {
+    const a = e.target.getAttribute("data-a");
+    if (!a && e.target !== f) return;
+    f.remove();
+    if (a === "si") history.go(-(((history.state && history.state.llv) || 0) + 1));
+  };
+  document.body.appendChild(f);
+}
 /* ===== PUSH FCM WEB + INSTALAR PWA ===== */
 const LLV_VAPID = "BAV0edsgJB5Ho1skokgH6mlBmODdTIggx0KflIlvZem97epTj0mX_0SneY-6IkkSNQwBNU_wDmqjniHf1wrIBl4";
 let llvPushTok = null, llvMsgFg = false, llvInstEvt = null;
@@ -8274,6 +8294,8 @@ function llvConCarga(fn) {
 })();
 /* LLV-SUGX-FIN */
 
+function llvAzar(p) { var m = window.llvMezcla || (window.llvMezcla = {}), k = p.rId + '|' + p.pNom; return k in m ? m[k] : (m[k] = Math.random() * 150); }
+
 /* LLV-ESTADO-RAPIDO: abierto/cerrado en tarjetas, al instante */
 (function () {
   var ES = {}, un = null, raf = 0;
@@ -9632,8 +9654,8 @@ window.llvBadge = function (e, v) {
       .then(function () { verificando = false; });
   }
 
-  setTimeout(revisar, 4000);
-  setInterval(revisar, 30000);
+  setTimeout(revisar, 20000);
+  setInterval(revisar, 300000);
   document.addEventListener("visibilitychange", function () {
     if (!document.hidden) setTimeout(revisar, 800);
   });
@@ -10209,7 +10231,8 @@ window.llvBadge = function (e, v) {
       let color = getComputedStyle(document.body).backgroundColor;
       if (color === "rgba(0, 0, 0, 0)") color = matchMedia("(prefers-color-scheme: dark)").matches ? "#111014" : "#ffffff";
       try { sessionStorage.setItem("lvMismaVisita", "1"); sessionStorage.setItem("lvZona", color); } catch (e) {}
-      setTimeout(function () { try { cargarInicioPrincipal(); } catch (e) {} }, 300); /*LLV-NORECARGA*/
+      if (window.lvVelo) window.lvVelo(color, true);
+      setTimeout(function () { location.reload(); }, 1500);
     }
     return r;
   };
@@ -10757,11 +10780,12 @@ window.lvElegir = function (rId, p, q, linea, poner) {
 })();
 ;(function () {
   const antes = cambiarTab;
+  let atrasT = 0; window.addEventListener("popstate", function () { atrasT = Date.now(); }, true);
   function aviso(salir) {
     if (document.getElementById("lvSalir")) return;
     const f = document.createElement("div");
     f.id = "lvSalir";
-    f.style.cssText = "position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.55);display:flex;touch-action:none;align-items:flex-end;justify-content:center";
+    f.style.cssText = "position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center";
     const boton = "display:block;width:100%;border:0;cursor:pointer;font-family:inherit;font-weight:700;";
     f.innerHTML = '<div role="dialog" aria-modal="true" style="width:100%;max-width:480px;background:#fff;border-radius:28px 28px 0 0;padding:12px 24px calc(16px + env(safe-area-inset-bottom));text-align:center">'
       + '<div style="width:40px;height:4px;border-radius:2px;background:#d1d5db;margin:0 auto 24px"></div>'
@@ -10773,7 +10797,7 @@ window.lvElegir = function (rId, p, q, linea, poner) {
       + '<button data-a="salir" style="' + boton + 'margin-top:4px;height:48px;background:none;color:#dc2626;font-size:14px">Salir y vaciar carrito</button></div>';
     f.onclick = function (ev) {
       const a = ev.target.getAttribute("data-a");
-      if (a === null) return;
+      if (a === null && ev.target !== f) return;
       f.remove();
       if (a === "salir") salir();
     };
@@ -10782,7 +10806,7 @@ window.lvElegir = function (rId, p, q, linea, poner) {
   cambiarTab = function (idx) {
     const ev = window.event;
     const toco = ev && ev.target && ev.target.closest && ev.target.closest(".nav-item[data-tab]");
-    if (toco && tabActualIndex === 1 && idx !== 1 && leerCarrito().length) {
+    if ((toco || Date.now() - atrasT < 500) && tabActualIndex === 1 && idx !== 1 && leerCarrito().length) {
       aviso(function () { guardarCarrito([]); actualizarBadgeCarrito(); antes(idx); });
       return;
     }
@@ -10912,845 +10936,6 @@ window.lvElegir = function (rId, p, q, linea, poner) {
   new MutationObserver(dibujar).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
   dibujar();
 })();
-
-
-// LLV-CANT: cantidad minima en la fila del menu, igual que la app
-(function () {
-  var base = precioVisible, datos = {};
-  precioVisible = function (p, la, lo) {
-    var v = base.apply(this, arguments);
-    datos[Number(v).toFixed(2)] = { p: Number(p), la: la, lo: lo };
-    return v;
-  };
-  function marcar() {
-    document.querySelectorAll(".product-row-card .product-price").forEach(function (el) {
-      if (el.dataset.cant) return;
-      var m = /^L\. (\d+\.\d\d)$/.exec(el.textContent.trim()), d = m && datos[m[1]];
-      if (!d) return;
-      el.dataset.cant = "1";
-      var km = kmHaciaSync(d.la, d.lo), n = 1;
-      var aum = function () { return calcularTarifa(km, Math.round(d.p * n), 0).aumento; };
-      while (d.p < 80 && Math.ceil(km) >= cfgKmMinimo && n < 5 && aum() > 0.8 * d.p * n) n++;
-      if (n > 1) el.textContent = n + " " + lvNombreCant((el.closest(".product-row-card").querySelector("h4") || {}).textContent) + " · L. " + (Math.round(d.p * n) + aum());
-    });
-  }
-  new MutationObserver(marcar).observe(document.body, { childList: true, subtree: true });
-  marcar();
-})();
-
-// LLV-PAL: palabra segun el producto
-function lvNombreCant(nom) {
-  var s = String(nom || "").toLowerCase().trim().replace(/é/g, "e").replace(/á/g, "a") + " ", p = " " + s;
-  if (p.indexOf(" combo") >= 0) return "combos";
-  if (p.indexOf(" pack") >= 0 || p.indexOf(" paquete") >= 0) return "packs";
-  if (p.indexOf(" orden") >= 0) return "órdenes";
-  var r = [["cafe","cafés"],["capuchino","capuchinos"],["cappuccino","capuchinos"],["latte","lattes"],["frappe","frappés"],["dona","donas"],["taco","tacos"],["baleada","baleadas"],["pupusa","pupusas"],["hamburguesa","hamburguesas"],["burrito","burritos"],["pizza","pizzas"],["batido","batidos"],["licuado","licuados"],["jugo","jugos"],["refresco","bebidas"],["bebida","bebidas"],["bubble tea","bebidas"],["te ","bebidas"]];
-  for (var i = 0; i < r.length; i++) if (s.indexOf(r[i][0]) === 0) return r[i][1];
-  return "unidades";
-}
-
-// LLV-ATRASCARRO: aviso de carrito para atras, Inicio y Pedidos
-(function () {
-  var st = document.createElement("style");
-  st.textContent = "#lvAtras{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:28px;background:rgba(0,0,0,.72)!important;touch-action:none;user-select:none}" +
-    "#lvAtras,#lvAtras *{-webkit-tap-highlight-color:transparent;box-sizing:border-box}" +
-    "#lvAtras .caja{width:100%;max-width:340px;padding:28px 22px 14px;border-radius:28px;text-align:center;background:#1c1c24!important;border:1px solid #2e2e3a;box-shadow:0 24px 60px rgba(0,0,0,.6)}" +
-    "#lvAtras .ico{width:68px;height:68px;margin:0 auto 18px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(0,40,255,.18)!important}" +
-    "#lvAtras h3{margin:0 0 8px;font-size:21px;color:#fff!important}" +
-    "#lvAtras p{margin:0 0 24px;font-size:14px;line-height:1.5;color:#a7abb8!important}" +
-    "#lvAtras button{display:block;width:100%;height:52px;border:0;border-radius:16px;font:700 16px inherit;background:transparent!important;color:#ff6b6b!important}" +
-    "#lvAtras button[data-a=seguir]{background:#0028ff!important;color:#fff!important;margin-bottom:6px}";
-  document.head.appendChild(st);
-  function hayCarrito() {
-    var c = document.getElementById("contCarrito");
-    return !!c && c.getClientRects().length > 0 && leerCarrito().length > 0;
-  }
-  function aviso(destino) {
-    if (document.getElementById("lvAtras")) return;
-    var f = document.createElement("div");
-    f.id = "lvAtras";
-    f.innerHTML = '<div class="caja" role="dialog"><div class="ico"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#6b85ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11h10.2l2.4-8H6M9 19.5h.01M17 19.5h.01"/></svg></div><h3>¿Salir del carrito?</h3><p>Si sales, se eliminarán los productos que agregaste.</p><button data-a="seguir">Seguir en mi carrito</button><button data-a="salir">Salir y vaciar carrito</button></div>';
-    f.addEventListener("click", function (ev) {
-      var b = ev.target.closest("button");
-      if (!b) return;
-      f.remove();
-      if (b.getAttribute("data-a") === "salir") { guardarCarrito([]); actualizarBadgeCarrito(); cambiarTab(destino); }
-    });
-    document.body.appendChild(f);
-  }
-  ["pointerdown", "pointerup", "mousedown", "mouseup", "touchstart", "touchend", "click", "contextmenu"].forEach(function (tipo) {
-    window.addEventListener(tipo, function (e) {
-      var t = e.target;
-      if (!t || !t.closest || !t.closest("#lvAtras") || t.closest("button")) return;
-      e.stopImmediatePropagation();
-      if (e.cancelable) e.preventDefault();
-    }, { capture: true, passive: false });
-  });
-  window.llvAtrasCarrito = function () {
-    if (document.getElementById("lvAtras")) return true;
-    if (!hayCarrito()) return false;
-    var capas = window.LLVNav ? window.LLVNav.capas() : [];
-    if (capas.some(function (c) { return !/^(tab|vista\d+)$/.test(c); })) return false;
-    aviso(0);
-    return true;
-  };
-  window.addEventListener("click", function (e) {
-    var n = e.target && e.target.closest && e.target.closest(".nav-item[data-tab]");
-    if (!n || n.getAttribute("data-tab") === "1" || !hayCarrito()) return;
-    e.stopImmediatePropagation();
-    e.preventDefault();
-    aviso(Number(n.getAttribute("data-tab")));
-  }, true);
-})();
-
-// LLV-BANCANT: cantidad en etiqueta y subtitulo del banner, y texto del envio
-(function () {
-  function hojas(raiz) { return Array.from(raiz.querySelectorAll("*")).filter(function (e) { return !e.children.length && !/^(SCRIPT|STYLE)$/.test(e.tagName); }); }
-  function banner() {
-    var wrap = document.querySelector(".hero-slider-wrap");
-    if (!wrap) return;
-    hojas(wrap).forEach(function (el) {
-      var m = /^L\. (\d+)$/.exec(el.textContent.trim());
-      if (!m) return;
-      var lista = todosLosProductosCache.filter(function (p) {
-        return p.pNom && Math.round(precioVisible(p.pPrec, Number(p.rLat), Number(p.rLon))) === Number(m[1]);
-      }).sort(function (a, b) { return b.pNom.length - a.pNom.length; });
-      var caja = el.parentElement, lamina = null, p = null;
-      while (lista.length && caja && caja !== wrap && !p) {
-        p = lista.find(function (x) { return caja.textContent.indexOf(x.pNom) >= 0; });
-        lamina = caja;
-        caja = caja.parentElement;
-      }
-      if (!p) return;
-      var base = Number(p.pPrec), km = kmHaciaSync(Number(p.rLat), Number(p.rLon)), n = 1;
-      var aum = function () { return calcularTarifa(km, Math.round(base * n), 0).aumento; };
-      while (base < 80 && Math.ceil(km) >= cfgKmMinimo && n < 5 && aum() > 0.8 * base * n) n++;
-      if (n <= 1) return;
-      var total = Math.round(base * n) + aum(), cant = n + " " + lvNombreCant(p.pNom);
-      el.textContent = cant + " · L. " + total;
-      var viejo = new RegExp("L\\. " + m[1] + "(?!\\d)");
-      hojas(lamina).forEach(function (s) {
-        if (s === el || !viejo.test(s.textContent)) return;
-        s.textContent = /promedio/.test(s.textContent)
-          ? s.textContent.replace(/^[^•]*/, cant + " por L. " + total + " ")
-          : s.textContent.replace(viejo, "L. " + total + " (" + cant + ")");
-      });
-    });
-  }
-  function envio() {
-    hojas(document.body).forEach(function (el) {
-      var t = el.textContent.trim(), m = /^🛵 ?L\. (\d+)$/.exec(t);
-      if (m) {
-        var col = Number(m[1]) ? "#0028ff" : "#15803d"; el.innerHTML = '<svg width="22" height="16" viewBox="0 0 30 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 5h6M1 10h4M1 15h3"/><path fill="currentColor" d="M9 3h7v7H9z"/><path d="M9 14h11l3-9h3M23 5l3 11"/><circle cx="12" cy="17" r="3"/><circle cx="25" cy="17" r="3"/></svg><span>' + (Number(m[1]) ? "Envío L. " + m[1] : "Envío gratis") + '</span>'; el.style.cssText += ";display:inline-flex;align-items:center;gap:8px;background:#fff!important;color:" + col + "!important;font-weight:700;border-radius:999px";
-        return;
-      }
-      var cero = /Envío L\. 0(\.00)?(?![\d.])/;
-      if (cero.test(t)) el.textContent = el.textContent.replace(cero, "Envío gratis");
-      else if (/^L\. 0(\.00)?$/.test(t) && el.previousElementSibling && /Envío$/.test(el.previousElementSibling.textContent.trim())) { el.textContent = "Gratis"; el.style.color = "#22c55e"; }
-    });
-  }
-  var espera = null;
-  new MutationObserver(function () {
-    if (espera) return;
-    espera = setTimeout(function () { espera = null; banner(); envio(); }, 60);
-  }).observe(document.body, { childList: true, subtree: true, characterData: true });
-  banner(); envio();
-})();
-
-// LLV-DIAS: productos con nombre de dia solo se ven ese dia
-(function () {
-  var D = ["domingo", "lunes", "martes", "miercoles", "jueves", "viernes", "sabado"];
-  function deHoy(nombre) {
-    var s = String(nombre || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-    var dias = s.match(/\b(domingos?|lunes|martes|miercoles|jueves|viernes|sabados?)\b/g);
-    if (!dias) return true;
-    var n = dias.map(function (d) { return D.indexOf(D.indexOf(d) >= 0 ? d : d.replace(/s$/, "")); });
-    var hoy = new Date().getDay();
-    var rango = /\b(domingo|lunes|martes|miercoles|jueves|viernes|sabado) a (domingo|lunes|martes|miercoles|jueves|viernes|sabado)\b/.exec(s);
-    if (rango) { var a = D.indexOf(rango[1]), b = D.indexOf(rango[2]); return (hoy - a + 7) % 7 <= (b - a + 7) % 7; }
-    return n.indexOf(hoy) >= 0;
-  }
-  function sirve(doc) {
-    if (!doc.ref || doc.ref.parent.id !== "productos") return true;
-    return deHoy((doc.data() || {}).nombre);
-  }
-  var P = firebase.firestore.QuerySnapshot.prototype;
-  var lista = Object.getOwnPropertyDescriptor(P, "docs");
-  Object.defineProperty(P, "docs", { configurable: true, get: function () { return lista.get.call(this).filter(sirve); } });
-  var cada = P.forEach;
-  P.forEach = function (fn, ctx) { return cada.call(this, function (doc) { if (sirve(doc)) fn.call(ctx, doc); }); };
-  function limpiar() {
-    for (var i = todosLosProductosCache.length - 1; i >= 0; i--) if (!deHoy(todosLosProductosCache[i].pNom)) todosLosProductosCache.splice(i, 1);
-  }
-  limpiar();
-  setInterval(limpiar, 1500);
-})();
-
-// LLV-CONTADOR: el numero de productos se actualiza cuando carga el menu
-(function () {
-  var cont = document.getElementById("contRestaurantes");
-  if (!cont) return;
-  function contar() {
-    var s = cont.querySelector(".section-header .sub-muted");
-    var lista = document.getElementById("listMenuPlatos");
-    if (!s || !lista) return;
-    var n = lista.querySelectorAll(".product-row-card").length;
-    if (!n) return;
-    var w = document.createTreeWalker(s, NodeFilter.SHOW_TEXT), t;
-    while ((t = w.nextNode())) {
-      var nuevo = t.nodeValue.replace(/\d+ productos?/, n + (n === 1 ? " producto" : " productos"));
-      if (nuevo !== t.nodeValue) t.nodeValue = nuevo;
-    }
-  }
-  new MutationObserver(contar).observe(cont, { childList: true, subtree: true });
-  contar();
-})();
-
-// LLV-CATS: categorias en el menu del local, igual que la app
-(function () {
-  var cont = document.getElementById("contRestaurantes");
-  if (!cont) return;
-  var TB = [["Paquetes","paquete|combo|promo| duo | trio |box|familiar"],["Bebidas","bebida|refresco|jugo|agua |cafe|malteada|smoothie|limonada|cerveza|soda|licuado|frappe| te |coca cola|coca-cola"],["Pizzas","pizza|calzone"],["Hamburguesas","hamburguesa|burger"],["Hot Dogs","hot dog|hotdog"],["Pollo","pollo|alita|wing|nugget|tender"],["Tacos","taco"],["Burritos","burrito"],["Quesadillas","quesadilla"],["Baleadas","baleada"],["Postres","postre|helado|pastel|dona|galleta|brownie|flan|churro|cheesecake"],["Ensaladas","ensalada"],["Desayunos","desayuno|huevo|pancake"],["Complementos","papas| aros |dip|salsa|extra|adicional"]];
-  function auto(n) {
-    var t = " " + String(n || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase() + " ";
-    for (var i = 0; i < TB.length; i++) if (TB[i][1].split("|").some(function (k) { return t.indexOf(k) >= 0; })) return TB[i][0];
-    return "Otros";
-  }
-  var css = document.createElement("style");
-  css.textContent = "#llvFiltrosMenu{display:none!important}#listMenuPlatos{display:flex;flex-direction:column}"
-    + "#llvCats{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:10px 2px}#llvCats button,#llvHoja button{flex:0 0 auto;border:1px solid #e2e8f0;background:#fff;color:#1f2937;border-radius:22px;padding:11px 16px;font-weight:700;font-size:13px}"
-    + "#llvCats button.menu{background:#ebecee;border-color:#ebecee}#llvCats button.on{background:#0028ff;border-color:#0028ff;color:#fff}"
-    + "#llvInfo{font-size:12px;font-weight:700;color:#6b7280;padding:6px 6px 2px}.llv-tit{font-size:18px;font-weight:800;margin:16px 6px 8px}"
-    + ".llv-col{display:flex;flex-direction:column;align-items:center;gap:8px;flex:0 0 auto}"
-    + "#listMenuPlatos .llv-col .btn-plus-abs{position:static!important;width:100%!important;height:auto!important;border:0!important;border-radius:20px!important;padding:9px 0!important;background:#e6eaff!important;color:#001fc4!important;font-size:13px!important;font-weight:700!important;box-shadow:none!important}"
-    + "#llvHoja{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:9999;display:flex;align-items:flex-end}#llvHoja div{background:#fff;width:100%;max-height:70vh;overflow:auto;border-radius:22px 22px 0 0;padding:16px;display:flex;flex-direction:column;gap:8px}";
-  document.head.appendChild(css);
-  var lista = null, datos = {}, listo = false, sel = "", firma = "", obs;
-  function nombre(r) { return ((r.querySelector("h4") || {}).textContent || "").trim(); }
-  function info(r) { return datos[nombre(r)] || { cat: auto(nombre(r)), de: "" }; }
-  function entra(r) {
-    if (!sel) return true;
-    var x = info(r);
-    if (x.cat === sel) return true;
-    var k = sel.toLowerCase().replace(/s$/, ""), n = nombre(r).toLowerCase();
-    return (n.indexOf(k) === 0 || x.de.indexOf(k) === 0) && !/combo|pack|paquete/.test(n);
-  }
-  function boton(texto, clase, fn) {
-    var b = document.createElement("button");
-    b.type = "button"; b.textContent = texto; b.className = clase; b.onclick = fn;
-    return b;
-  }
-  function elegir(c) { sel = c; firma = ""; pintar(); }
-  function hoja(cats) {
-    var f = document.createElement("div"), d = document.createElement("div");
-    f.id = "llvHoja";
-    f.onclick = function () { f.remove(); };
-    ["Todos"].concat(cats).forEach(function (c) { d.appendChild(boton(c, "", function () { elegir(c === "Todos" ? "" : c); })); });
-    f.appendChild(d); document.body.appendChild(f);
-  }
-  function pintar() {
-    var l = document.getElementById("listMenuPlatos");
-    if (!l || !listo || l !== lista) return;
-    var rows = Array.prototype.slice.call(l.querySelectorAll(":scope > .product-row-card"));
-    var hd = cont.querySelector(".section-header"), s = hd && hd.querySelector(".sub-muted");
-    if (!rows.length || !s) return;
-    var nueva = rows.length + "|" + sel + "|" + s.innerHTML;
-    if (nueva === firma && document.getElementById("llvCats")) return;
-    firma = nueva;
-    obs.disconnect();
-    rows.forEach(function (r, i) { if (!r.dataset.llvi) r.dataset.llvi = i; });
-    rows.sort(function (a, b) { return a.dataset.llvi - b.dataset.llvi; });
-    var cats = [];
-    rows.forEach(function (r) { var c = info(r).cat; if (cats.indexOf(c) < 0) cats.push(c); });
-    ["llvCats", "llvInfo"].forEach(function (id) { var e = document.getElementById(id); if (e) e.remove(); });
-    l.querySelectorAll(".llv-tit").forEach(function (e) { e.remove(); });
-    var barra = document.createElement("div"); barra.id = "llvCats";
-    barra.appendChild(boton("🍴 Menú ⌄", "menu", function () { hoja(cats); }));
-    cats.forEach(function (c) { barra.appendChild(boton(c, c === sel ? "on" : "", function () { elegir(c === sel ? "" : c); })); });
-    var linea = document.createElement("div"); linea.id = "llvInfo"; linea.innerHTML = s.innerHTML;
-    s.style.display = "none";
-    l.parentNode.insertBefore(barra, l);
-    l.parentNode.insertBefore(linea, l);
-    rows.forEach(function (r) {
-      var ci = cats.indexOf(info(r).cat);
-      r.style.order = ci * 10000 + Number(r.dataset.llvi) + 1;
-      r.style.display = entra(r) ? "" : "none";
-      var img = r.querySelector(".product-thumb-box"), b = r.querySelector(".btn-plus-abs");
-      if (img && b && img.contains(b)) {
-        var col = document.createElement("div"); col.className = "llv-col";
-        img.parentNode.insertBefore(col, img);
-        col.appendChild(img); col.appendChild(b);
-        b.textContent = "+ Agregar"; b.style.cssText = "position:static!important;display:block!important;width:100%!important;min-width:0!important;height:36px!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:18px!important;background:#e6eaff!important;color:#001fc4!important;font-size:13px!important;font-weight:700!important;line-height:36px!important;white-space:nowrap!important;box-shadow:none!important;transform:none!important"; /*LLV-BTNAG*/
-      }
-    });
-    cats.forEach(function (c, ci) {
-      if (!rows.some(function (r) { return info(r).cat === c && entra(r); })) return;
-      var t = document.createElement("div"); t.className = "llv-tit"; t.textContent = c; t.style.order = ci * 10000;
-      l.appendChild(t);
-    });
-    mirar();
-  }
-  function revisar() {
-    var l = document.getElementById("listMenuPlatos");
-    if (!l) return;
-    if (l !== lista) {
-      lista = l; datos = {}; listo = false; sel = ""; firma = "";
-      db.collection("restaurantes").doc(restIdSeleccionadoTemp).collection("productos").get().then(function (snap) {
-        snap.forEach(function (doc) {
-          var p = doc.data(), n = String(p.nombre || "").trim();
-          datos[n] = { cat: String(p.categoria || "").trim() || auto(n), de: String(p.descripcion || "").toLowerCase().trim() };
-        });
-      }).catch(function () {}).then(function () { if (lista === l) { listo = true; pintar(); } });
-    } else pintar();
-  }
-  function mirar() { obs.observe(cont, { childList: true, subtree: true, characterData: true }); }
-  obs = new MutationObserver(revisar);
-  mirar();
-})();
-
-/* LLV: abrir directo el producto desde "Lo mas pedido" */
-async function llvAbrirPlato(p, k) {
-  if (p.rCerrado) { alert({ titulo: p.rNom || "Local", mensaje: "Este local está cerrado actualmente" }); return; }
-  try {
-    const textos = Array.from(k.querySelectorAll("*")).filter(x => !x.children.length).map(x => x.textContent.trim());
-    const snap = await llvMenu(p.rId);
-    let d = null;
-    snap.forEach(doc => { const x = doc.data(); if (!d && textos.includes(String(x.nombre || "").trim())) d = x; });
-    if (!d) { alert("No se encontró el producto"); return; }
-    const img = ((d.imagenHD || d.imagenUrl) ? formatearImagen(d.imagenHD || d.imagenUrl) : llvIcono(d.nombre));
-    mostrarPlatoPro(p.rId, p.rNom, d.nombre, d.descripcion || "", d.precio, img, d.opciones || "", p.rLat, p.rLon);
-  } catch (e) { alert("No se pudo abrir: " + e.message); }
-}
-
-/* LLV-ICONO: dibujo para productos sin foto */
-function llvIcono(nombre) {
-  const n = String(nombre || "").toLowerCase();
-  const tipos = [
-    [/hamburg|burger/, '<path d="M4 10a8 6 0 0 1 16 0zM3 13.500h18M4 17h16a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z"/>'],
-    [/pizza/, '<path d="M12 21L3 6q9-5 18 0zM5 9q7-3 14 0"/><circle cx="10" cy="11" r="1"/><circle cx="13" cy="15" r="1"/>'],
-    [/taco|burrito|pupusa|torta|quesadilla|baleada/, '<path d="M3 18a9 10 0 0 1 18 0zM6 11l2-2 2 1 2-2 2 2 2-1 2 2"/>'],
-    [/pollo|alita|chicken/, '<path d="M14 4a5.500 5.500 0 0 1 2 10c-3 1-4 0-6 1l-3-3c1-2 0-3 1-5a5.500 5.500 0 0 1 6-3zM8.500 13.500L5 17m0 0a2 2 0 1 0-1 2a2 2 0 1 0 2 1a2 2 0 0 0-1-3"/>'],
-    [/refresco|bebida|jugo|soda|coca|pepsi|agua|caf[eé]|licuado|horchata/, '<path d="M6 8h12l-1.500 13h-9zM5 8h14M12 8l2-6h3"/>'],
-    [/pastel|postre|helado|dona|cake/, '<path d="M7 11a5 5 0 0 1 10 0zM7 11l5 11 5-11"/>']
-  ];
-  const t = tipos.find(x => x[0].test(n));
-  const d = t ? t[1] : '<path d="M3 17h18M5 17a7 7 0 0 1 14 0M12 10V8M10.500 7h3M5 20h14"/>';
-  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="400" height="400"><rect width="48" height="48" fill="#E9EDFF"/><g transform="translate(12 12)" fill="none" stroke="#3D5AFE" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">' + d + '</g></svg>';
-  return "data:image/svg+xml," + encodeURIComponent(svg);
-}
-
-/* LLV-SOLO-CARRITO: en el carrito se oculta el encabezado */
-;(function () {
-  var st = document.createElement("style");
-  st.textContent = ".llv-oculto-carrito{display:none!important}";
-  document.head.appendChild(st);
-  function revisar() {
-    var c = document.getElementById("contCarrito");
-    var visible = !!c && c.getClientRects().length > 0 && c.textContent.trim() !== "";
-    if (!visible) {
-      document.querySelectorAll(".llv-oculto-carrito").forEach(function (x) { x.classList.remove("llv-oculto-carrito"); });
-      return;
-    }
-    for (var el = c; el && el !== document.body; el = el.parentElement) {
-      for (var s = el.previousElementSibling; s; s = s.previousElementSibling) {
-        if (/^(SCRIPT|STYLE)$/.test(s.tagName) || s.classList.contains("llv-oculto-carrito")) continue;
-        var pos = getComputedStyle(s).position, r = s.getBoundingClientRect();
-        if (pos === "fixed" && !(r.height > 0 && r.height < 300 && r.top < 100)) continue;
-        s.classList.add("llv-oculto-carrito");
-      }
-    }
-  }
-  setInterval(revisar, 200);
-})();
-
-/* LLV-CARGANDO: aviso mientras se repite el pedido */
-;(function () {
-  var st = document.createElement("style");
-  st.textContent = ".llv-repetir{position:relative}.llv-repetir.llv-cargando{pointer-events:none}.llv-cargando::after{content:'Preparando tu pedido…';position:absolute;inset:0;border-radius:inherit;background:rgba(0,30,190,.94);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;padding-left:34px}.llv-cargando::before{content:'';position:absolute;z-index:1;top:50%;left:calc(50% - 100px);width:20px;height:20px;margin-top:-12px;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:llvGira .7s linear infinite}@keyframes llvGira{to{transform:rotate(360deg)}}";
-  document.head.appendChild(st);
-  var original = window.llvRepetir;
-  if (!original) return;
-  window.llvRepetir = function () {
-    var c = document.querySelector(".llv-repetir");
-    if (c) c.classList.add("llv-cargando");
-    return Promise.resolve(original()).finally(function () { if (c) c.classList.remove("llv-cargando"); });
-  };
-})();
-
-/* LLV-MINIMO-MP: minimos en "Lo mas pedido" */
-;(function () {
-  const menus = {};
-  function menu(rId) {
-    if (!menus[rId]) {
-      menus[rId] = db.collection("restaurantes").doc(rId).collection("productos").get();
-      menus[rId].catch(function () { delete menus[rId]; });
-    }
-    return menus[rId];
-  }
-  function minimo(p, unit) {
-    const km = kmHaciaSync(p.rLat, p.rLon);
-    const kmMin = typeof cfgKmMinimo === "undefined" ? 5 : cfgKmMinimo;
-    if (!(unit > 0) || unit >= 80 || !(Math.ceil(km) >= kmMin)) return 1;
-    const otros = leerCarrito().filter(i => i.rId === p.rId)
-      .reduce((a, i) => a + i.precio - (parseFloat(i.raw.split("||")[9]) || 0), 0);
-    let n = 1;
-    while (n < 5 && calcularTarifa(km, Math.round(otros + unit * n), 0).aumento > 0.8 * (otros + unit * n)) n++;
-    return n;
-  }
-  function revisar() {
-    document.querySelectorAll(".llv-mp-card").forEach(async function (k) {
-      const p = k.llvP;
-      if (!p) return;
-      try {
-        const hojas = Array.from(k.querySelectorAll("*")).filter(x => !x.children.length);
-        const precio = k.llvPrecio || hojas.find(x => /^L\.\s*\d/.test(x.textContent.trim()));
-        if (!precio) return;
-        if (!k.llvPrecio) { k.llvPrecio = precio; k.llvOriginal = precio.textContent; }
-        const textos = hojas.map(x => x.textContent.trim());
-        let d = null;
-        (await llvMenu(p.rId)).forEach(doc => { const x = doc.data(); if (!d && textos.includes(String(x.nombre || "").trim())) d = x; });
-        if (!d) return;
-        const unit = Number(d.precio), n = minimo(p, unit);
-        const nuevo = n > 1 ? n + " " + llvPalabra(d.nombre) + " · L. " + Math.round(precioVisible(unit * n, p.rLat, p.rLon)) : k.llvOriginal;
-        if (precio.textContent !== nuevo) precio.textContent = nuevo;
-      } catch (e) { console.warn("minimo mp", e); } finally { k.llvListo = true; }
-    });
-  }
-  setInterval(revisar, 1000);
-})();
-
-/* LLV-PALABRA: nombre de la cantidad segun el producto */
-function llvPalabra(nombre) {
-  const n = String(nombre || "").toLowerCase();
-  if (/\bcombos?\b/.test(n)) return "combos";
-  if (/\b(pack|paquete)s?\b/.test(n)) return "packs";
-  if (/\b(bebidas?|refrescos?|jugos?|sodas?|coca|pepsi|agua|caf[eé]|licuados?|horchata|chai|smoothie|frapp?[eé])(\s|$)/.test(n)) return "bebidas";
-  return "unid.";
-}
-
-function llvAzar(p) { var m = window.llvMezcla || (window.llvMezcla = {}), k = p.rId + '|' + p.pNom; return k in m ? m[k] : (m[k] = Math.random() * 150); }
-
-/* LLV-ROTAR: cambia los productos de "Lo mas pedido" sin recargar */
-;(function () {
-  const menus = {}, vistos = new Set();
-  let toque = 0, ocupado = false;
-  const azar = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]);
-  ["touchstart", "touchmove", "touchend"].forEach(ev => document.addEventListener(ev, e => {
-    if (e.target.closest && e.target.closest(".llv-mp-row")) toque = Date.now();
-  }, { capture: true, passive: true }));
-  async function productos() {
-    const s = await restaurantesRapido();
-    const locales = azar(s.docs.filter(d => {
-      const r = d.data(), e = (window.LLV_ESTADO || {})[d.id];
-      return (!r.ciudad || r.ciudad.toLowerCase() === miCiudad.toLowerCase()) && (r.estado || "").toUpperCase() !== "CERRADO" && !(e && e.cerrado);
-    })).slice(0, 6);
-    const lista = [];
-    for (const d of locales) {
-      const r = d.data();
-      menus[d.id] = menus[d.id] || await db.collection("restaurantes").doc(d.id).collection("productos").get();
-      menus[d.id].forEach(p => {
-        const x = p.data();
-        if (x.nombre && Number(x.precio) > 0 && x.complemento !== true && x.disponible !== false)
-          lista.push({ id: d.id + p.id, x: x, p: { rId: d.id, rNom: r.nombre, rLat: r.latitud || 0, rLon: r.longitud || 0, rLogo: formatearImagen(r.logoUrl), rCerrado: false } });
-      });
-    }
-    return azar(lista);
-  }
-  async function rotar() {
-    const fila = document.querySelector(".llv-mp-row");
-    if (ocupado || !fila || document.hidden || Date.now() - toque < 6000) return;
-    const r = fila.getBoundingClientRect();
-    if (!r.height || r.bottom < 0 || r.top > innerHeight) return;
-    ocupado = true;
-    try {
-      const todos = await productos();
-      let nuevos = todos.filter(n => !vistos.has(n.id));
-      if (nuevos.length < 3) { vistos.clear(); nuevos = todos; }
-      Array.from(fila.children).slice(0, nuevos.length).forEach((vieja, i) => {
-        const n = nuevos[i], k = vieja.cloneNode(true), x = n.x, foto = x.imagenHD || x.imagenUrl;
-        const img = document.createElement("img");
-        img.className = "img-fill";
-        img.src = foto ? formatearImagen(foto) : llvIcono(x.nombre);
-        k.querySelector(".llv-mp-img").replaceChildren(img);
-        k.querySelector("b").textContent = x.nombre;
-        k.querySelector("small").textContent = n.p.rNom;
-        k.querySelector(".llv-mp-pie strong").textContent = "L. " + Math.round(precioVisible(x.precio, n.p.rLat, n.p.rLon));
-        k.llvP = n.p;
-        k.onclick = () => llvAbrirPlato(n.p, k);
-        vieja.replaceWith(k);
-        k.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 700, easing: "ease" });
-        vistos.add(n.id);
-      });
-    } catch (e) { console.warn("rotar", e); }
-    ocupado = false;
-  }
-  setInterval(rotar, 10000);
-})();
-/* LLV-MENU: menu guardado 5 minutos */
-function llvMenu(rId) {
-  const m = window.llvMenus || (window.llvMenus = {});
-  if (!m[rId] || Date.now() - m[rId].t > 300000) {
-    m[rId] = { t: Date.now(), s: db.collection("restaurantes").doc(rId).collection("productos").get() };
-    m[rId].s.catch(function () { delete m[rId]; });
-  }
-  return m[rId].s;
-}
-
-/* LLV-DIAG: solo con ?diag=1 */
-;(function () {
-  if (!/[?&]diag=1/.test(location.search)) return;
-  const b = document.createElement("div");
-  b.style.cssText = "position:fixed;top:0;left:0;right:0;max-height:35vh;overflow:hidden;background:rgba(0,0,0,.85);color:#0f0;font:11px monospace;white-space:pre-wrap;z-index:2147483647;pointer-events:none;padding:6px";
-  document.body.appendChild(b);
-  const log = t => { b.textContent = (new Date().toTimeString().slice(0, 8) + " " + t + "\n" + b.textContent).slice(0, 900); };
-  addEventListener("error", e => log("ERROR " + e.message));
-  addEventListener("unhandledrejection", e => log("PROMESA " + (e.reason && e.reason.message || e.reason)));
-  const w = console.warn;
-  console.warn = function () { log("AVISO " + Array.from(arguments).join(" ").slice(0, 150)); w.apply(console, arguments); };
-  addEventListener("click", e => {
-    const k = e.target.closest && e.target.closest(".llv-mp-card");
-    log("toque " + e.target.tagName + "." + String(e.target.className).slice(0, 30));
-    if (!k) return;
-    log("tarjeta " + (k.querySelector("b") || {}).textContent);
-    setTimeout(() => { const m = document.getElementById("modalPlatoPro"); log(m && !m.classList.contains("hidden") ? "ABRIO" : "NO ABRIO"); }, 4000);
-  }, true);
-  log("diagnostico activo");
-})();
-
-/* LLV-MENU2: no guardar pedidos colgados */
-llvMenu = function (rId) {
-  const ok = window.llvBuenos || (window.llvBuenos = {});
-  const pend = window.llvPend || (window.llvPend = {});
-  const g = ok[rId];
-  if (g && Date.now() - g.t < 300000) return Promise.resolve(g.s);
-  if (!pend[rId]) {
-    const q = db.collection("restaurantes").doc(rId).collection("productos").get().then(s => {
-      if (s.empty) throw new Error("no cargó el menú, intenta otra vez");
-      ok[rId] = { s: s, t: Date.now() };
-      return s;
-    });
-    pend[rId] = q;
-    const soltar = () => { if (pend[rId] === q) delete pend[rId]; };
-    q.then(soltar, soltar);
-    setTimeout(soltar, 8000);
-  }
-  if (g) return Promise.resolve(g.s);
-  return Promise.race([pend[rId], new Promise((_, no) => setTimeout(() => no(new Error("la conexión está lenta, intenta otra vez")), 8000))]);
-};
-
-/* LLV-ESQUELETO: carga de "Lo mas pedido" */
-;(function () {
-  const S = ".llv-masped:not(.llv-lista) ";
-  const gris = "linear-gradient(#e8ecf5,#e8ecf5)";
-  const brillo = "linear-gradient(100deg,transparent 30%,rgba(255,255,255,.8) 50%,transparent 70%)";
-  const st = document.createElement("style");
-  st.textContent =
-    S + ".llv-mp-card{position:relative;pointer-events:none}" +
-    S + ".llv-mp-card::after{content:'';position:absolute;inset:0;z-index:20;border-radius:inherit;" +
-    "background:" + brillo + " 0 0/200% 100%," +
-    gris + " 10px 10px/calc(100% - 20px) 150px no-repeat," +
-    gris + " 10px 176px/70% 14px no-repeat," +
-    gris + " 10px 200px/48% 11px no-repeat," +
-    gris + " 10px calc(100% - 22px)/34% 18px no-repeat,#fff;animation:llvBrillo 1.2s linear infinite}" +
-    S + ".llv-mp-row:empty::before," + S + ".llv-mp-row:empty::after{content:'';flex:0 0 62%;max-width:240px;height:270px;border-radius:16px;background:" + brillo + " 0 0/200% 100%,#fff;animation:llvBrillo 1.2s linear infinite}" +
-    "@keyframes llvBrillo{from{background-position-x:150%}to{background-position-x:-50%}}";
-  document.head.appendChild(st);
-  setInterval(function () {
-    document.querySelectorAll(".llv-masped:not(.llv-lista)").forEach(function (s) {
-      const fila = s.querySelector(".llv-mp-row"), ahora = Date.now();
-      if (!fila || !fila.children.length) return;
-      s.llvIni = s.llvIni || ahora;
-      if (s.llvTexto !== fila.textContent) { s.llvTexto = fila.textContent; s.llvCambio = ahora; }
-      if (ahora - s.llvCambio > 1800 || ahora - s.llvIni > 9000) s.classList.add("llv-lista");
-    });
-  }, 200);
-})();
-
-/* LLV-TAPA: cubre cada tarjeta nueva hasta que este lista */
-;(function () {
-  const st = document.createElement("style");
-  st.textContent = ".llv-mp-card.llv-tapa{position:relative;pointer-events:none}.llv-mp-card.llv-tapa::after{content:'';position:absolute;inset:0;z-index:20;border-radius:inherit;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.8) 50%,transparent 70%) 0 0/200% 100%,linear-gradient(#e8ecf5,#e8ecf5) 10px 10px/calc(100% - 20px) 150px no-repeat,linear-gradient(#e8ecf5,#e8ecf5) 10px 176px/70% 14px no-repeat,linear-gradient(#e8ecf5,#e8ecf5) 10px 200px/48% 11px no-repeat,linear-gradient(#e8ecf5,#e8ecf5) 10px calc(100% - 22px)/34% 18px no-repeat,#fff;animation:llvBrillo 1.2s linear infinite}@keyframes llvBrillo{from{background-position-x:150%}to{background-position-x:-50%}}";
-  document.head.appendChild(st);
-  function tapar() {
-    document.querySelectorAll(".llv-mp-card").forEach(k => {
-      if (k.llvDesde) return;
-      k.llvDesde = Date.now();
-      k.classList.add("llv-tapa");
-      const img = k.querySelector("img");
-      if (img) img.loading = "eager";
-    });
-  }
-  new MutationObserver(tapar).observe(document.body, { childList: true, subtree: true });
-  setInterval(() => {
-    document.querySelectorAll(".llv-mp-card.llv-tapa").forEach(k => {
-      const img = k.querySelector("img"), t = Date.now() - k.llvDesde;
-      if ((k.llvListo && (!img || img.complete) && t > 500) || t > 9000) k.classList.remove("llv-tapa");
-    });
-  }, 150);
-})();
-
-
-/* LLV-VISTA2: boton flotante sobre la foto */
-;(function () {
-  let b;
-  function ver(src) {
-    const v = document.createElement("div");
-    v.style.cssText = "position:fixed;inset:0;" +
-      "z-index:2147483647;background:#000 center/contain no-repeat";
-    v.style.backgroundImage = 'url("' + src + '")';
-    v.id = "llvVista";
-    v.onclick = () => v.remove();
-    document.body.appendChild(v);
-  }
-  setInterval(function () {
-    const img = document.getElementById("modalHeroImg");
-    const m = document.getElementById("modalPlatoPro");
-    if (!b) {
-      b = document.createElement("div");
-      b.textContent = "⛶";
-      b.style.cssText = "position:fixed;width:42px;height:42px;" +
-        "border-radius:12px;background:rgba(20,20,30,.65);" +
-        "color:#fff;font-size:24px;line-height:42px;" +
-        "text-align:center;z-index:2147483000;display:none";
-      b.onclick = e => { e.stopPropagation(); ver(b.dataset.src); };
-      document.body.appendChild(b);
-    }
-    const src = img && img.src || "";
-    const r = img && img.getBoundingClientRect();
-    const ok = m && !m.classList.contains("hidden") && r &&
-      r.height > 60 && r.top > -20 &&
-      src && !src.startsWith("data:image/svg");
-    b.style.display = ok ? "block" : "none";
-    if (!ok) return;
-    b.dataset.src = src;
-    b.style.top = (r.top + 12) + "px";
-    b.style.left = (r.right - 54) + "px";
-  }, 200);
-})();
-
-/* LLV-SALIR-APP */
-function llvSalirApp(d) {
-  const tab = document.querySelector(".nav-item[data-tab].active");
-  if (tab && tab.getAttribute("data-tab") !== "0") { cambiarTab(0); return; }
-  if (document.getElementById("llvSalirApp")) return;
-  const f = document.createElement("div");
-  f.id = "llvSalirApp";
-  f.style.cssText = "position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center";
-  const bt = "display:block;width:100%;height:48px;border:0;border-radius:14px;font-weight:700;font-size:15px;margin-top:10px;";
-  f.innerHTML = '<div style="width:78%;max-width:340px;background:#fff;color:#1f2937;border-radius:24px;padding:22px;text-align:center"><b style="font-size:19px">¿Quieres salir?</b>' +
-    '<button data-a="no" style="' + bt + 'background:#0028ff;color:#fff">Quedarme</button>' +
-    '<button data-a="si" style="' + bt + 'background:none;color:#dc2626">Sí, salir</button></div>';
-  f.onclick = e => {
-    const a = e.target.getAttribute("data-a");
-    if (!a && e.target !== f) return;
-    f.remove();
-    if (a === "si") history.go(-(((history.state && history.state.llv) || 0) + 1));
-  };
-  document.body.appendChild(f);
-}
-
-/* LLV-TARJETA: pedir de nuevo ordenado */
-;(function () {
-  const poner = (e, css) => css.split(";").forEach(r => {
-    const i = r.indexOf(":");
-    if (i > 0) e.style.setProperty(r.slice(0, i), r.slice(i + 1), "important");
-  });
-  const crear = (css, txt) => {
-    const e = document.createElement("div");
-    poner(e, css);
-    if (txt) e.textContent = txt;
-    return e;
-  };
-  const corto = "white-space:nowrap;overflow:hidden;text-overflow:ellipsis;";
-  setInterval(function () {
-    const c = document.querySelector(".llv-repetir");
-    if (!c || c.querySelector(".llv-t2")) return;
-    let d;
-    try { d = JSON.parse(localStorage.getItem("llvUlt")).d; } catch (e) { return; }
-    if (!d) return;
-    const local = String(d.restaurante_nombre || "").replace(/\s*\(.*\)/, "").toLowerCase();
-    const plato = String(d.nombre_plato || "").split("\n").join(", ")
-      .replace(/(\d+)x /g, "$1 × ").replace(/\(([^:()]+: )?/g, "· ").replace(/\)/g, "");
-    const fila = crear("display:flex;align-items:center;gap:12px;width:100%;min-width:0");
-    fila.className = "llv-t2";
-    const ico = crear("flex:none;width:42px;height:42px;border-radius:13px;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;font-size:22px", "↻");
-    const txt = crear("flex:1;min-width:0;text-align:left");
-    txt.append(
-      crear("font-size:11px;font-weight:600;opacity:.75", "Pedir de nuevo"),
-      crear("font-size:16px;font-weight:800;text-transform:capitalize;" + corto, local),
-      crear("font-size:13px;opacity:.85;" + corto, plato));
-    const btn = crear("flex:none;padding:9px 14px;border-radius:999px;background:#fff;font-size:13px;font-weight:800", "Repetir");
-    poner(btn, "color:#0028ff;-webkit-text-fill-color:#0028ff");
-    fila.append(ico, txt, btn);
-    c.replaceChildren(fila);
-    poner(c, "padding:14px;border-radius:18px;min-height:0;background:linear-gradient(135deg,#0028ff,#3d5afe)");
-  }, 200);
-})();
-
-/* LLV-PALABRA2: nombre claro de la cantidad */
-llvPalabra = function (nombre) {
-  const n = " " + String(nombre || "").toLowerCase() + " ";
-  const lista = [
-    ["combos?", "combos"], ["packs?|paquetes?", "packs"],
-    ["cervezas?", "cervezas"], ["refrescos?|sodas?|coca|pepsi", "refrescos"],
-    ["jugos?", "jugos"], ["licuados?", "licuados"], ["caf[eé]s?", "cafés"],
-    ["bebidas?|agua|horchata|chai|smoothie|frapp?[eé]", "bebidas"],
-    ["tacos?", "tacos"], ["pupusas?", "pupusas"], ["baleadas?", "baleadas"],
-    ["burritos?", "burritos"], ["hamburguesas?", "hamburguesas"],
-    ["pizzas?", "pizzas"], ["bagels?", "bagels"], ["donas?", "donas"],
-    ["tortas?", "tortas"], ["s[aá]ndwich(es)?", "sándwiches"]
-  ];
-  const t = lista.find(x => new RegExp("[\\s(](" + x[0] + ")[\\s),.]").test(n));
-  return t ? t[1] : "unid.";
-};
-
-/* LLV-ZONA2: aviso al cambiar de ubicacion */
-;(function () {
-  const leer = () => {
-    try {
-      if (!miLat || !miLon) return null;
-      return { c: String(miCiudad), d: String(miDireccionDesc), a: +miLat, o: +miLon };
-    } catch (e) { return null; }
-  };
-  const cambio = (x, y) => x.c !== y.c || x.d !== y.d ||
-    Math.abs(x.a - y.a) > 0.002 || Math.abs(x.o - y.o) > 0.002;
-  function aviso() {
-    if (document.getElementById("llvZona") || sessionStorage.getItem("llvActualiza")) return;
-    const v = document.createElement("div");
-    v.id = "llvZona";
-    v.style.cssText = "position:fixed;inset:0;z-index:2147483646;background:#fff;color:#0028ff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font-weight:700;font-size:16px";
-    v.innerHTML = '<div style="width:42px;height:42px;border-radius:50%;border:4px solid #dbe1ff;border-top-color:#0028ff"></div><div>Actualizando tu zona…</div>';
-    document.body.appendChild(v);
-    v.firstChild.animate([{ transform: "rotate(0)" }, { transform: "rotate(360deg)" }], { duration: 700, iterations: Infinity });
-    setTimeout(() => v.remove(), 2200);
-  }
-  let antes = null;
-  try { antes = JSON.parse(sessionStorage.getItem("llvZonaUlt")); } catch (e) {}
-  setInterval(function () {
-    const u = leer();
-    if (!u) return;
-    if (antes && cambio(antes, u)) aviso();
-    if (!antes || cambio(antes, u)) {
-      antes = u;
-      try { sessionStorage.setItem("llvZonaUlt", JSON.stringify(u)); } catch (e) {}
-    }
-  }, 300);
-})();
-
-
-/* LLV-ENVIO2: envio en inicio igual que en la lista */
-;(function () {
-  const st = document.createElement("style");
-  st.textContent = "html body .llv-env2::before,html body .llv-env2::after{content:none!important}" +
-    "html body .llv-env2{display:flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;background:none!important;border:0!important;padding:0!important;margin-top:8px!important;font-size:13px!important;font-weight:600!important}";
-  document.head.appendChild(st);
-  const moto = '<svg viewBox="0 0 28 18" width="24" height="16" style="flex:none"><g fill="#0028ff"><path d="M0 2h6v2H0zM1 7h5v2H1zM2 12h3v2H2zM8 1h8v8H8z"/></g><g fill="none" stroke="#0028ff" stroke-width="2.2"><circle cx="11" cy="14" r="2.5"/><circle cx="23" cy="14" r="2.5"/><path d="M13 12h7l1-10h-3M21 5l3 7"/></g></svg>';
-  setInterval(function () {
-    document.querySelectorAll(".llv-grid-rest .rest-card-big").forEach(function (c) {
-      const s = c.querySelector(".rest-card-body .sub-muted");
-      const f = c.querySelector(".badge-fee");
-      if (!s || !f || s.querySelector("svg")) return;
-      const m = f.textContent.match(/L\.?\s*(\d+(\.\d+)?)/);
-      if (!m) return;
-      s.classList.add("llv-env2");
-      s.innerHTML = moto + "<span>Envío L. " + m[1] + "</span>";
-    });
-  }, 250);
-})();
-
-/* LLV-PILDORA: estetica del envio */
-;(function () {
-  const st = document.createElement("style");
-  st.textContent = "html body .llv-pil{display:flex!important;justify-content:center!important;background:none!important;border:0!important;padding:0!important;margin-top:8px!important}" +
-    "html body .llv-pil::before,html body .llv-pil::after{content:none!important}" +
-    "html body .llv-pil b{display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:999px;background:rgba(0,40,255,.08);white-space:nowrap}" +
-    "html body .llv-pil b em{font-style:normal;font-size:12px;font-weight:600;color:#64748b;-webkit-text-fill-color:#64748b}" +
-    "html body .llv-pil b strong{font-size:14px;font-weight:800;color:#2f55ff;-webkit-text-fill-color:#2f55ff}";
-  document.head.appendChild(st);
-  const moto = '<svg viewBox="0 0 28 18" width="22" height="15" style="flex:none"><g fill="#2f55ff"><path d="M0 2h6v2H0zM1 7h5v2H1zM2 12h3v2H2zM8 1h8v8H8z"/></g><g fill="none" stroke="#2f55ff" stroke-width="2.2"><circle cx="11" cy="14" r="2.5"/><circle cx="23" cy="14" r="2.5"/><path d="M13 12h7l1-10h-3M21 5l3 7"/></g></svg>';
-  const re = /^Env[ií]o\s*L\.?\s*(\d+(\.\d+)?)$/;
-  setInterval(function () {
-    document.querySelectorAll('[class*="rest-card"] *:not(.badge-fee)').forEach(function (e) {
-      if (!e.isConnected || e.closest(".llv-pil, .badge-fee")) return;
-      const m = e.textContent.trim().match(re);
-      if (!m) return;
-      e.classList.add("llv-pil");
-      e.innerHTML = "<b>" + moto + "<em>Envío</em><strong>L. " + m[1] + "</strong></b>";
-    });
-  }, 250);
-})();
-
-/* LLV-FINAL: envio en inicio y aviso de actualizar */
-;(function () {
-  addEventListener("click", e => {
-    const b = e.target.closest && e.target.closest("button,a,div,span");
-    const t = b ? b.textContent.trim() : "";
-    if (t.length < 30 && /^\W*actualizar/i.test(t)) {
-      try { sessionStorage.setItem("llvActualiza", "1"); sessionStorage.removeItem("llvZonaUlt"); } catch (x) {}
-    }
-  }, true);
-  setTimeout(() => { try { sessionStorage.removeItem("llvActualiza"); } catch (x) {} }, 12000);
-  const moto = '<svg viewBox="0 0 28 18" width="22" height="15" style="flex:none"><g fill="#2f55ff"><path d="M0 2h6v2H0zM1 7h5v2H1zM2 12h3v2H2zM8 1h8v8H8z"/></g><g fill="none" stroke="#2f55ff" stroke-width="2.2"><circle cx="11" cy="14" r="2.5"/><circle cx="23" cy="14" r="2.5"/><path d="M13 12h7l1-10h-3M21 5l3 7"/></g></svg>';
-  const st = document.createElement("style");
-  st.textContent = "html body .llv-fin{display:flex!important;justify-content:center!important;background:none!important;border:0!important;padding:0!important;margin-top:8px!important}html body .llv-fin::before,html body .llv-fin::after{content:none!important}";
-  document.head.appendChild(st);
-  const re = /\d+\s*-\s*\d+\s*min.*Env[ií]o\s*L\.?\s*(\d+)/i;
-  const vale = e => e.textContent.length < 45 && re.test(e.textContent);
-  setInterval(() => {
-    document.querySelectorAll("#contRestaurantes *").forEach(e => {
-      if (!e.isConnected || !vale(e) || Array.from(e.children).some(vale)) return;
-      const n = e.textContent.match(re)[1];
-      e.classList.add("llv-fin", "llv-pil");
-      e.innerHTML = '<span style="display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:999px;background:rgba(0,40,255,.08);white-space:nowrap">' + moto +
-        '<span style="font-size:12px;font-weight:600;color:#64748b">Envío</span><span style="font-size:14px;font-weight:800;color:#2f55ff">L. ' + n + '</span></span>';
-    });
-  }, 250);
-})();
-
-/* LLV-LOCAL: icono para restaurantes sin imagen */
-;(function () {
-  const icono = t => '<svg class="llv-local" viewBox="0 0 48 48" width="' + t + '" height="' + t + '" fill="none" stroke="#3d5afe" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">' +
-    '<path d="M9 8h30l4 10H5z" fill="rgba(61,90,254,.16)"/><path d="M5 18a4.75 4.75 0 0 0 9.500 0a4.75 4.75 0 0 0 9.500 0a4.75 4.75 0 0 0 9.500 0a4.75 4.75 0 0 0 9.500 0M9 24v17h30V24M4 41h40M20 41V30h8v11"/></svg>';
-  setInterval(function () {
-    document.querySelectorAll('[class*="rest-card"] svg.ph-svg').forEach(s => { s.outerHTML = icono(72); });
-    document.querySelectorAll(".llv-logo-box").forEach(b => {
-      if (!b.querySelector("img, svg.llv-local")) b.innerHTML = icono("62%");
-    });
-    document.querySelectorAll('#contRestaurantes *, [class*="rest-card"] *').forEach(e => {
-      if (e.isConnected && !e.children.length && /^🍽\uFE0F?$/.test(e.textContent.trim())) e.innerHTML = icono(72);
-    });
-    const p = document.querySelector(".llv-portada");
-    if (p && !p.querySelector("img, svg.llv-local")) {
-      p.style.display = "flex";
-      p.style.alignItems = "center";
-      p.style.justifyContent = "center";
-      p.insertAdjacentHTML("beforeend", icono(96));
-    }
-  }, 250);
-})();
-
-/* LLV-PLATO2: cambiar el plato por icono de local en todo */
-;(function () {
-  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="72" height="72" fill="none" stroke="#3d5afe" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8h30l4 10H5z" fill="#d9dfff"/><path d="M5 18a4.750 4.750 0 0 0 9.500 0a4.750 4.750 0 0 0 9.500 0a4.750 4.750 0 0 0 9.500 0a4.750 4.750 0 0 0 9.500 0M9 24v17h30V24M4 41h40M20 41V30h8v11"/></svg>';
-  setInterval(function () {
-    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-    const lista = [];
-    while (w.nextNode()) {
-      if (/^\s*\u{1F37D}\uFE0F?\s*$/u.test(w.currentNode.nodeValue)) lista.push(w.currentNode);
-    }
-    lista.forEach(n => {
-      const s = document.createElement("span");
-      s.style.cssText = "display:inline-flex;opacity:1;filter:none";
-      s.innerHTML = svg;
-      n.replaceWith(s);
-    });
-    document.querySelectorAll('img[src*="%F0%9F%8D%BD"], img[src*="\u{1F37D}"]').forEach(i => {
-      i.src = "data:image/svg+xml," + encodeURIComponent(svg);
-      i.style.objectFit = "contain";
-    });
-  }, 250);
-})();
-
 /* LLV-ABIERTOS: abiertos primero, cerrados marcados */
 ;(function () {
   const st = document.createElement("style");
@@ -11786,274 +10971,6 @@ llvPalabra = function (nombre) {
     });
   }, 300);
 })();
-
-
-/* LLV-RECIBO: historial y detalle ordenados */
-;(function () {
-  const el = (css, t) => { const e = document.createElement("div"); e.style.cssText = css; if (t) e.textContent = t; return e; };
-  const fila = (a, b, css) => { const f = el("display:flex;justify-content:space-between;align-items:flex-start;gap:12px;" + (css || "")); f.append(el("min-width:0", a), el("white-space:nowrap", b)); return f; };
-  const color = s => /cancel/i.test(s) ? "#ef4444" : /entreg/i.test(s) ? "#22c55e" : "#f59e0b";
-  const chip = s => el("display:inline-block;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid " + color(s) + ";color:" + color(s), s.charAt(0).toUpperCase() + s.slice(1).toLowerCase());
-  const linea = "border-top:1px solid rgba(128,128,128,.3);margin-top:12px;padding-top:12px;";
-  function recibo() {
-    const re = /Restaurante:\s*([\s\S]*?)\s*Fecha:\s*([\s\S]*?)\s*Estado:\s*([^\d]*?)\s*(\d+\s*[x×][\s\S]*?)\s*(Productos:[\s\S]*)/;
-    const vale = e => e.textContent.length < 900 && re.test(e.textContent);
-    document.querySelectorAll("body div, body p, body span").forEach(e => {
-      if (!e.isConnected || !vale(e) || Array.from(e.children).some(vale)) return;
-      const m = e.textContent.match(re);
-      const r = el("text-align:left;font-size:14px;line-height:1.45;white-space:normal");
-      r.append(el("font-size:16px;font-weight:800;text-align:center", m[1]),
-        el("opacity:.65;font-size:12px;text-align:center;margin:2px 0 8px", m[2].replace("Dec", "dic")));
-      const c = el("text-align:center"); c.append(chip(m[3].trim())); r.append(c);
-      const p = el(linea);
-      m[4].split(/\n|(?=\b\d+x )/).filter(x => x.trim()).forEach(x => p.append(el("font-weight:600", x.trim())));
-      r.append(p);
-      const t = el(linea);
-      for (const x of m[5].matchAll(/([A-Za-zÁÉÍÓÚáéíóúñ ]+):\s*L\.\s*([\d.,]+)/g)) {
-        const total = /total/i.test(x[1]) && !/sub/i.test(x[1]);
-        t.append(fila(x[1].trim(), "L. " + x[2], total ? "font-size:18px;font-weight:800;margin-top:8px" : "opacity:.8"));
-      }
-      r.append(t);
-      e.dataset.llvRec = "1";
-      e.replaceChildren(r);
-    });
-  }
-  function historial() {
-    const lista = document.getElementById("listContHistorial");
-    if (!lista) return;
-    const b = lista.previousElementSibling;
-    if (b && b.tagName === "BUTTON") {
-      b.style.width = "calc(100% - 32px)";
-      b.style.margin = "0 16px 14px";
-      if (b.textContent.includes("🔁")) b.textContent = "Repetir mi último pedido";
-    }
-    Array.from(lista.children).forEach(card => {
-      if (card.querySelector(":scope > .llv-h")) return;
-      const l = card.innerText.split("\n").map(x => x.trim()).filter(x => x && x !== "→" && x !== "➔");
-      const m = l[0] && l[0].match(/^(.*?)\s*•\s*(L\.\s*[\d.,]+)$/);
-      const i = l.findIndex(x => /^\W*(cancelado|entregado|pendiente|en |preparando|nuevo|aceptado)/i.test(x));
-      if (!m || i < 1) return;
-      const n = el("width:100%;min-width:0;text-align:left");
-      n.className = "llv-h";
-      n.append(fila(m[1], m[2], "font-size:15px;font-weight:800"),
-        el("font-size:13px;opacity:.7;margin:6px 0 10px;white-space:pre-line", l.slice(1, i).join("\n")));
-      const pie = el("display:flex;justify-content:space-between;align-items:center");
-      pie.append(chip(l[i].replace(/^[^A-Za-z]+/, "")), el("font-size:13px;font-weight:700;color:#6c8bff", "Ver detalle ›"));
-      n.append(pie);
-      Array.from(card.children).forEach(x => x.style.setProperty("display", "none", "important"));
-      card.append(n);
-    });
-  }
-  setInterval(() => { recibo(); historial(); }, 250);
-})();
-
-/* LLV-OBLIGA2: el aviso de actualizar no se puede quitar */
-;(function () {
-  let capa = null;
-  addEventListener("click", function (e) {
-    if (!capa || !capa.contains(e.target)) return;
-    const b = e.target.closest("button, a");
-    if (b && /actualiza/i.test(b.textContent)) return;
-    e.stopImmediatePropagation();
-    e.preventDefault();
-  }, true);
-  setInterval(function () {
-    if (capa) {
-      if (!capa.isConnected) document.body.appendChild(capa);
-      return;
-    }
-    document.querySelectorAll("button, a, div, span").forEach(function (x) {
-      if (x.children.length || x.textContent.trim() !== "Ahora no") return;
-      let p = x.parentElement;
-      while (p && p !== document.body && getComputedStyle(p).position !== "fixed") p = p.parentElement;
-      if (!p || p === document.body || !/actualizar/i.test(p.textContent)) return;
-      x.style.setProperty("display", "none", "important");
-      capa = p;
-    });
-  }, 200);
-})();
-
-/* LLV-MOTO: icono propio en el aviso de actualizar */
-;(function () {
-  const svg = '<svg viewBox="0 0 64 48" width="62" height="47" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">' +
-    '<g class="llv-vel"><path d="M2 14h9M4 22h7M2 30h6"/></g>' +
-    '<rect x="14" y="10" width="17" height="16" rx="3" fill="#fff"/><path d="M19 16h7" stroke="#0028ff"/>' +
-    '<circle cx="21" cy="37" r="6"/><circle cx="52" cy="37" r="6"/>' +
-    '<path d="M27 37h19c0-7 3-10 7-11M14 31h22l5 6M53 26l-7-17h-7"/></svg>';
-  setInterval(function () {
-    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-    const lista = [];
-    while (w.nextNode()) if (w.currentNode.nodeValue.includes("\u{1F680}")) lista.push(w.currentNode);
-    lista.forEach(function (n) {
-      let p = n.parentElement, es = false;
-      for (let i = 0; i < 4 && p && p !== document.body; i++, p = p.parentElement) {
-        if (/actualiza|versi[oó]n/i.test(p.textContent)) { es = true; break; }
-      }
-      if (!es) return;
-      const s = document.createElement("span");
-      s.style.cssText = "display:inline-flex;align-items:center;justify-content:center";
-      s.innerHTML = svg;
-      n.replaceWith(s);
-      s.querySelector(".llv-vel").animate(
-        [{ transform: "translateX(3px)", opacity: .35 }, { transform: "translateX(-1px)", opacity: 1 }],
-        { duration: 650, iterations: Infinity, direction: "alternate" });
-    });
-  }, 200);
-})();
-
-/* LLV-OSCURO: envio bonito en modo oscuro */
-;(function () {
-  const mq = matchMedia("(prefers-color-scheme: dark)");
-  const poner = (e, p, v) => {
-    if (e.style.getPropertyValue(p) !== v || !e.style.getPropertyPriority(p)) e.style.setProperty(p, v, "important");
-  };
-  setInterval(function () {
-    document.querySelectorAll('[class*="rest-card"] .llv-pil').forEach(function (s) {
-      const pil = s.firstElementChild;
-      if (!pil) return;
-      for (let e = s; e && !/rest-card/.test(e.className); e = e.parentElement) {
-        poner(e, "background", "transparent");
-        poner(e, "border", "0");
-        poner(e, "box-shadow", "none");
-      }
-      const oscuro = mq.matches;
-      poner(pil, "background", oscuro ? "rgba(108,139,255,.16)" : "rgba(0,40,255,.08)");
-      const t = pil.querySelectorAll("em, strong, span");
-      if (t.length < 2) return;
-      const gris = oscuro ? "#aab4c8" : "#64748b";
-      const azul = oscuro ? "#9db0ff" : "#2f55ff";
-      [[t[0], gris], [t[t.length - 1], azul]].forEach(function (x) {
-        poner(x[0], "color", x[1]);
-        poner(x[0], "-webkit-text-fill-color", x[1]);
-        poner(x[0], "background", "transparent");
-      });
-    });
-  }, 250);
-})();
-
-/* LLV-PESTANAS: En Proceso e Historial */
-;(function () {
-  const ico = d => 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>') + '") center/contain no-repeat';
-  const reloj = ico('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>');
-  const recibo = ico('<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>');
-  const st = document.createElement("style");
-  st.textContent = ".llv-tab::before{content:'';width:18px;height:18px;background:currentColor;flex:none}" +
-    ".llv-tab0::before{-webkit-mask:" + reloj + ";mask:" + reloj + "}.llv-tab1::before{-webkit-mask:" + recibo + ";mask:" + recibo + "}" +
-    ".llv-tab::after{content:'';position:absolute;left:22%;right:22%;bottom:-1px;height:3px;border-radius:3px;background:#3d5afe;transform:scaleX(0);transition:transform .25s}" +
-    "";
-  document.head.appendChild(st);
-  const poner = (e, lista) => Object.entries(lista).forEach(([p, v]) => e.style.setProperty(p, v, "important"));
-  const hoja = t => Array.from(document.querySelectorAll("body button, body div, body span, body a")).find(e => !e.children.length && e.textContent.trim() === t && e.getClientRects().length);
-  setInterval(function () {
-    const a = hoja("En Proceso"), b = hoja("Historial");
-    if (!a || !b) return;
-    let barra = a.parentElement;
-    while (barra && !barra.contains(b)) barra = barra.parentElement;
-    if (!barra || barra === document.body) return;
-    const tabs = [a, b].map(x => { while (x.parentElement !== barra) x = x.parentElement; return x; });
-    const lista = document.getElementById("listContHistorial");
-    const tx = lista ? lista.textContent : ""; const hist = /en curso/i.test(tx) ? false : /Cancelado|Entregado/.test(tx) ? true : window.llvTab === 1;
-    const oscuro = matchMedia("(prefers-color-scheme: dark)").matches;
-    poner(barra, { display: "flex", background: "rgba(128,128,128,.14)", "border-radius": "18px", border: "0", "box-shadow": "none", padding: "5px" });
-    Array.from(barra.children).forEach(c => { if (!tabs.includes(c)) poner(c, { display: "none" }); });
-    tabs.forEach(function (t, i) {
-      const activo = (i === 1) === hist;
-      const color = activo ? "#fff" : (oscuro ? "#8b93a7" : "#64748b");
-      t.classList.add("llv-tab", "llv-tab" + i);
-      t.classList.toggle("llv-on", activo);
-      poner(t, { flex: "1", position: "relative", display: "flex", "align-items": "center", "justify-content": "center", gap: "8px", height: "48px", background: activo ? "#0028ff" : "transparent", border: "0", "border-radius": "14px", "box-shadow": "none", "font-weight": activo ? "800" : "600", color: color, "-webkit-text-fill-color": color });
-      t.querySelectorAll("*").forEach(x => poner(x, { color: color, "-webkit-text-fill-color": color, background: "transparent" }));
-    });
-  }, 200);
-})();
-
-/* LLV-TAB: recordar la pestana tocada */
-addEventListener("click", function (e) {
-  const t = e.target.closest && e.target.closest(".llv-tab");
-  if (t) window.llvTab = t.classList.contains("llv-tab1") ? 1 : 0;
-}, true);
-
-
-/* LLV-SUBMENU: entregados y cancelados separados */
-;(function () {
-  let ver = "e";
-  setInterval(function () {
-    const lista = document.getElementById("listContHistorial");
-    if (!lista) return;
-    const cards = Array.from(lista.children).filter(c => c.querySelector(":scope > .llv-h"));
-    let m = lista.querySelector(":scope > .llv-sub");
-    let v = lista.querySelector(":scope > .llv-vacio");
-    if (!cards.length) { if (m) m.remove(); if (v) v.remove(); return; }
-    if (!m) {
-      m = document.createElement("div");
-      m.className = "llv-sub";
-      m.style.cssText = "display:flex;gap:10px;margin:0 16px 14px";
-      ["e", "c"].forEach(k => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.dataset.k = k;
-        b.onclick = e => { e.stopPropagation(); ver = k; };
-        m.appendChild(b);
-      });
-      lista.prepend(m);
-      v = document.createElement("div");
-      v.className = "llv-vacio";
-      v.style.cssText = "text-align:center;opacity:.65;padding:30px 16px";
-      lista.appendChild(v);
-    }
-    const total = { e: 0, c: 0 };
-    cards.forEach(c => {
-      const k = /Cancelado/.test(c.querySelector(":scope > .llv-h").textContent) ? "c" : "e";
-      total[k]++;
-      if (k !== ver) c.style.setProperty("display", "none", "important");
-      else if (c.style.display === "none") c.style.removeProperty("display");
-    });
-    Array.from(m.children).forEach(b => {
-      const k = b.dataset.k;
-      const color = k === "e" ? "#16a34a" : "#dc2626";
-      const t = (k === "e" ? "Entregados" : "Cancelados") + " (" + total[k] + ")";
-      if (b.textContent !== t) b.textContent = t;
-      b.style.cssText = "flex:1;height:40px;border-radius:999px;font-weight:700;font-size:13px;border:1.5px solid " +
-        (k === ver ? color + ";background:" + color + ";color:#fff" : "rgba(128,128,128,.4);background:transparent;color:inherit;opacity:.75");
-    });
-    if (v) {
-      v.style.display = total[ver] ? "none" : "block";
-      v.textContent = ver === "e" ? "Aún no tienes pedidos entregados." : "No tienes pedidos cancelados.";
-    }
-  }, 200);
-})();
-
-/* LLV-FECHA: pedidos del mas reciente al mas viejo */
-;(function () {
-  const C = firebase.firestore.CollectionReference.prototype;
-  const original = C.get;
-  const meses = { ene: 0, jan: 0, feb: 1, mar: 2, abr: 3, apr: 3, may: 4, jun: 5, jul: 6, ago: 7, aug: 7, sep: 8, oct: 9, nov: 10, dic: 11, dec: 11 };
-  function hora(doc) {
-    const d = doc.data(), t = d.timestamp;
-    if (t && t.toMillis) return t.toMillis();
-    if (typeof t === "number") return t;
-    const m = String(d.fecha || "").match(/(\d{1,2})\/([A-Za-z]{3}|\d{1,2})\S*(?:\s+(\d{1,2}):(\d{2}))?/);
-    if (!m) return 0;
-    const hoy = new Date();
-    const mes = isNaN(m[2]) ? meses[m[2].toLowerCase()] : m[2] - 1;
-    const f = new Date(hoy.getFullYear(), mes || 0, +m[1], +(m[3] || 0), +(m[4] || 0));
-    if (f > hoy) f.setFullYear(f.getFullYear() - 1);
-    return f.getTime();
-  }
-  C.get = function () {
-    const p = original.apply(this, arguments);
-    if (this.id !== "mis_pedidos") return p;
-    return p.then(function (snap) {
-      const docs = snap.docs.slice().sort((a, b) => hora(b) - hora(a));
-      const copia = Object.create(snap);
-      Object.defineProperty(copia, "docs", { value: docs });
-      Object.defineProperty(copia, "forEach", { value: (fn, yo) => docs.forEach(fn, yo) });
-      return copia;
-    });
-  };
-})();
-
-
 /* LLV-ACOMODAR2: ordenar y mostrar la fecha */
 ;(function () {
   let datos = null, firma = "", cargando = false, fallo = "";
@@ -12116,4 +11033,758 @@ addEventListener("click", function (e) {
       if (f.textContent !== texto) f.textContent = texto;
     });
   }, 300);
+})();
+/* LLV-CARGANDO: aviso mientras se repite el pedido */
+;(function () {
+  var st = document.createElement("style");
+  st.textContent = ".llv-repetir{position:relative}.llv-repetir.llv-cargando{pointer-events:none}.llv-cargando::after{content:'Preparando tu pedido…';position:absolute;inset:0;border-radius:inherit;background:rgba(0,30,190,.94);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;padding-left:34px}.llv-cargando::before{content:'';position:absolute;z-index:1;top:50%;left:calc(50% - 100px);width:20px;height:20px;margin-top:-12px;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:llvGira .7s linear infinite}@keyframes llvGira{to{transform:rotate(360deg)}}";
+  document.head.appendChild(st);
+  var original = window.llvRepetir;
+  if (!original) return;
+  window.llvRepetir = function () {
+    var c = document.querySelector(".llv-repetir");
+    if (c) c.classList.add("llv-cargando");
+    return Promise.resolve(original()).finally(function () { if (c) c.classList.remove("llv-cargando"); });
+  };
+})();
+/* LLV-SOLO-CARRITO: en el carrito se oculta el encabezado */
+;(function () {
+  var st = document.createElement("style");
+  st.textContent = ".llv-oculto-carrito{display:none!important}";
+  document.head.appendChild(st);
+  function revisar() {
+    var c = document.getElementById("contCarrito");
+    var visible = !!c && c.getClientRects().length > 0 && c.textContent.trim() !== "";
+    if (!visible) {
+      document.querySelectorAll(".llv-oculto-carrito").forEach(function (x) { x.classList.remove("llv-oculto-carrito"); });
+      return;
+    }
+    for (var el = c; el && el !== document.body; el = el.parentElement) {
+      for (var s = el.previousElementSibling; s; s = s.previousElementSibling) {
+        if (/^(SCRIPT|STYLE)$/.test(s.tagName) || s.classList.contains("llv-oculto-carrito")) continue;
+        var pos = getComputedStyle(s).position, r = s.getBoundingClientRect();
+        if (pos === "fixed" && !(r.height > 0 && r.height < 300 && r.top < 100)) continue;
+        s.classList.add("llv-oculto-carrito");
+      }
+    }
+  }
+  setInterval(revisar, 200);
+})();
+/* LLV-DIAG: solo con ?diag=1 */
+;(function () {
+  if (!/[?&]diag=1/.test(location.search)) return;
+  const b = document.createElement("div");
+  b.style.cssText = "position:fixed;top:0;left:0;right:0;max-height:35vh;overflow:hidden;background:rgba(0,0,0,.85);color:#0f0;font:11px monospace;white-space:pre-wrap;z-index:2147483647;pointer-events:none;padding:6px";
+  document.body.appendChild(b);
+  const log = t => { b.textContent = (new Date().toTimeString().slice(0, 8) + " " + t + "\n" + b.textContent).slice(0, 900); };
+  addEventListener("error", e => log("ERROR " + e.message));
+  addEventListener("unhandledrejection", e => log("PROMESA " + (e.reason && e.reason.message || e.reason)));
+  const w = console.warn;
+  console.warn = function () { log("AVISO " + Array.from(arguments).join(" ").slice(0, 150)); w.apply(console, arguments); };
+  addEventListener("click", e => {
+    const k = e.target.closest && e.target.closest(".llv-mp-card");
+    log("toque " + e.target.tagName + "." + String(e.target.className).slice(0, 30));
+    if (!k) return;
+    log("tarjeta " + (k.querySelector("b") || {}).textContent);
+    setTimeout(() => { const m = document.getElementById("modalPlatoPro"); log(m && !m.classList.contains("hidden") ? "ABRIO" : "NO ABRIO"); }, 4000);
+  }, true);
+  log("diagnostico activo");
+})();
+/* LLV-ENVIO2: envio en inicio igual que en la lista */
+;(function () {
+  const st = document.createElement("style");
+  st.textContent = "html body .llv-env2::before,html body .llv-env2::after{content:none!important}" +
+    "html body .llv-env2{display:flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;background:none!important;border:0!important;padding:0!important;margin-top:8px!important;font-size:13px!important;font-weight:600!important}";
+  document.head.appendChild(st);
+  const moto = '<svg viewBox="0 0 28 18" width="24" height="16" style="flex:none"><g fill="#0028ff"><path d="M0 2h6v2H0zM1 7h5v2H1zM2 12h3v2H2zM8 1h8v8H8z"/></g><g fill="none" stroke="#0028ff" stroke-width="2.2"><circle cx="11" cy="14" r="2.5"/><circle cx="23" cy="14" r="2.5"/><path d="M13 12h7l1-10h-3M21 5l3 7"/></g></svg>';
+  setInterval(function () {
+    document.querySelectorAll(".llv-grid-rest .rest-card-big").forEach(function (c) {
+      const s = c.querySelector(".rest-card-body .sub-muted");
+      const f = c.querySelector(".badge-fee");
+      if (!s || !f || s.querySelector("svg")) return;
+      const m = f.textContent.match(/L\.?\s*(\d+(\.\d+)?)/);
+      if (!m) return;
+      s.classList.add("llv-env2");
+      s.innerHTML = moto + "<span>Envío L. " + m[1] + "</span>";
+    });
+  }, 250);
+})();
+/* LLV-ESQUELETO: carga de "Lo mas pedido" */
+;(function () {
+  const S = ".llv-masped:not(.llv-lista) ";
+  const gris = "linear-gradient(#e8ecf5,#e8ecf5)";
+  const brillo = "linear-gradient(100deg,transparent 30%,rgba(255,255,255,.8) 50%,transparent 70%)";
+  const st = document.createElement("style");
+  st.textContent =
+    S + ".llv-mp-card{position:relative;pointer-events:none}" +
+    S + ".llv-mp-card::after{content:'';position:absolute;inset:0;z-index:20;border-radius:inherit;" +
+    "background:" + brillo + " 0 0/200% 100%," +
+    gris + " 10px 10px/calc(100% - 20px) 150px no-repeat," +
+    gris + " 10px 176px/70% 14px no-repeat," +
+    gris + " 10px 200px/48% 11px no-repeat," +
+    gris + " 10px calc(100% - 22px)/34% 18px no-repeat,#fff;animation:llvBrillo 1.2s linear infinite}" +
+    S + ".llv-mp-row:empty::before," + S + ".llv-mp-row:empty::after{content:'';flex:0 0 62%;max-width:240px;height:270px;border-radius:16px;background:" + brillo + " 0 0/200% 100%,#fff;animation:llvBrillo 1.2s linear infinite}" +
+    "@keyframes llvBrillo{from{background-position-x:150%}to{background-position-x:-50%}}";
+  document.head.appendChild(st);
+  setInterval(function () {
+    document.querySelectorAll(".llv-masped:not(.llv-lista)").forEach(function (s) {
+      const fila = s.querySelector(".llv-mp-row"), ahora = Date.now();
+      if (!fila || !fila.children.length) return;
+      s.llvIni = s.llvIni || ahora;
+      if (s.llvTexto !== fila.textContent) { s.llvTexto = fila.textContent; s.llvCambio = ahora; }
+      if (ahora - s.llvCambio > 1800 || ahora - s.llvIni > 9000) s.classList.add("llv-lista");
+    });
+  }, 200);
+})();
+/* LLV-FECHA: pedidos del mas reciente al mas viejo */
+;(function () {
+  const C = firebase.firestore.CollectionReference.prototype;
+  const original = C.get;
+  const meses = { ene: 0, jan: 0, feb: 1, mar: 2, abr: 3, apr: 3, may: 4, jun: 5, jul: 6, ago: 7, aug: 7, sep: 8, oct: 9, nov: 10, dic: 11, dec: 11 };
+  function hora(doc) {
+    const d = doc.data(), t = d.timestamp;
+    if (t && t.toMillis) return t.toMillis();
+    if (typeof t === "number") return t;
+    const m = String(d.fecha || "").match(/(\d{1,2})\/([A-Za-z]{3}|\d{1,2})\S*(?:\s+(\d{1,2}):(\d{2}))?/);
+    if (!m) return 0;
+    const hoy = new Date();
+    const mes = isNaN(m[2]) ? meses[m[2].toLowerCase()] : m[2] - 1;
+    const f = new Date(hoy.getFullYear(), mes || 0, +m[1], +(m[3] || 0), +(m[4] || 0));
+    if (f > hoy) f.setFullYear(f.getFullYear() - 1);
+    return f.getTime();
+  }
+  C.get = function () {
+    const p = original.apply(this, arguments);
+    if (this.id !== "mis_pedidos") return p;
+    return p.then(function (snap) {
+      const docs = snap.docs.slice().sort((a, b) => hora(b) - hora(a));
+      const copia = Object.create(snap);
+      Object.defineProperty(copia, "docs", { value: docs });
+      Object.defineProperty(copia, "forEach", { value: (fn, yo) => docs.forEach(fn, yo) });
+      return copia;
+    });
+  };
+})();
+/* LLV-ICONO: dibujo para productos sin foto */
+function llvIcono(nombre) {
+  const n = String(nombre || "").toLowerCase();
+  const tipos = [
+    [/hamburg|burger/, '<path d="M4 10a8 6 0 0 1 16 0zM3 13.500h18M4 17h16a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z"/>'],
+    [/pizza/, '<path d="M12 21L3 6q9-5 18 0zM5 9q7-3 14 0"/><circle cx="10" cy="11" r="1"/><circle cx="13" cy="15" r="1"/>'],
+    [/taco|burrito|pupusa|torta|quesadilla|baleada/, '<path d="M3 18a9 10 0 0 1 18 0zM6 11l2-2 2 1 2-2 2 2 2-1 2 2"/>'],
+    [/pollo|alita|chicken/, '<path d="M14 4a5.500 5.500 0 0 1 2 10c-3 1-4 0-6 1l-3-3c1-2 0-3 1-5a5.500 5.500 0 0 1 6-3zM8.500 13.500L5 17m0 0a2 2 0 1 0-1 2a2 2 0 1 0 2 1a2 2 0 0 0-1-3"/>'],
+    [/refresco|bebida|jugo|soda|coca|pepsi|agua|caf[eé]|licuado|horchata/, '<path d="M6 8h12l-1.500 13h-9zM5 8h14M12 8l2-6h3"/>'],
+    [/pastel|postre|helado|dona|cake/, '<path d="M7 11a5 5 0 0 1 10 0zM7 11l5 11 5-11"/>']
+  ];
+  const t = tipos.find(x => x[0].test(n));
+  const d = t ? t[1] : '<path d="M3 17h18M5 17a7 7 0 0 1 14 0M12 10V8M10.500 7h3M5 20h14"/>';
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="400" height="400"><rect width="48" height="48" fill="#E9EDFF"/><g transform="translate(12 12)" fill="none" stroke="#3D5AFE" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">' + d + '</g></svg>';
+  return "data:image/svg+xml," + encodeURIComponent(svg);
+}
+/* LLV-LOCAL: icono para restaurantes sin imagen */
+;(function () {
+  const icono = t => '<svg class="llv-local" viewBox="0 0 48 48" width="' + t + '" height="' + t + '" fill="none" stroke="#3d5afe" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">' +
+    '<path d="M9 8h30l4 10H5z" fill="rgba(61,90,254,.16)"/><path d="M5 18a4.75 4.75 0 0 0 9.500 0a4.75 4.75 0 0 0 9.500 0a4.75 4.75 0 0 0 9.500 0a4.75 4.75 0 0 0 9.500 0M9 24v17h30V24M4 41h40M20 41V30h8v11"/></svg>';
+  setInterval(function () {
+    document.querySelectorAll('[class*="rest-card"] svg.ph-svg').forEach(s => { s.outerHTML = icono(72); });
+    document.querySelectorAll(".llv-logo-box").forEach(b => {
+      if (!b.querySelector("img, svg.llv-local")) b.innerHTML = icono("62%");
+    });
+    document.querySelectorAll('#contRestaurantes *, [class*="rest-card"] *').forEach(e => {
+      if (e.isConnected && !e.children.length && /^🍽\uFE0F?$/.test(e.textContent.trim())) e.innerHTML = icono(72);
+    });
+    const p = document.querySelector(".llv-portada");
+    if (p && !p.querySelector("img, svg.llv-local")) {
+      p.style.display = "flex";
+      p.style.alignItems = "center";
+      p.style.justifyContent = "center";
+      p.insertAdjacentHTML("beforeend", icono(96));
+    }
+  }, 250);
+})();
+/* LLV-MINIMO-MP: minimos en "Lo mas pedido" */
+;(function () {
+  const menus = {};
+  function menu(rId) {
+    if (!menus[rId]) {
+      menus[rId] = db.collection("restaurantes").doc(rId).collection("productos").get();
+      menus[rId].catch(function () { delete menus[rId]; });
+    }
+    return menus[rId];
+  }
+  function minimo(p, unit) {
+    const km = kmHaciaSync(p.rLat, p.rLon);
+    const kmMin = typeof cfgKmMinimo === "undefined" ? 5 : cfgKmMinimo;
+    if (!(unit > 0) || unit >= 80 || !(Math.ceil(km) >= kmMin)) return 1;
+    const otros = leerCarrito().filter(i => i.rId === p.rId)
+      .reduce((a, i) => a + i.precio - (parseFloat(i.raw.split("||")[9]) || 0), 0);
+    let n = 1;
+    while (n < 5 && calcularTarifa(km, Math.round(otros + unit * n), 0).aumento > 0.8 * (otros + unit * n)) n++;
+    return n;
+  }
+  function revisar() {
+    document.querySelectorAll(".llv-mp-card").forEach(async function (k) {
+      const p = k.llvP;
+      if (!p) return;
+      try {
+        const hojas = Array.from(k.querySelectorAll("*")).filter(x => !x.children.length);
+        const precio = k.llvPrecio || hojas.find(x => /^L\.\s*\d/.test(x.textContent.trim()));
+        if (!precio) return;
+        if (!k.llvPrecio) { k.llvPrecio = precio; k.llvOriginal = precio.textContent; }
+        const textos = hojas.map(x => x.textContent.trim());
+        let d = null;
+        (await llvMenu(p.rId)).forEach(doc => { const x = doc.data(); if (!d && textos.includes(String(x.nombre || "").trim())) d = x; });
+        if (!d) return;
+        const unit = Number(d.precio), n = minimo(p, unit);
+        const nuevo = n > 1 ? n + " " + llvPalabra(d.nombre) + " · L. " + Math.round(precioVisible(unit * n, p.rLat, p.rLon)) : k.llvOriginal;
+        if (precio.textContent !== nuevo) precio.textContent = nuevo;
+      } catch (e) { console.warn("minimo mp", e); } finally { k.llvListo = true; }
+    });
+  }
+  setInterval(revisar, 1000);
+})();
+/* LLV-PALABRA: nombre de la cantidad segun el producto */
+function llvPalabra(nombre) {
+  const n = String(nombre || "").toLowerCase();
+  if (/\bcombos?\b/.test(n)) return "combos";
+  if (/\b(pack|paquete)s?\b/.test(n)) return "packs";
+  if (/\b(bebidas?|refrescos?|jugos?|sodas?|coca|pepsi|agua|caf[eé]|licuados?|horchata|chai|smoothie|frapp?[eé])(\s|$)/.test(n)) return "bebidas";
+  return "unid.";
+}
+/* LLV-MOTO: icono propio en el aviso de actualizar */
+;(function () {
+  const svg = '<svg viewBox="0 0 64 48" width="62" height="47" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">' +
+    '<g class="llv-vel"><path d="M2 14h9M4 22h7M2 30h6"/></g>' +
+    '<rect x="14" y="10" width="17" height="16" rx="3" fill="#fff"/><path d="M19 16h7" stroke="#0028ff"/>' +
+    '<circle cx="21" cy="37" r="6"/><circle cx="52" cy="37" r="6"/>' +
+    '<path d="M27 37h19c0-7 3-10 7-11M14 31h22l5 6M53 26l-7-17h-7"/></svg>';
+  setInterval(function () {
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const lista = [];
+    while (w.nextNode()) if (w.currentNode.nodeValue.includes("\u{1F680}")) lista.push(w.currentNode);
+    lista.forEach(function (n) {
+      let p = n.parentElement, es = false;
+      for (let i = 0; i < 4 && p && p !== document.body; i++, p = p.parentElement) {
+        if (/actualiza|versi[oó]n/i.test(p.textContent)) { es = true; break; }
+      }
+      if (!es) return;
+      const s = document.createElement("span");
+      s.style.cssText = "display:inline-flex;align-items:center;justify-content:center";
+      s.innerHTML = svg;
+      n.replaceWith(s);
+      s.querySelector(".llv-vel").animate(
+        [{ transform: "translateX(3px)", opacity: .35 }, { transform: "translateX(-1px)", opacity: 1 }],
+        { duration: 650, iterations: Infinity, direction: "alternate" });
+    });
+  }, 200);
+})();
+/* LLV-OBLIGA2: el aviso de actualizar no se puede quitar */
+;(function () {
+  let capa = null;
+  addEventListener("click", function (e) {
+    if (!capa || !capa.contains(e.target)) return;
+    const b = e.target.closest("button, a");
+    if (b && /actualiza/i.test(b.textContent)) return;
+    e.stopImmediatePropagation();
+    e.preventDefault();
+  }, true);
+  setInterval(function () {
+    if (capa) {
+      if (!capa.isConnected) document.body.appendChild(capa);
+      return;
+    }
+    document.querySelectorAll("button, a, div, span").forEach(function (x) {
+      if (x.children.length || x.textContent.trim() !== "Ahora no") return;
+      let p = x.parentElement;
+      while (p && p !== document.body && getComputedStyle(p).position !== "fixed") p = p.parentElement;
+      if (!p || p === document.body || !/actualizar/i.test(p.textContent)) return;
+      x.style.setProperty("display", "none", "important");
+      capa = p;
+    });
+  }, 200);
+})();
+/* LLV-SUBMENU: entregados y cancelados separados */
+;(function () {
+  let ver = "e";
+  setInterval(function () {
+    const lista = document.getElementById("listContHistorial");
+    if (!lista) return;
+    const cards = Array.from(lista.children).filter(c => c.querySelector(":scope > .llv-h"));
+    let m = lista.querySelector(":scope > .llv-sub");
+    let v = lista.querySelector(":scope > .llv-vacio");
+    if (!cards.length) { if (m) m.remove(); if (v) v.remove(); return; }
+    if (!m) {
+      m = document.createElement("div");
+      m.className = "llv-sub";
+      m.style.cssText = "display:flex;gap:10px;margin:0 16px 14px";
+      ["e", "c"].forEach(k => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.dataset.k = k;
+        b.onclick = e => { e.stopPropagation(); ver = k; };
+        m.appendChild(b);
+      });
+      lista.prepend(m);
+      v = document.createElement("div");
+      v.className = "llv-vacio";
+      v.style.cssText = "text-align:center;opacity:.65;padding:30px 16px";
+      lista.appendChild(v);
+    }
+    const total = { e: 0, c: 0 };
+    cards.forEach(c => {
+      const k = /Cancelado/.test(c.querySelector(":scope > .llv-h").textContent) ? "c" : "e";
+      total[k]++;
+      if (k !== ver) c.style.setProperty("display", "none", "important");
+      else if (c.style.display === "none") c.style.removeProperty("display");
+    });
+    Array.from(m.children).forEach(b => {
+      const k = b.dataset.k;
+      const color = k === "e" ? "#16a34a" : "#dc2626";
+      const t = (k === "e" ? "Entregados" : "Cancelados") + " (" + total[k] + ")";
+      if (b.textContent !== t) b.textContent = t;
+      b.style.cssText = "flex:1;height:40px;border-radius:999px;font-weight:700;font-size:13px;border:1.5px solid " +
+        (k === ver ? color + ";background:" + color + ";color:#fff" : "rgba(128,128,128,.4);background:transparent;color:inherit;opacity:.75");
+    });
+    if (v) {
+      v.style.display = total[ver] ? "none" : "block";
+      v.textContent = ver === "e" ? "Aún no tienes pedidos entregados." : "No tienes pedidos cancelados.";
+    }
+  }, 200);
+})();
+/* LLV-OSCURO: envio bonito en modo oscuro */
+;(function () {
+  const mq = matchMedia("(prefers-color-scheme: dark)");
+  const poner = (e, p, v) => {
+    if (e.style.getPropertyValue(p) !== v || !e.style.getPropertyPriority(p)) e.style.setProperty(p, v, "important");
+  };
+  setInterval(function () {
+    document.querySelectorAll('[class*="rest-card"] .llv-pil').forEach(function (s) {
+      const pil = s.firstElementChild;
+      if (!pil) return;
+      for (let e = s; e && !/rest-card/.test(e.className); e = e.parentElement) {
+        poner(e, "background", "transparent");
+        poner(e, "border", "0");
+        poner(e, "box-shadow", "none");
+      }
+      const oscuro = mq.matches;
+      poner(pil, "background", oscuro ? "rgba(108,139,255,.16)" : "rgba(0,40,255,.08)");
+      const t = pil.querySelectorAll("em, strong, span");
+      if (t.length < 2) return;
+      const gris = oscuro ? "#aab4c8" : "#64748b";
+      const azul = oscuro ? "#9db0ff" : "#2f55ff";
+      [[t[0], gris], [t[t.length - 1], azul]].forEach(function (x) {
+        poner(x[0], "color", x[1]);
+        poner(x[0], "-webkit-text-fill-color", x[1]);
+        poner(x[0], "background", "transparent");
+      });
+    });
+  }, 250);
+})();
+/* LLV-PESTANAS: En Proceso e Historial */
+;(function () {
+  const ico = d => 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>') + '") center/contain no-repeat';
+  const reloj = ico('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>');
+  const recibo = ico('<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>');
+  const st = document.createElement("style");
+  st.textContent = ".llv-tab::before{content:'';width:18px;height:18px;background:currentColor;flex:none}" +
+    ".llv-tab0::before{-webkit-mask:" + reloj + ";mask:" + reloj + "}.llv-tab1::before{-webkit-mask:" + recibo + ";mask:" + recibo + "}" +
+    ".llv-tab::after{content:'';position:absolute;left:22%;right:22%;bottom:-1px;height:3px;border-radius:3px;background:#3d5afe;transform:scaleX(0);transition:transform .25s}" +
+    "";
+  document.head.appendChild(st);
+  const poner = (e, lista) => Object.entries(lista).forEach(([p, v]) => e.style.setProperty(p, v, "important"));
+  const hoja = t => Array.from(document.querySelectorAll("body button, body div, body span, body a")).find(e => !e.children.length && e.textContent.trim() === t && e.getClientRects().length);
+  setInterval(function () {
+    const a = hoja("En Proceso"), b = hoja("Historial");
+    if (!a || !b) return;
+    let barra = a.parentElement;
+    while (barra && !barra.contains(b)) barra = barra.parentElement;
+    if (!barra || barra === document.body) return;
+    const tabs = [a, b].map(x => { while (x.parentElement !== barra) x = x.parentElement; return x; });
+    const lista = document.getElementById("listContHistorial");
+    const tx = lista ? lista.textContent : ""; const hist = /en curso/i.test(tx) ? false : /Cancelado|Entregado/.test(tx) ? true : window.llvTab === 1;
+    const oscuro = matchMedia("(prefers-color-scheme: dark)").matches;
+    poner(barra, { display: "flex", background: "rgba(128,128,128,.14)", "border-radius": "18px", border: "0", "box-shadow": "none", padding: "5px" });
+    Array.from(barra.children).forEach(c => { if (!tabs.includes(c)) poner(c, { display: "none" }); });
+    tabs.forEach(function (t, i) {
+      const activo = (i === 1) === hist;
+      const color = activo ? "#fff" : (oscuro ? "#8b93a7" : "#64748b");
+      t.classList.add("llv-tab", "llv-tab" + i);
+      t.classList.toggle("llv-on", activo);
+      poner(t, { flex: "1", position: "relative", display: "flex", "align-items": "center", "justify-content": "center", gap: "8px", height: "48px", background: activo ? "#0028ff" : "transparent", border: "0", "border-radius": "14px", "box-shadow": "none", "font-weight": activo ? "800" : "600", color: color, "-webkit-text-fill-color": color });
+      t.querySelectorAll("*").forEach(x => poner(x, { color: color, "-webkit-text-fill-color": color, background: "transparent" }));
+    });
+  }, 200);
+})();
+/* LLV-TAB: recordar la pestana tocada */
+addEventListener("click", function (e) {
+  const t = e.target.closest && e.target.closest(".llv-tab");
+  if (t) window.llvTab = t.classList.contains("llv-tab1") ? 1 : 0;
+}, true);
+/* LLV-PLATO2: cambiar el plato por icono de local en todo */
+;(function () {
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="72" height="72" fill="none" stroke="#3d5afe" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8h30l4 10H5z" fill="#d9dfff"/><path d="M5 18a4.750 4.750 0 0 0 9.500 0a4.750 4.750 0 0 0 9.500 0a4.750 4.750 0 0 0 9.500 0a4.750 4.750 0 0 0 9.500 0M9 24v17h30V24M4 41h40M20 41V30h8v11"/></svg>';
+  setInterval(function () {
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const lista = [];
+    while (w.nextNode()) {
+      if (/^\s*\u{1F37D}\uFE0F?\s*$/u.test(w.currentNode.nodeValue)) lista.push(w.currentNode);
+    }
+    lista.forEach(n => {
+      const s = document.createElement("span");
+      s.style.cssText = "display:inline-flex;opacity:1;filter:none";
+      s.innerHTML = svg;
+      n.replaceWith(s);
+    });
+    document.querySelectorAll('img[src*="%F0%9F%8D%BD"], img[src*="\u{1F37D}"]').forEach(i => {
+      i.src = "data:image/svg+xml," + encodeURIComponent(svg);
+      i.style.objectFit = "contain";
+    });
+  }, 250);
+})();
+/* LLV: abrir directo el producto desde "Lo mas pedido" */
+async function llvAbrirPlato(p, k) {
+  if (p.rCerrado) { alert({ titulo: p.rNom || "Local", mensaje: "Este local está cerrado actualmente" }); return; }
+  try {
+    const textos = Array.from(k.querySelectorAll("*")).filter(x => !x.children.length).map(x => x.textContent.trim());
+    const snap = await llvMenu(p.rId);
+    let d = null;
+    snap.forEach(doc => { const x = doc.data(); if (!d && textos.includes(String(x.nombre || "").trim())) d = x; });
+    if (!d) { alert("No se encontró el producto"); return; }
+    const img = ((d.imagenHD || d.imagenUrl) ? formatearImagen(d.imagenHD || d.imagenUrl) : llvIcono(d.nombre));
+    mostrarPlatoPro(p.rId, p.rNom, d.nombre, d.descripcion || "", d.precio, img, d.opciones || "", p.rLat, p.rLon);
+  } catch (e) { alert("No se pudo abrir: " + e.message); }
+}
+/* LLV-MENU: menu guardado 5 minutos */
+function llvMenu(rId) {
+  const m = window.llvMenus || (window.llvMenus = {});
+  if (!m[rId] || Date.now() - m[rId].t > 300000) {
+    m[rId] = { t: Date.now(), s: db.collection("restaurantes").doc(rId).collection("productos").get() };
+    m[rId].s.catch(function () { delete m[rId]; });
+  }
+  return m[rId].s;
+}
+/* LLV-RECIBO: historial y detalle ordenados */
+;(function () {
+  const el = (css, t) => { const e = document.createElement("div"); e.style.cssText = css; if (t) e.textContent = t; return e; };
+  const fila = (a, b, css) => { const f = el("display:flex;justify-content:space-between;align-items:flex-start;gap:12px;" + (css || "")); f.append(el("min-width:0", a), el("white-space:nowrap", b)); return f; };
+  const color = s => /cancel/i.test(s) ? "#ef4444" : /entreg/i.test(s) ? "#22c55e" : "#f59e0b";
+  const chip = s => el("display:inline-block;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid " + color(s) + ";color:" + color(s), s.charAt(0).toUpperCase() + s.slice(1).toLowerCase());
+  const linea = "border-top:1px solid rgba(128,128,128,.3);margin-top:12px;padding-top:12px;";
+  function recibo() {
+    const re = /Restaurante:\s*([\s\S]*?)\s*Fecha:\s*([\s\S]*?)\s*Estado:\s*([^\d]*?)\s*(\d+\s*[x×][\s\S]*?)\s*(Productos:[\s\S]*)/;
+    const vale = e => e.textContent.length < 900 && re.test(e.textContent);
+    document.querySelectorAll("body div, body p, body span").forEach(e => {
+      if (!e.isConnected || !vale(e) || Array.from(e.children).some(vale)) return;
+      const m = e.textContent.match(re);
+      const r = el("text-align:left;font-size:14px;line-height:1.45;white-space:normal");
+      r.append(el("font-size:16px;font-weight:800;text-align:center", m[1]),
+        el("opacity:.65;font-size:12px;text-align:center;margin:2px 0 8px", m[2].replace("Dec", "dic")));
+      const c = el("text-align:center"); c.append(chip(m[3].trim())); r.append(c);
+      const p = el(linea);
+      m[4].split(/\n|(?=\b\d+x )/).filter(x => x.trim()).forEach(x => p.append(el("font-weight:600", x.trim())));
+      r.append(p);
+      const t = el(linea);
+      for (const x of m[5].matchAll(/([A-Za-zÁÉÍÓÚáéíóúñ ]+):\s*L\.\s*([\d.,]+)/g)) {
+        const total = /total/i.test(x[1]) && !/sub/i.test(x[1]);
+        t.append(fila(x[1].trim(), "L. " + x[2], total ? "font-size:18px;font-weight:800;margin-top:8px" : "opacity:.8"));
+      }
+      r.append(t);
+      e.dataset.llvRec = "1";
+      e.replaceChildren(r);
+    });
+  }
+  function historial() {
+    const lista = document.getElementById("listContHistorial");
+    if (!lista) return;
+    const b = lista.previousElementSibling;
+    if (b && b.tagName === "BUTTON") {
+      b.style.width = "calc(100% - 32px)";
+      b.style.margin = "0 16px 14px";
+      if (b.textContent.includes("🔁")) b.textContent = "Repetir mi último pedido";
+    }
+    Array.from(lista.children).forEach(card => {
+      if (card.querySelector(":scope > .llv-h")) return;
+      const l = card.innerText.split("\n").map(x => x.trim()).filter(x => x && x !== "→" && x !== "➔");
+      const m = l[0] && l[0].match(/^(.*?)\s*•\s*(L\.\s*[\d.,]+)$/);
+      const i = l.findIndex(x => /^\W*(cancelado|entregado|pendiente|en |preparando|nuevo|aceptado)/i.test(x));
+      if (!m || i < 1) return;
+      const n = el("width:100%;min-width:0;text-align:left");
+      n.className = "llv-h";
+      n.append(fila(m[1], m[2], "font-size:15px;font-weight:800"),
+        el("font-size:13px;opacity:.7;margin:6px 0 10px;white-space:pre-line", l.slice(1, i).join("\n")));
+      const pie = el("display:flex;justify-content:space-between;align-items:center");
+      pie.append(chip(l[i].replace(/^[^A-Za-z]+/, "")), el("font-size:13px;font-weight:700;color:#6c8bff", "Ver detalle ›"));
+      n.append(pie);
+      Array.from(card.children).forEach(x => x.style.setProperty("display", "none", "important"));
+      card.append(n);
+    });
+  }
+  setInterval(() => { recibo(); historial(); }, 250);
+})();
+/* LLV-ROTAR: cambia los productos de "Lo mas pedido" sin recargar */
+;(function () {
+  const menus = {}, vistos = new Set();
+  let toque = 0, ocupado = false;
+  const azar = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]);
+  ["touchstart", "touchmove", "touchend"].forEach(ev => document.addEventListener(ev, e => {
+    if (e.target.closest && e.target.closest(".llv-mp-row")) toque = Date.now();
+  }, { capture: true, passive: true }));
+  async function productos() {
+    const s = await restaurantesRapido();
+    const locales = azar(s.docs.filter(d => {
+      const r = d.data(), e = (window.LLV_ESTADO || {})[d.id];
+      return (!r.ciudad || r.ciudad.toLowerCase() === miCiudad.toLowerCase()) && (r.estado || "").toUpperCase() !== "CERRADO" && !(e && e.cerrado);
+    })).slice(0, 6);
+    const lista = [];
+    for (const d of locales) {
+      const r = d.data();
+      menus[d.id] = menus[d.id] || await db.collection("restaurantes").doc(d.id).collection("productos").get();
+      menus[d.id].forEach(p => {
+        const x = p.data();
+        if (x.nombre && Number(x.precio) > 0 && x.complemento !== true && x.disponible !== false)
+          lista.push({ id: d.id + p.id, x: x, p: { rId: d.id, rNom: r.nombre, rLat: r.latitud || 0, rLon: r.longitud || 0, rLogo: formatearImagen(r.logoUrl), rCerrado: false } });
+      });
+    }
+    return azar(lista);
+  }
+  async function rotar() {
+    const fila = document.querySelector(".llv-mp-row");
+    if (ocupado || !fila || document.hidden || Date.now() - toque < 6000) return;
+    const r = fila.getBoundingClientRect();
+    if (!r.height || r.bottom < 0 || r.top > innerHeight) return;
+    ocupado = true;
+    try {
+      const todos = await productos();
+      let nuevos = todos.filter(n => !vistos.has(n.id));
+      if (nuevos.length < 3) { vistos.clear(); nuevos = todos; }
+      Array.from(fila.children).slice(0, nuevos.length).forEach((vieja, i) => {
+        const n = nuevos[i], k = vieja.cloneNode(true), x = n.x, foto = x.imagenHD || x.imagenUrl;
+        const img = document.createElement("img");
+        img.className = "img-fill";
+        img.src = foto ? formatearImagen(foto) : llvIcono(x.nombre);
+        k.querySelector(".llv-mp-img").replaceChildren(img);
+        k.querySelector("b").textContent = x.nombre;
+        k.querySelector("small").textContent = n.p.rNom;
+        k.querySelector(".llv-mp-pie strong").textContent = "L. " + Math.round(precioVisible(x.precio, n.p.rLat, n.p.rLon));
+        k.llvP = n.p;
+        k.onclick = () => llvAbrirPlato(n.p, k);
+        vieja.replaceWith(k);
+        k.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 700, easing: "ease" });
+        vistos.add(n.id);
+      });
+    } catch (e) { console.warn("rotar", e); }
+    ocupado = false;
+  }
+  setInterval(rotar, 10000);
+})();
+/* LLV-TAPA: cubre cada tarjeta nueva hasta que este lista */
+;(function () {
+  const st = document.createElement("style");
+  st.textContent = ".llv-mp-card.llv-tapa{position:relative;pointer-events:none}.llv-mp-card.llv-tapa::after{content:'';position:absolute;inset:0;z-index:20;border-radius:inherit;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.8) 50%,transparent 70%) 0 0/200% 100%,linear-gradient(#e8ecf5,#e8ecf5) 10px 10px/calc(100% - 20px) 150px no-repeat,linear-gradient(#e8ecf5,#e8ecf5) 10px 176px/70% 14px no-repeat,linear-gradient(#e8ecf5,#e8ecf5) 10px 200px/48% 11px no-repeat,linear-gradient(#e8ecf5,#e8ecf5) 10px calc(100% - 22px)/34% 18px no-repeat,#fff;animation:llvBrillo 1.2s linear infinite}@keyframes llvBrillo{from{background-position-x:150%}to{background-position-x:-50%}}";
+  document.head.appendChild(st);
+  function tapar() {
+    document.querySelectorAll(".llv-mp-card").forEach(k => {
+      if (k.llvDesde) return;
+      k.llvDesde = Date.now();
+      k.classList.add("llv-tapa");
+      const img = k.querySelector("img");
+      if (img) img.loading = "eager";
+    });
+  }
+  new MutationObserver(tapar).observe(document.body, { childList: true, subtree: true });
+  setInterval(() => {
+    document.querySelectorAll(".llv-mp-card.llv-tapa").forEach(k => {
+      const img = k.querySelector("img"), t = Date.now() - k.llvDesde;
+      if ((k.llvListo && (!img || img.complete) && t > 500) || t > 9000) k.classList.remove("llv-tapa");
+    });
+  }, 150);
+})();
+/* LLV-TARJETA: pedir de nuevo ordenado */
+;(function () {
+  const poner = (e, css) => css.split(";").forEach(r => {
+    const i = r.indexOf(":");
+    if (i > 0) e.style.setProperty(r.slice(0, i), r.slice(i + 1), "important");
+  });
+  const crear = (css, txt) => {
+    const e = document.createElement("div");
+    poner(e, css);
+    if (txt) e.textContent = txt;
+    return e;
+  };
+  const corto = "white-space:nowrap;overflow:hidden;text-overflow:ellipsis;";
+  setInterval(function () {
+    const c = document.querySelector(".llv-repetir");
+    if (!c || c.querySelector(".llv-t2")) return;
+    let d;
+    try { d = JSON.parse(localStorage.getItem("llvUlt")).d; } catch (e) { return; }
+    if (!d) return;
+    const local = String(d.restaurante_nombre || "").replace(/\s*\(.*\)/, "").toLowerCase();
+    const plato = String(d.nombre_plato || "").split("\n").join(", ")
+      .replace(/(\d+)x /g, "$1 × ").replace(/\(([^:()]+: )?/g, "· ").replace(/\)/g, "");
+    const fila = crear("display:flex;align-items:center;gap:12px;width:100%;min-width:0");
+    fila.className = "llv-t2";
+    const ico = crear("flex:none;width:42px;height:42px;border-radius:13px;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;font-size:22px", "↻");
+    const txt = crear("flex:1;min-width:0;text-align:left");
+    txt.append(
+      crear("font-size:11px;font-weight:600;opacity:.75", "Pedir de nuevo"),
+      crear("font-size:16px;font-weight:800;text-transform:capitalize;" + corto, local),
+      crear("font-size:13px;opacity:.85;" + corto, plato));
+    const btn = crear("flex:none;padding:9px 14px;border-radius:999px;background:#fff;font-size:13px;font-weight:800", "Repetir");
+    poner(btn, "color:#0028ff;-webkit-text-fill-color:#0028ff");
+    fila.append(ico, txt, btn);
+    c.replaceChildren(fila);
+    poner(c, "padding:14px;border-radius:18px;min-height:0;background:linear-gradient(135deg,#0028ff,#3d5afe)");
+  }, 200);
+})();
+/* LLV-VISTA2: boton flotante sobre la foto */
+;(function () {
+  let b;
+  function ver(src) {
+    const v = document.createElement("div");
+    v.style.cssText = "position:fixed;inset:0;" +
+      "z-index:2147483647;background:#000 center/contain no-repeat";
+    v.style.backgroundImage = 'url("' + src + '")';
+    v.id = "llvVista";
+    v.onclick = () => v.remove();
+    document.body.appendChild(v);
+  }
+  setInterval(function () {
+    const img = document.getElementById("modalHeroImg");
+    const m = document.getElementById("modalPlatoPro");
+    if (!b) {
+      b = document.createElement("div");
+      b.textContent = "⛶";
+      b.style.cssText = "position:fixed;width:42px;height:42px;" +
+        "border-radius:12px;background:rgba(20,20,30,.65);" +
+        "color:#fff;font-size:24px;line-height:42px;" +
+        "text-align:center;z-index:2147483000;display:none";
+      b.onclick = e => { e.stopPropagation(); ver(b.dataset.src); };
+      document.body.appendChild(b);
+    }
+    const src = img && img.src || "";
+    const r = img && img.getBoundingClientRect();
+    const ok = m && !m.classList.contains("hidden") && r &&
+      r.height > 60 && r.top > -20 &&
+      src && !src.startsWith("data:image/svg");
+    b.style.display = ok ? "block" : "none";
+    if (!ok) return;
+    b.dataset.src = src;
+    b.style.top = (r.top + 12) + "px";
+    b.style.left = (r.right - 54) + "px";
+  }, 200);
+})();
+/* LLV-MENU2: no guardar pedidos colgados */
+llvMenu = function (rId) {
+  const ok = window.llvBuenos || (window.llvBuenos = {});
+  const pend = window.llvPend || (window.llvPend = {});
+  const g = ok[rId];
+  if (g && Date.now() - g.t < 300000) return Promise.resolve(g.s);
+  if (!pend[rId]) {
+    const q = db.collection("restaurantes").doc(rId).collection("productos").get().then(s => {
+      if (s.empty) throw new Error("no cargó el menú, intenta otra vez");
+      ok[rId] = { s: s, t: Date.now() };
+      return s;
+    });
+    pend[rId] = q;
+    const soltar = () => { if (pend[rId] === q) delete pend[rId]; };
+    q.then(soltar, soltar);
+    setTimeout(soltar, 8000);
+  }
+  if (g) return Promise.resolve(g.s);
+  return Promise.race([pend[rId], new Promise((_, no) => setTimeout(() => no(new Error("la conexión está lenta, intenta otra vez")), 8000))]);
+};
+/* LLV-ZONA2: aviso al cambiar de ubicacion */
+;(function () {
+  const leer = () => {
+    try {
+      if (!miLat || !miLon) return null;
+      return { c: String(miCiudad), d: String(miDireccionDesc), a: +miLat, o: +miLon };
+    } catch (e) { return null; }
+  };
+  const cambio = (x, y) => x.c !== y.c || x.d !== y.d ||
+    Math.abs(x.a - y.a) > 0.002 || Math.abs(x.o - y.o) > 0.002;
+  function aviso() {
+    if (document.getElementById("llvZona") || sessionStorage.getItem("llvActualiza")) return;
+    const v = document.createElement("div");
+    v.id = "llvZona";
+    v.style.cssText = "position:fixed;inset:0;z-index:2147483646;background:#fff;color:#0028ff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font-weight:700;font-size:16px";
+    v.innerHTML = '<div style="width:42px;height:42px;border-radius:50%;border:4px solid #dbe1ff;border-top-color:#0028ff"></div><div>Actualizando tu zona…</div>';
+    document.body.appendChild(v);
+    v.firstChild.animate([{ transform: "rotate(0)" }, { transform: "rotate(360deg)" }], { duration: 700, iterations: Infinity });
+    setTimeout(() => v.remove(), 2200);
+  }
+  let antes = null;
+  try { antes = JSON.parse(sessionStorage.getItem("llvZonaUlt")); } catch (e) {}
+  setInterval(function () {
+    const u = leer();
+    if (!u) return;
+    if (antes && cambio(antes, u)) aviso();
+    if (!antes || cambio(antes, u)) {
+      antes = u;
+      try { sessionStorage.setItem("llvZonaUlt", JSON.stringify(u)); } catch (e) {}
+    }
+  }, 300);
+})();
+/* LLV-PALABRA2: nombre claro de la cantidad */
+llvPalabra = function (nombre) {
+  const n = " " + String(nombre || "").toLowerCase() + " ";
+  const lista = [
+    ["combos?", "combos"], ["packs?|paquetes?", "packs"],
+    ["cervezas?", "cervezas"], ["refrescos?|sodas?|coca|pepsi", "refrescos"],
+    ["jugos?", "jugos"], ["licuados?", "licuados"], ["caf[eé]s?", "cafés"],
+    ["bebidas?|agua|horchata|chai|smoothie|frapp?[eé]", "bebidas"],
+    ["tacos?", "tacos"], ["pupusas?", "pupusas"], ["baleadas?", "baleadas"],
+    ["burritos?", "burritos"], ["hamburguesas?", "hamburguesas"],
+    ["pizzas?", "pizzas"], ["bagels?", "bagels"], ["donas?", "donas"],
+    ["tortas?", "tortas"], ["s[aá]ndwich(es)?", "sándwiches"]
+  ];
+  const t = lista.find(x => new RegExp("[\\s(](" + x[0] + ")[\\s),.]").test(n));
+  return t ? t[1] : "unid.";
+};
+/* LLV-PILDORA: estetica del envio */
+;(function () {
+  const st = document.createElement("style");
+  st.textContent = "html body .llv-pil{display:flex!important;justify-content:center!important;background:none!important;border:0!important;padding:0!important;margin-top:8px!important}" +
+    "html body .llv-pil::before,html body .llv-pil::after{content:none!important}" +
+    "html body .llv-pil b{display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:999px;background:rgba(0,40,255,.08);white-space:nowrap}" +
+    "html body .llv-pil b em{font-style:normal;font-size:12px;font-weight:600;color:#64748b;-webkit-text-fill-color:#64748b}" +
+    "html body .llv-pil b strong{font-size:14px;font-weight:800;color:#2f55ff;-webkit-text-fill-color:#2f55ff}";
+  document.head.appendChild(st);
+  const moto = '<svg viewBox="0 0 28 18" width="22" height="15" style="flex:none"><g fill="#2f55ff"><path d="M0 2h6v2H0zM1 7h5v2H1zM2 12h3v2H2zM8 1h8v8H8z"/></g><g fill="none" stroke="#2f55ff" stroke-width="2.2"><circle cx="11" cy="14" r="2.5"/><circle cx="23" cy="14" r="2.5"/><path d="M13 12h7l1-10h-3M21 5l3 7"/></g></svg>';
+  const re = /^Env[ií]o\s*L\.?\s*(\d+(\.\d+)?)$/;
+  setInterval(function () {
+    document.querySelectorAll('[class*="rest-card"] *:not(.badge-fee)').forEach(function (e) {
+      if (!e.isConnected || e.closest(".llv-pil, .badge-fee")) return;
+      const m = e.textContent.trim().match(re);
+      if (!m) return;
+      e.classList.add("llv-pil");
+      e.innerHTML = "<b>" + moto + "<em>Envío</em><strong>L. " + m[1] + "</strong></b>";
+    });
+  }, 250);
+})();
+/* LLV-FINAL: envio en inicio y aviso de actualizar */
+;(function () {
+  addEventListener("click", e => {
+    const b = e.target.closest && e.target.closest("button,a,div,span");
+    const t = b ? b.textContent.trim() : "";
+    if (t.length < 30 && /^\W*actualizar/i.test(t)) {
+      try { sessionStorage.setItem("llvActualiza", "1"); sessionStorage.removeItem("llvZonaUlt"); } catch (x) {}
+    }
+  }, true);
+  setTimeout(() => { try { sessionStorage.removeItem("llvActualiza"); } catch (x) {} }, 12000);
+  const moto = '<svg viewBox="0 0 28 18" width="22" height="15" style="flex:none"><g fill="#2f55ff"><path d="M0 2h6v2H0zM1 7h5v2H1zM2 12h3v2H2zM8 1h8v8H8z"/></g><g fill="none" stroke="#2f55ff" stroke-width="2.2"><circle cx="11" cy="14" r="2.5"/><circle cx="23" cy="14" r="2.5"/><path d="M13 12h7l1-10h-3M21 5l3 7"/></g></svg>';
+  const st = document.createElement("style");
+  st.textContent = "html body .llv-fin{display:flex!important;justify-content:center!important;background:none!important;border:0!important;padding:0!important;margin-top:8px!important}html body .llv-fin::before,html body .llv-fin::after{content:none!important}";
+  document.head.appendChild(st);
+  const re = /\d+\s*-\s*\d+\s*min.*Env[ií]o\s*L\.?\s*(\d+)/i;
+  const vale = e => e.textContent.length < 45 && re.test(e.textContent);
+  setInterval(() => {
+    document.querySelectorAll("#contRestaurantes *").forEach(e => {
+      if (!e.isConnected || !vale(e) || Array.from(e.children).some(vale)) return;
+      const n = e.textContent.match(re)[1];
+      e.classList.add("llv-fin", "llv-pil");
+      e.innerHTML = '<span style="display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:999px;background:rgba(0,40,255,.08);white-space:nowrap">' + moto +
+        '<span style="font-size:12px;font-weight:600;color:#64748b">Envío</span><span style="font-size:14px;font-weight:800;color:#2f55ff">L. ' + n + '</span></span>';
+    });
+  }, 250);
 })();
