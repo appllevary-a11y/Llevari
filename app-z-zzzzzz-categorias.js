@@ -1,8 +1,8 @@
 /* LLV-CATEGORIAS: barra del menu por palabras clave */
 ;(function () {
-  const CAT = [["Paquetes", "combos?|paquetes?|packs?"], ["Bebidas", "bebidas?|refrescos?|jugos?|licuados?|caf[eé]|cappuccino|horchata|agua|sodas?|coca|pepsi"],
+  const CAT = [["Paquetes", "combos?|paquetes?|packs?"], ["Bebidas", "bebidas?|refrescos?|jugos?|licuados?|caf[eé]|cappuccino|americano|espresso|latte|macchiato|mocha|frapp?[eé]|smoothie|chai|horchata|agua|sodas?|coca|pepsi"],
     ["Burritos", "burritos?"], ["Tacos", "tacos?"], ["Pupusas", "pupusas?"], ["Baleadas", "baleadas?"],
-    ["Hamburguesas", "hamburguesas?"], ["Pizzas", "pizzas?"], ["Pollo", "pollo|alitas|nuggets|tenders"]]
+    ["Hamburguesas", "hamburguesas?"], ["Pizzas", "pizzas?"], ["Bagels", "bagels?"], ["Donas", "donas?"], ["Pollo", "pollo|alitas|nuggets|tenders"]]
     .map(c => [c[0], new RegExp("(^|[\\s(])(" + c[1] + ")([\\s),.]|$)", "i")]);
   let sel = "";
   const cat = card => {
@@ -14,6 +14,7 @@
     const l = document.getElementById("listMenuPlatos");
     if (!l) return;
     const cards = Array.from(l.querySelectorAll(":scope > .product-row-card"));
+document.querySelectorAll("#contRestaurantes *").forEach(e => e.childNodes.forEach(n => { if (n.nodeType === 3 && cards.length && /(^|[^0-9])0 productos/.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace("0 productos", cards.length + " productos"); }));
     const hay = Array.from(new Set(cards.map(cat))).sort((a, b) => (a === "Otros") - (b === "Otros") || a.localeCompare(b));
     let bar = document.getElementById("llvCats");
     if (!bar) {
