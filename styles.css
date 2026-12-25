@@ -3889,3 +3889,8 @@ html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not
 
 /* LLV-SIN-DESTELLO */
 html, body, *, *::before, *::after { -webkit-tap-highlight-color: transparent !important; }
+
+/* SIN-PARPADEO */
+*{-webkit-tap-highlight-color:transparent !important}
+body{-webkit-user-select:none;user-select:none;touch-action:manipulation}
+input,textarea{-webkit-user-select:text;user-select:text}

@@ -11669,8 +11669,22 @@ window.llvBanPrecio = function (it, e) {
       cards.forEach(function(x){x.style.minHeight=max+'px';});
     });
   }
-  function luego(){clearTimeout(t);t=setTimeout(igualar,60);}
+  function luego(){cancelAnimationFrame(t);t=requestAnimationFrame(igualar);}
   new MutationObserver(luego).observe(document.body,{childList:true,subtree:true});
   window.addEventListener('resize',luego);
   luego();
+})();
+
+/* SIN-PARPADEO */
+;(function(){
+  var enInicio=false;
+  window.addEventListener('click',function(e){
+    var es=false;
+    for(var n=e.target;n&&n!==document.body;n=n.parentElement){
+      if((n.textContent||'').trim()==='Inicio'){es=e.clientY>window.innerHeight-140;break;}
+    }
+    if(es&&enInicio){e.preventDefault();e.stopImmediatePropagation();return;}
+    enInicio=es;
+  },true);
+  window.addEventListener('popstate',function(){enInicio=false;});
 })();
