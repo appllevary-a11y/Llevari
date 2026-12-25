@@ -877,13 +877,6 @@ function recalcularModalPlato() {
 }
 
 // 12. CARRITO
-function agregarAlCarrito(rId, rNom, nombre, precioTotal, opciones, img, lat, lon) {
-  const item = `${rId}||${rNom}||${nombre}||${precioTotal.toFixed(2)}||${opciones}||${img || ''}||${lat}||${lon};;`;
-  const curr = localStorage.getItem("carrito") || "";
-  localStorage.setItem("carrito", curr + item);
-  actualizarBadgeCarrito();
-  alert("🛒 Agregado al carrito");
-}
 
 function actualizarBadgeCarrito() {
   const car = localStorage.getItem("carrito") || "";
@@ -892,42 +885,6 @@ function actualizarBadgeCarrito() {
   if (badgeLbl) badgeLbl.textContent = count > 0 ? `Carrito (${count})` : "Carrito";
 }
 
-function dibujarCarrito() {
-  const cont = document.getElementById("contCarrito");
-  if (!cont) return;
-  cont.innerHTML = "";
-  const car = localStorage.getItem("carrito") || "";
-  const items = car.split(";;").filter(x => x.trim());
-
-  if (!items.length) {
-    cont.innerHTML = `
-      <div class="empty-box">
-        <div class="empty-emoji">🛒</div>
-        <h3>Tu carrito está vacío</h3>
-        <p class="empty-text">Agrega platillos desde tus locales favoritos</p>
-      </div>
-    `;
-    return;
-  }
-
-  const grupos = {};
-  items.forEach((it, idx) => {
-    const p = it.split("||");
-    if (p.length < 5) return;
-    const rId = p[0], rNom = p[1], pNom = p[2], prc = parseFloat(p[3]), ops = p[4];
-    if (!grupos[rId]) grupos[rId] = { rNom, subtotal: 0, items: [] };
-    grupos[rId].subtotal += prc;
-    grupos[rId].items.push({ idx, pNom, prc, ops });
-  });
-
-  Object.keys(grupos).forEach(rId => {
-    const g = grupos[rId];
-    const cardG = document.createElement("div");
-    cardG.className = "card";
-    cardG.innerHTML = `<h4>${g.rNom}</h4><p class="sub-muted">Subtotal: L. ${g.subtotal.toFixed(2)}</p>`;
-    cont.appendChild(cardG);
-  });
-}
 
 // 13. ELECCIÓN DE SERVICIO
 function abrirPantallaTipoServicio() {
