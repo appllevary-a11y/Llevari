@@ -11688,3 +11688,19 @@ window.llvBanPrecio = function (it, e) {
   },true);
   window.addEventListener('popstate',function(){enInicio=false;});
 })();
+
+/* DETECTOR-FLASH */
+;(function(){
+  if(location.search.indexOf('ver')<0)return;
+  var log=[],hasta=0,caja=document.createElement('pre');
+  caja.style.cssText='position:fixed;left:4px;right:4px;bottom:90px;max-height:40%;overflow:auto;z-index:2147483647;background:#000d;color:#0f0;font-size:10px;padding:6px;white-space:pre-wrap;pointer-events:none';
+  document.body.appendChild(caja);
+  function nom(n){if(!n||!n.tagName)return '?';var c=typeof n.className==='string'?n.className.trim().split(/\s+/).join('.'):'';return n.tagName.toLowerCase()+(n.id?'#'+n.id:'')+(c?'.'+c:'');}
+  function pon(s){if(Date.now()>hasta||log.length>18||log.indexOf(s)>=0)return;log.push(s);caja.textContent=log.join('\n');}
+  window.addEventListener('pointerdown',function(e){log=[];hasta=Date.now()+900;pon('TOQUE '+nom(e.target));},true);
+  new MutationObserver(function(l){l.forEach(function(m){
+    if(m.target===caja||caja.contains(m.target))return;
+    pon(m.type==='childList'?'REDIBUJA '+nom(m.target)+' +'+m.addedNodes.length+' -'+m.removedNodes.length:'CAMBIA '+m.attributeName+' en '+nom(m.target));
+  });}).observe(document.documentElement,{childList:true,subtree:true,attributes:true});
+  ['animationstart','transitionstart'].forEach(function(t){document.addEventListener(t,function(e){pon('ANIMA '+(e.animationName||e.propertyName)+' en '+nom(e.target));},true);});
+})();
