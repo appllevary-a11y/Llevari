@@ -10788,7 +10788,7 @@ window.llvAvisoCarrito = function () { aviso(function () { guardarCarrito([]); a
     if (v) v.remove(); else preguntar();
   }, true);
   window.addEventListener("click", function (e) {
-    if (!e.target.closest || !e.target.closest(".back-btn") || !enCarrito()) return;
+    if (!e.target.closest || !e.target.closest(".back-btn, .llc-top button") || !enCarrito()) return;
     e.preventDefault(); e.stopImmediatePropagation(); preguntar();
   }, true);
 })();
