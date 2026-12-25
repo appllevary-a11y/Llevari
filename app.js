@@ -4084,7 +4084,7 @@ function llvShow(msg, o) {
   const id = ++LLV.seq;
   LLV.activos[id] = msg || "Un momento";
   const d = o.delay === undefined ? 140 : o.delay;
-  if (d <= 0) llvPintar(); else setTimeout(llvPintar, d);
+  /* LLV-SIN-CARGANDO */
   setTimeout(() => llvHide(id), o.max || 35000);
   return id;
 }
@@ -11787,21 +11787,4 @@ llvPalabra = function (nombre) {
         '<span style="font-size:12px;font-weight:600;color:#64748b">Envío</span><span style="font-size:14px;font-weight:800;color:#2f55ff">L. ' + n + '</span></span>';
     });
   }, 250);
-})();
-/* LLV-VERTODOS: cargando encima mientras se acomoda el diseño */
-;(function () {
-  const orig = window.verTodosLosRestaurantes;
-  if (typeof orig !== "function" || typeof llvShow !== "function") return;
-  window.verTodosLosRestaurantes = function () {
-    if (document.getElementById("gridTodosLocales")) return orig.apply(this, arguments);
-    const t = llvShow("Preparando tus antojos", { delay: 0, max: 3000 });
-    const ini = Date.now();
-    const r = orig.apply(this, arguments);
-    const reloj = setInterval(function () {
-      const listo = document.querySelector("#gridTodosLocales .llv-pil");
-      const paso = Date.now() - ini;
-      if ((listo && paso > 700) || paso > 3000) { clearInterval(reloj); llvHide(t); }
-    }, 100);
-    return r;
-  };
 })();

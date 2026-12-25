@@ -64,7 +64,7 @@ function llvShow(msg, o) {
   const id = ++LLV.seq;
   LLV.activos[id] = msg || "Un momento";
   const d = o.delay === undefined ? 140 : o.delay;
-  if (d <= 0) llvPintar(); else setTimeout(llvPintar, d);
+  /* LLV-SIN-CARGANDO */
   setTimeout(() => llvHide(id), o.max || 35000);
   return id;
 }
