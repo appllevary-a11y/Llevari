@@ -12072,13 +12072,17 @@ addEventListener("click", function (e) {
     const s = await db.collection("clientes").doc(miTelefono).collection("mis_pedidos").get();
     const lista = await Promise.all(s.docs.map(async doc => {
       const m = doc.data();
-      const r = await db.collection("restaurantes").doc(m.rId).collection("pedidos").doc(m.pId).get();
-      if (!r.exists) return null;
-      const d = r.data();
-      return { t: hora(m.timestamp || d.timestamp, d.fecha), n: limpio(d.restaurante_nombre), total: Number(d.total),
+      let d = m;
+      try {
+        if (m.rId) {
+          const r = await db.collection("restaurantes").doc(String(m.rId)).collection("pedidos").doc(String(m.pId || doc.id)).get();
+          if (r.exists) d = Object.assign({}, m, r.data());
+        }
+      } catch (e) { console.warn("pedido", doc.id, e); }
+      return { t: hora(m.timestamp || d.timestamp, m.fecha || d.fecha), n: limpio(d.restaurante_nombre), total: Number(d.total),
         p: limpio(String(d.nombre_plato || "").split("\n")[0].replace(/^\d+\s*[x×]\s*/, "").replace(/\s*\(.*/, "")) };
     }));
-    datos = lista.filter(Boolean).sort((a, b) => b.t - a.t);
+    datos = lista.filter(x => x.n).sort((a, b) => b.t - a.t);
   }
   setInterval(function () {
     const lista = document.getElementById("listContHistorial");
