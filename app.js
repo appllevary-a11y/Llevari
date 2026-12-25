@@ -4540,6 +4540,7 @@ if (window.MutationObserver) {
     }
 
     msgEl.textContent = msg;
+    if (window.llvRecibo) window.llvRecibo(msgEl);
     titleEl.textContent = title;
 
     // Si pasaron una imagen (como el logo del local cerrado), la mostramos en 3D
@@ -11358,29 +11359,24 @@ function llvMenu(rId) {
   const color = s => /cancel/i.test(s) ? "#ef4444" : /entreg/i.test(s) ? "#22c55e" : "#f59e0b";
   const chip = s => el("display:inline-block;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid " + color(s) + ";color:" + color(s), s.charAt(0).toUpperCase() + s.slice(1).toLowerCase());
   const linea = "border-top:1px solid rgba(128,128,128,.3);margin-top:12px;padding-top:12px;";
-  function recibo() {
-    const re = /Restaurante:\s*([\s\S]*?)\s*Fecha:\s*([\s\S]*?)\s*Estado:\s*([^\d]*?)\s*(\d+\s*[x×][\s\S]*?)\s*(Productos:[\s\S]*)/;
-    const vale = e => e.textContent.length < 900 && re.test(e.textContent);
-    document.querySelectorAll("body div, body p, body span").forEach(e => {
-      if (!e.isConnected || !vale(e) || Array.from(e.children).some(vale)) return;
-      const m = e.textContent.match(re);
-      const r = el("text-align:left;font-size:14px;line-height:1.45;white-space:normal");
-      r.append(el("font-size:16px;font-weight:800;text-align:center", m[1]),
-        el("opacity:.65;font-size:12px;text-align:center;margin:2px 0 8px", m[2].replace("Dec", "dic")));
-      const c = el("text-align:center"); c.append(chip(m[3].trim())); r.append(c);
-      const p = el(linea);
-      m[4].split(/\n|(?=\b\d+x )/).filter(x => x.trim()).forEach(x => p.append(el("font-weight:600", x.trim())));
-      r.append(p);
-      const t = el(linea);
-      for (const x of m[5].matchAll(/([A-Za-zÁÉÍÓÚáéíóúñ ]+):\s*L\.\s*([\d.,]+)/g)) {
-        const total = /total/i.test(x[1]) && !/sub/i.test(x[1]);
-        t.append(fila(x[1].trim(), "L. " + x[2], total ? "font-size:18px;font-weight:800;margin-top:8px" : "opacity:.8"));
-      }
-      r.append(t);
-      e.dataset.llvRec = "1";
-      e.replaceChildren(r);
-    });
-  }
+  window.llvRecibo = function (e) {
+    const m = e.textContent.match(/Restaurante:\s*([\s\S]*?)\s*Fecha:\s*([\s\S]*?)\s*Estado:\s*([^\d]*?)\s*(\d+\s*[x×][\s\S]*?)\s*(Productos:[\s\S]*)/);
+    if (!m) return;
+    const r = el("text-align:left;font-size:14px;line-height:1.45;white-space:normal");
+    r.append(el("font-size:16px;font-weight:800;text-align:center", m[1]),
+      el("opacity:.65;font-size:12px;text-align:center;margin:2px 0 8px", m[2].replace("Dec", "dic")));
+    const c = el("text-align:center"); c.append(chip(m[3].trim())); r.append(c);
+    const p = el(linea);
+    m[4].split(/\n|(?=\b\d+x )/).filter(x => x.trim()).forEach(x => p.append(el("font-weight:600", x.trim())));
+    r.append(p);
+    const t = el(linea);
+    for (const x of m[5].matchAll(/([A-Za-zÁÉÍÓÚáéíóúñ ]+):\s*L\.\s*([\d.,]+)/g)) {
+      const total = /total/i.test(x[1]) && !/sub/i.test(x[1]);
+      t.append(fila(x[1].trim(), "L. " + x[2], total ? "font-size:18px;font-weight:800;margin-top:8px" : "opacity:.8"));
+    }
+    r.append(t);
+    e.replaceChildren(r);
+  };
   function historial() {
     const lista = document.getElementById("listContHistorial");
     if (!lista) return;
@@ -11407,7 +11403,7 @@ function llvMenu(rId) {
       card.append(n);
     });
   }
-  setInterval(() => { recibo(); historial(); }, 250);
+  setInterval(historial, 250);
 })();
 /* LLV-ROTAR: cambia los productos de "Lo mas pedido" sin recargar */
 ;(function () {
