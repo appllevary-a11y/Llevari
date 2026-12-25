@@ -5055,7 +5055,7 @@ if (window.MutationObserver) {
 // ===== DETECCION IOS =====
 (function () {
   var ua = navigator.userAgent || "";
-  if (llvEsIOS()) {
+  if (llvEsIOS() || /[?&]ios\b/.test(location.search)) {
     document.documentElement.classList.add("is-ios");
   }
 })();
