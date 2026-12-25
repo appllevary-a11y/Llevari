@@ -11746,6 +11746,18 @@ llvPalabra = function (nombre) {
     fondo.appendChild(hoja);
     document.body.appendChild(fondo);
   }
+  function llvInfo(info, total) {
+  const m = info.textContent.match(/Env[ií]o\s*L\.?\s*(\d+(\.\d+)?)/);
+  if (!m) return;
+  const firma = total + "|" + m[1];
+  if (info.dataset.llv === firma && info.querySelector("svg")) return;
+  info.dataset.llv = firma;
+  const pill = "display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap;";
+  const moto = '<svg viewBox="0 0 28 18" width="22" height="15" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M1 3h5M2 8h4M8 2h7v7H8z"/><circle cx="11" cy="14" r="2.5"/><circle cx="23" cy="14" r="2.5"/><path d="M13 12h7l1-10h-3M21 5l3 7"/></svg>';
+  info.style.cssText = "display:flex;gap:8px;padding:8px 16px 4px;margin:0";
+  info.innerHTML = '<span style="' + pill + 'background:rgba(128,128,128,.13)">' + total + ' productos</span><i style="display:none">•</i>' +
+    '<span style="' + pill + 'background:rgba(61,90,254,.12);color:#4c6fff">' + moto + 'Envío L. ' + m[1] + '</span>';
+}
   function pintar() {
     const lista = document.getElementById("listMenuPlatos"), cont = document.getElementById("contRestaurantes");
     if (!lista || !cont) return;
@@ -11783,7 +11795,7 @@ llvPalabra = function (nombre) {
     }
     const info = Array.from(cont.querySelectorAll(".sub-muted")).find(e => !lista.contains(e) && /productos\s*•/.test(e.textContent));
     if (info && barra.nextElementSibling !== info) barra.after(info);
-    if (info) info.childNodes.forEach(t => { if (t.nodeType === 3) { const v = t.nodeValue.replace(/\d+ productos/, filas.length + " productos"); if (v !== t.nodeValue) t.nodeValue = v; } });
+    if (info) llvInfo(info, filas.length);
   }
   setInterval(pintar, 300);
 })();
