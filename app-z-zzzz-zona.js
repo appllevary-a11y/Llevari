@@ -9,7 +9,7 @@
   const cambio = (x, y) => x.c !== y.c || x.d !== y.d ||
     Math.abs(x.a - y.a) > 0.002 || Math.abs(x.o - y.o) > 0.002;
   function aviso() {
-    if (document.getElementById("llvZona")) return;
+    if (document.getElementById("llvZona") || sessionStorage.getItem("llvActualiza")) return;
     const v = document.createElement("div");
     v.id = "llvZona";
     v.style.cssText = "position:fixed;inset:0;z-index:2147483646;background:#fff;color:#0028ff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font-weight:700;font-size:16px";

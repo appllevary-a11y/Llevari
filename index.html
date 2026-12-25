@@ -44,6 +44,7 @@ window.lvVelo = function (color, suave) {
   var v = document.createElement("div");
   v.style.cssText = "position:fixed;inset:0;z-index:2147483646;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font:600 15px Roboto,system-ui,sans-serif;color:#7c8db5;transition:opacity .35s;background:" + color;
   v.innerHTML = '<svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke="#0028ff" stroke-width="4" stroke-linecap="round" stroke-dasharray="80 40"><animateTransform attributeName="transform" type="rotate" from="0 22 22" to="360 22 22" dur="0.9s" repeatCount="indefinite"/></circle></svg><span>Actualizando tu zona…</span>';
+  try { if (sessionStorage.getItem("llvActualiza")) v.innerHTML = v.innerHTML.replace(/Actualizando[^<]*/i, "Actualizando la página…"); } catch (e) {}
   document.body.appendChild(v);
   if (suave) { v.style.opacity = "0"; v.offsetHeight; v.style.opacity = "1"; }
   return v;
@@ -449,7 +450,7 @@ window.lvVelo = function (color, suave) {
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-messaging-compat.js"></script>
-  <script src="app.js?v=1798161458"></script>
+  <script src="app.js?v=1798161714"></script>
 
   <script src="chat.js?v=1794545029"></script>
 </body>
