@@ -671,7 +671,7 @@ async function cargarInicioPrincipal() {
       <div class="rest-card-body">
         <div style="flex:1">
           <h4 style="font-size:16px; font-weight:700">${esc(r.nombre)}</h4>
-          <span class="sub-muted">${cerrado ? 'No disponible' : '20-35 min · Envío L.' + envio}</span>
+          <span class="sub-muted">${cerrado ? 'No disponible' : 'Envío L. ' + envio}</span>
         </div>
       </div>
     `;

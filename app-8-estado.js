@@ -15,7 +15,7 @@
       if (card.classList.contains("rest-card-big")) {
         var sub = card.querySelector(".rest-card-body .sub-muted"), fee = card.querySelector(".badge-fee");
         if (sub) {
-          var t = c ? "No disponible" : (fee ? "⏱ 20-35 min • " + fee.textContent.trim() : null);
+          var t = c ? "No disponible" : (fee ? fee.textContent.trim().replace("L.", "L. ") : null);
           if (t && sub.textContent !== t) sub.textContent = t;
         }
       }

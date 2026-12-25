@@ -671,7 +671,7 @@ async function cargarInicioPrincipal() {
       <div class="rest-card-body">
         <div style="flex:1">
           <h4 style="font-size:16px; font-weight:700">${esc(r.nombre)}</h4>
-          <span class="sub-muted">${cerrado ? 'No disponible' : '20-35 min · Envío L.' + envio}</span>
+          <span class="sub-muted">${cerrado ? 'No disponible' : 'Envío L. ' + envio}</span>
         </div>
       </div>
     `;
@@ -6878,7 +6878,7 @@ function llvGuiaAndroid() {
         const sub = card.querySelector(".rest-card-body .sub-muted");
         const fee = card.querySelector(".badge-fee");
         if (sub && (r.cerrado || fee)) {
-          const t = r.cerrado ? "No disponible" : "⏱ 20-35 min • " + fee.textContent.trim();
+          const t = r.cerrado ? "No disponible" : fee.textContent.trim().replace("L.", "L. ");
           if (sub.textContent !== t) sub.textContent = t;
         }
       }
@@ -8290,7 +8290,7 @@ function llvConCarga(fn) {
       if (card.classList.contains("rest-card-big")) {
         var sub = card.querySelector(".rest-card-body .sub-muted"), fee = card.querySelector(".badge-fee");
         if (sub) {
-          var t = c ? "No disponible" : (fee ? "⏱ 20-35 min • " + fee.textContent.trim() : null);
+          var t = c ? "No disponible" : (fee ? fee.textContent.trim().replace("L.", "L. ") : null);
           if (t && sub.textContent !== t) sub.textContent = t;
         }
       }

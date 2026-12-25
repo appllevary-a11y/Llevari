@@ -1554,7 +1554,7 @@ function llvGuiaAndroid() {
         const sub = card.querySelector(".rest-card-body .sub-muted");
         const fee = card.querySelector(".badge-fee");
         if (sub && (r.cerrado || fee)) {
-          const t = r.cerrado ? "No disponible" : "⏱ 20-35 min • " + fee.textContent.trim();
+          const t = r.cerrado ? "No disponible" : fee.textContent.trim().replace("L.", "L. ");
           if (sub.textContent !== t) sub.textContent = t;
         }
       }
