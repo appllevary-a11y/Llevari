@@ -10769,6 +10769,26 @@ window.lvElegir = function (rId, p, q, linea, poner) {
     }
     return antes.apply(this, arguments);
   };
+  /* LLV-ATRAS-CARRITO */
+  let saltar = false;
+  function enCarrito() {
+    const c = document.getElementById("contCarrito");
+    return tabActualIndex === 1 && c && c.getClientRects().length > 0 && leerCarrito().length > 0;
+  }
+  function preguntar() {
+    aviso(function () { guardarCarrito([]); actualizarBadgeCarrito(); antes(0); });
+  }
+  window.addEventListener("popstate", function (e) {
+    if (saltar) { saltar = false; e.stopImmediatePropagation(); return; }
+    if (!enCarrito()) return;
+    e.stopImmediatePropagation(); saltar = true; history.forward();
+    const v = document.getElementById("lvSalir");
+    if (v) v.remove(); else preguntar();
+  }, true);
+  window.addEventListener("click", function (e) {
+    if (!e.target.closest || !e.target.closest(".back-btn") || !enCarrito()) return;
+    e.preventDefault(); e.stopImmediatePropagation(); preguntar();
+  }, true);
 })();
 ;(function () {
   const cont = document.getElementById("modalDishOptions");
