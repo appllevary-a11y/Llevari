@@ -9358,7 +9358,6 @@ window.llvBadge = function (e, v) {
     ok.type = "button";
     ok.onclick = function () { ok.textContent = "Actualizando…"; location.reload(); };
     c.appendChild(ok);
-    c.appendChild(no);
     fondo.appendChild(c);
     document.body.appendChild(fondo);
     requestAnimationFrame(function () {
