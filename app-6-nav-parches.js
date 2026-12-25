@@ -447,7 +447,7 @@
 // ===== DETECCION IOS =====
 (function () {
   var ua = navigator.userAgent || "";
-  if (llvEsIOS() || /[?&]ios\b/.test(location.search)) {
+  if (false) { // LLV-IOS-IGUAL
     document.documentElement.classList.add("is-ios");
   }
 })();
