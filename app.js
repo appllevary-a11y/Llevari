@@ -725,7 +725,7 @@ function verTodosLosRestaurantes() {
         </div>
         <div class="rest-card-body">
           <h4>${esc(r.nombre)}</h4>
-          <span class="sub-muted">🛵 L. ${envioPara(rLat, rLon)}</span>
+          <span class="sub-muted">Envío L. ${envioPara(rLat, rLon)}</span>
         </div>
       `;
       card.onclick = () => {
@@ -4516,7 +4516,7 @@ if (window.MutationObserver) {
             </div>
             <div class="rest-card-body">
               <h4>${esc(r.nombre || r.rNom)}</h4>
-              <span class="sub-muted">🛵 L. ${envioPara(rLat, rLon)}</span>
+              <span class="sub-muted">Envío L. ${envioPara(rLat, rLon)}</span>
             </div>
           `;
           card.onclick = () => {
