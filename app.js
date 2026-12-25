@@ -9713,7 +9713,7 @@ window.llvBadge = function (e, v) {
   var old=document.getElementById("llvAyudaCss"); if(old) old.remove();
   var css=document.createElement("style"); css.id="llvAyudaCss";
   css.textContent=
-    "#llvAyudaBtn{position:fixed;left:14px;bottom:96px;width:46px;height:46px;border-radius:50%;border:none;background:linear-gradient(135deg,#8B2BFF,#5A12D6);color:#fff;font-size:22px;font-weight:800;box-shadow:0 4px 14px rgba(91,33,182,.45);z-index:900;display:flex;align-items:center;justify-content:center;cursor:pointer}"+
+    "#llvAyudaBtn{position:fixed;left:4px;bottom:96px;width:36px;height:36px;border-radius:50%;border:none;background:linear-gradient(135deg,#8B2BFF,#5A12D6);color:#fff;font-size:22px;font-weight:800;box-shadow:0 4px 14px rgba(91,33,182,.45);z-index:900;display:flex;align-items:center;justify-content:center;cursor:pointer}"+
     "#llvAyuda{position:fixed;inset:0;background:rgba(10,12,30,.55);z-index:10000;display:flex;align-items:flex-end;justify-content:center}"+
     "#llvAyuda .ay-card{width:100%;max-width:520px;max-height:85vh;overflow:auto;background:#fff;color:#1f2433;border-radius:22px 22px 0 0;padding:14px 14px 20px;box-shadow:0 -8px 30px rgba(0,0,0,.25);display:flex;flex-direction:column}"+
     "#llvAyuda .ay-card{position:relative}"+
