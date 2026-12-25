@@ -6238,7 +6238,7 @@ function llvGuiaAndroid() {
     escribir(tt, it.titulo || "", 220, gen);
     if (typeof it.precioVis === "number" && it.precioVis > 0) {
       const pr = el("div", "cb-price", "L. 0"); s.appendChild(pr);
-      animar(850, 380, e => { pr.textContent = "L. " + Math.round(it.precioVis * e); }, gen, pr);
+      animar(850, 380, e => { pr.textContent = window.llvBanPrecio(it, e); }, gen, pr);
     }
     if (it.kind !== "saludo") chispas(s, hero ? 56 : 76, hero ? 52 : 98);
     return s;
@@ -11625,3 +11625,22 @@ function llvQuieto() {
   }
   setInterval(revisar, 800);
 })();
+
+/* LLV-MINIMO-BANNER */
+window.llvBanPrecio = function (it, e) {
+  var normal = "L. " + Math.round(it.precioVis * e);
+  try {
+    var p = it.prod || todosLosProductosCache.find(function (x) { return x.rId === it.rId && x.pNom === it.titulo; });
+    if (!p) return normal;
+    var unit = Number(p.pPrec), km = kmHaciaSync(p.rLat, p.rLon);
+    var kmMin = typeof cfgKmMinimo === "undefined" ? 5 : cfgKmMinimo;
+    if (!(unit > 0) || unit >= 80 || !(Math.ceil(km) >= kmMin)) return normal;
+    var otros = leerCarrito().filter(function (i) { return i.rId === p.rId; })
+      .reduce(function (s, i) { return s + i.precio - (parseFloat(i.raw.split("||")[9]) || 0); }, 0);
+    var n = 1;
+    while (n < 5 && calcularTarifa(km, Math.round(otros + unit * n), 0).aumento > 0.8 * (otros + unit * n)) n++;
+    if (n < 2) return normal;
+    var pal = /caf[eé]|americano|capp?uc+ino|es?presso|latte|mocc?a/i.test(p.pNom) ? "cafés" : llvPalabra(p.pNom);
+    return n + " " + pal + " · L. " + Math.round(precioVisible(unit * n, p.rLat, p.rLon) * e);
+  } catch (x) { console.warn("minimo banner", x); return normal; }
+};
