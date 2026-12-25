@@ -11644,3 +11644,30 @@ window.llvBanPrecio = function (it, e) {
     return n + " " + pal + " · L. " + Math.round(precioVisible(unit * n, p.rLat, p.rLon) * e);
   } catch (x) { console.warn("minimo banner", x); return normal; }
 };
+
+/* TARJETAS-IGUALES */
+;(function(){
+  var t;
+  function igualar(){
+    var grids=new Set();
+    document.querySelectorAll('body *').forEach(function(b){
+      if(b.children.length>1||!/^(ABIERTO|CERRADO)$/.test((b.textContent||'').replace(/[^A-Z]/gi,'').toUpperCase()))return;
+      for(var c=b;c.parentElement&&c.parentElement!==document.body;c=c.parentElement){
+        var n=[].filter.call(c.parentElement.children,function(x){return /Env[ií]o/.test(x.textContent)}).length;
+        if(n>1){grids.add(c.parentElement);break;}
+      }
+    });
+    grids.forEach(function(g){
+      g.style.display='grid';
+      g.style.gridTemplateColumns='repeat(2,minmax(0,1fr))';
+      var cards=[].filter.call(g.children,function(x){return /Env[ií]o/.test(x.textContent)&&x.offsetHeight});
+      cards.forEach(function(x){x.style.minWidth='0';x.style.width='auto';x.style.boxSizing='border-box';x.style.minHeight='';});
+      var max=Math.max.apply(null,cards.map(function(x){return x.offsetHeight}).concat(0));
+      if(max)cards.forEach(function(x){x.style.minHeight=max+'px';});
+    });
+  }
+  function luego(){clearTimeout(t);t=setTimeout(igualar,60);}
+  new MutationObserver(luego).observe(document.body,{childList:true,subtree:true});
+  window.addEventListener('resize',luego);
+  luego();
+})();
