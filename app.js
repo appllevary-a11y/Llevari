@@ -10802,7 +10802,7 @@ window.llvAvisoCarrito = function () { aviso(function () { guardarCarrito([]); a
     "html body .llv-env2{display:flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;background:none!important;border:0!important;padding:0!important;margin-top:8px!important;font-size:13px!important;font-weight:600!important}";
   document.head.appendChild(st);
   const moto = '<svg viewBox="0 0 28 18" width="24" height="16" style="flex:none"><g fill="#0028ff"><path d="M0 2h6v2H0zM1 7h5v2H1zM2 12h3v2H2zM8 1h8v8H8z"/></g><g fill="none" stroke="#0028ff" stroke-width="2.2"><circle cx="11" cy="14" r="2.5"/><circle cx="23" cy="14" r="2.5"/><path d="M13 12h7l1-10h-3M21 5l3 7"/></g></svg>';
-  setInterval(function () {
+  function env2() {
     document.querySelectorAll(".llv-grid-rest .rest-card-big").forEach(function (c) {
       const s = c.querySelector(".rest-card-body .sub-muted");
       const f = c.querySelector(".badge-fee");
@@ -10812,7 +10812,9 @@ window.llvAvisoCarrito = function () { aviso(function () { guardarCarrito([]); a
       s.classList.add("llv-env2");
       s.innerHTML = moto + "<span>Envío L. " + m[1] + "</span>";
     });
-  }, 250);
+  }
+  new MutationObserver(env2).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+  env2();
 })();
 /* LLV-ESQUELETO: carga de "Lo mas pedido" */
 ;(function () {
@@ -11645,35 +11647,6 @@ window.llvBanPrecio = function (it, e) {
   } catch (x) { console.warn("minimo banner", x); return normal; }
 };
 
-/* TARJETAS-IGUALES-2 */
-;(function(){
-  var t;
-  function igualar(){
-    var grids=new Set();
-    document.querySelectorAll('body *').forEach(function(b){
-      if(b.children.length>1||(b.textContent||'').replace(/[^A-Z]/gi,'').toUpperCase()!=='ABIERTO')return;
-      for(var c=b;c.parentElement&&c.parentElement!==document.body;c=c.parentElement){
-        var s=getComputedStyle(c.parentElement);
-        if(s.display==='grid'&&s.gridTemplateColumns.split(' ').length===2){grids.add(c.parentElement);break;}
-      }
-    });
-    grids.forEach(function(g){
-      var cards=[].filter.call(g.children,function(x){
-        var s=getComputedStyle(x);
-        return /Env[ií]o/.test(x.textContent)&&x.offsetHeight&&!(/flex/.test(s.display)&&s.flexDirection==='row');
-      });
-      if(!cards.length)return;
-      g.style.gridTemplateColumns='repeat(2,minmax(0,1fr))';
-      cards.forEach(function(x){x.style.minWidth='0';x.style.boxSizing='border-box';x.style.minHeight='';});
-      var max=Math.max.apply(null,cards.map(function(x){return x.offsetHeight}));
-      cards.forEach(function(x){x.style.minHeight=max+'px';});
-    });
-  }
-  function luego(){cancelAnimationFrame(t);t=requestAnimationFrame(igualar);}
-  new MutationObserver(luego).observe(document.body,{childList:true,subtree:true});
-  window.addEventListener('resize',luego);
-  luego();
-})();
 
 /* SIN-PARPADEO */
 ;(function(){
@@ -11689,18 +11662,3 @@ window.llvBanPrecio = function (it, e) {
   window.addEventListener('popstate',function(){enInicio=false;});
 })();
 
-/* DETECTOR-FLASH */
-;(function(){
-  if(location.search.indexOf('ver')<0)return;
-  var log=[],hasta=0,caja=document.createElement('pre');
-  caja.style.cssText='position:fixed;left:4px;right:4px;bottom:90px;max-height:40%;overflow:auto;z-index:2147483647;background:#000d;color:#0f0;font-size:10px;padding:6px;white-space:pre-wrap;pointer-events:none';
-  document.body.appendChild(caja);
-  function nom(n){if(!n||!n.tagName)return '?';var c=typeof n.className==='string'?n.className.trim().split(/\s+/).join('.'):'';return n.tagName.toLowerCase()+(n.id?'#'+n.id:'')+(c?'.'+c:'');}
-  function pon(s){if(Date.now()>hasta||log.length>18||log.indexOf(s)>=0)return;log.push(s);caja.textContent=log.join('\n');}
-  window.addEventListener('pointerdown',function(e){log=[];hasta=Date.now()+900;pon('TOQUE '+nom(e.target));},true);
-  new MutationObserver(function(l){l.forEach(function(m){
-    if(m.target===caja||caja.contains(m.target))return;
-    pon(m.type==='childList'?'REDIBUJA '+nom(m.target)+' +'+m.addedNodes.length+' -'+m.removedNodes.length:'CAMBIA '+m.attributeName+' en '+nom(m.target));
-  });}).observe(document.documentElement,{childList:true,subtree:true,attributes:true});
-  ['animationstart','transitionstart'].forEach(function(t){document.addEventListener(t,function(e){pon('ANIMA '+(e.animationName||e.propertyName)+' en '+nom(e.target));},true);});
-})();
