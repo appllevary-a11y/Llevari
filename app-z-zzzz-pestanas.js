@@ -7,7 +7,7 @@
   st.textContent = ".llv-tab::before{content:'';width:18px;height:18px;background:currentColor;flex:none}" +
     ".llv-tab0::before{-webkit-mask:" + reloj + ";mask:" + reloj + "}.llv-tab1::before{-webkit-mask:" + recibo + ";mask:" + recibo + "}" +
     ".llv-tab::after{content:'';position:absolute;left:22%;right:22%;bottom:-1px;height:3px;border-radius:3px;background:#3d5afe;transform:scaleX(0);transition:transform .25s}" +
-    ".llv-tab.llv-on::after{transform:scaleX(1)}";
+    "";
   document.head.appendChild(st);
   const poner = (e, lista) => Object.entries(lista).forEach(([p, v]) => e.style.setProperty(p, v, "important"));
   const hoja = t => Array.from(document.querySelectorAll("body button, body div, body span, body a")).find(e => !e.children.length && e.textContent.trim() === t && e.getClientRects().length);
@@ -21,14 +21,14 @@
     const lista = document.getElementById("listContHistorial");
     const hist = !!lista && lista.getClientRects().length > 0;
     const oscuro = matchMedia("(prefers-color-scheme: dark)").matches;
-    poner(barra, { display: "flex", background: "transparent", "border-radius": "0", border: "0", "border-bottom": "1px solid rgba(128,128,128,.28)", "box-shadow": "none", padding: "0" });
+    poner(barra, { display: "flex", background: "rgba(128,128,128,.14)", "border-radius": "18px", border: "0", "box-shadow": "none", padding: "5px" });
     Array.from(barra.children).forEach(c => { if (!tabs.includes(c)) poner(c, { display: "none" }); });
     tabs.forEach(function (t, i) {
       const activo = (i === 1) === hist;
-      const color = activo ? (oscuro ? "#9db0ff" : "#0028ff") : (oscuro ? "#8b93a7" : "#64748b");
+      const color = activo ? "#fff" : (oscuro ? "#8b93a7" : "#64748b");
       t.classList.add("llv-tab", "llv-tab" + i);
       t.classList.toggle("llv-on", activo);
-      poner(t, { flex: "1", position: "relative", display: "flex", "align-items": "center", "justify-content": "center", gap: "8px", height: "50px", background: "transparent", border: "0", "border-radius": "0", "box-shadow": "none", "font-weight": activo ? "800" : "600", color: color, "-webkit-text-fill-color": color });
+      poner(t, { flex: "1", position: "relative", display: "flex", "align-items": "center", "justify-content": "center", gap: "8px", height: "48px", background: activo ? "#0028ff" : "transparent", border: "0", "border-radius": "14px", "box-shadow": "none", "font-weight": activo ? "800" : "600", color: color, "-webkit-text-fill-color": color });
       t.querySelectorAll("*").forEach(x => poner(x, { color: color, "-webkit-text-fill-color": color, background: "transparent" }));
     });
   }, 200);
