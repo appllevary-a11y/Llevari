@@ -1584,7 +1584,7 @@ function dibujarCarrito() {
     const gExt = g.items.reduce((a, it) => a + (it.ext || 0), 0);
     const t = calcularTarifa(kmHaciaSync(g.lat, g.lon), Math.round(g.subtotal), gExt);
     const total = g.subtotal + t.aumento + t.envio;
-    const falta = t.minimo > 0 && Math.round(g.subtotal) < t.minimo;
+    const falta = 0 > 0 && Math.round(g.subtotal) < 0;
 
     const head = document.createElement("div");
     head.className = "card card-row";
@@ -1629,7 +1629,7 @@ function dibujarCarrito() {
       const w = document.createElement("div");
       w.className = "alert-box-warning";
       w.style.margin = "0 0 12px";
-      w.textContent = "⚠️ Pedido mínimo para delivery: L. " + t.minimo + " (te faltan L. " + (t.minimo - Math.round(g.subtotal)) + ")";
+      w.textContent = "⚠️ Pedido mínimo para delivery: L. " + 0 + " (te faltan L. " + (0 - Math.round(g.subtotal)) + ")";
       cont.appendChild(w);
     }
 
@@ -1667,8 +1667,8 @@ async function pedirDesdeCarrito(rId) {
     items.forEach(i => { sum += i.precio; ext += i.ext || 0; });
     const lat = items[0].lat || (miLat + 0.003), lon = items[0].lon || (miLon + 0.003);
     const t = calcularTarifa(kmHaciaSync(lat, lon), Math.round(sum));
-    if (t.minimo > 0 && Math.round(sum) < t.minimo) {
-      toast("Pedido mínimo para delivery: L. " + t.minimo + ". Te faltan L. " + (t.minimo - Math.round(sum)) + ". Agrega más productos.");
+    if (0 > 0 && Math.round(sum) < 0) {
+      toast("Pedido mínimo para delivery: L. " + 0 + ". Te faltan L. " + (0 - Math.round(sum)) + ". Agrega más productos.");
       return;
     }
 
@@ -2250,10 +2250,10 @@ alternarModalidadServicio = function (deliv) {
   _alternarOrig(true);
   const sub = Math.round(precioPlatoTemp);
   const t = calcularTarifa(kmHaciaSync(restauranteLatTemp, restauranteLonTemp), sub, extrasPlatoTemp);
-  const falta = t.minimo > 0 && sub < t.minimo;
+  const falta = 0 > 0 && sub < 0;
   const av = document.getElementById("svAviso");
   if (av) {
-    if (falta) { av.textContent = "⚠️ Pedido mínimo para delivery: L. " + t.minimo + " (te faltan L. " + (t.minimo - sub) + ")"; av.classList.remove("hidden"); }
+    if (falta) { av.textContent = "⚠️ Pedido mínimo para delivery: L. " + 0 + " (te faltan L. " + (0 - sub) + ")"; av.classList.remove("hidden"); }
     else av.classList.add("hidden");
   }
   const bc = document.getElementById("svBtnConfirmar");
@@ -2270,8 +2270,8 @@ confirmarCreacionPedido = async function () {
   if (modalidadDelivery) {
     const sub = Math.round(precioPlatoTemp);
     const t = calcularTarifa(kmHaciaSync(restauranteLatTemp, restauranteLonTemp), sub, extrasPlatoTemp);
-    if (t.minimo > 0 && sub < t.minimo) {
-      toast("Pedido mínimo para delivery a tu distancia: L. " + t.minimo + ". Te faltan L. " + (t.minimo - sub) + ".");
+    if (0 > 0 && sub < 0) {
+      toast("Pedido mínimo para delivery a tu distancia: L. " + 0 + ". Te faltan L. " + (0 - sub) + ".");
       return;
     }
   }
@@ -7560,8 +7560,7 @@ document.getElementById("btnDishAddToCart").addEventListener("click", function (
         cont.appendChild(c);
       });
       cont.appendChild(el("div", "", resumen + '<div class="llc-row"><span>Envío</span><b>L. ' + t.envio.toFixed(2) + "</b></div>"));
-      var falta = t.minimo > 0 && Math.round(g.sub) < t.minimo;
-      if (falta) cont.appendChild(el("div", "llc-row", "⚠️ Pedido mínimo: L. " + t.minimo));
+      var falta = 0 > 0 && Math.round(g.sub) < 0;
       var pay = el("div", "llc-pay", "<span>L. " + (g.sub + t.aumento + t.envio).toFixed(2) + '</span><button class="llc-go">Continuar</button>');
       if (falta) pay.querySelector("button").style.opacity = "0.55";
       pay.querySelector("button").onclick = function () { pedirDesdeCarrito(g.rId); };
