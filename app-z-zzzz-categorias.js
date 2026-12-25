@@ -19,10 +19,11 @@
     return mejor;
   }
   const st = document.createElement("style");
-  st.textContent = "html body #listMenuPlatos>.llv-oc,html body .llv-vieja{display:none!important}.llv-mibar{display:flex;gap:10px;overflow-x:auto;padding:6px 16px;scrollbar-width:none}.llv-mibar::-webkit-scrollbar{display:none}";
+  st.textContent = "html body #listMenuPlatos>.llv-oc,html body .llv-vieja{display:none!important}.llv-mibar{position:sticky;top:0;z-index:20;background:#fff;display:flex;gap:10px;overflow-x:auto;padding:6px 16px;scrollbar-width:none}.llv-mibar::-webkit-scrollbar{display:none}";
+  st.textContent += "@media (prefers-color-scheme:dark){.llv-mibar{background:#101014!important}}";
   document.head.appendChild(st);
   const caja = (css, t) => { const e = document.createElement("div"); e.style.cssText = css; if (t !== undefined) e.textContent = t; return e; };
-  function elegir(v) { elegido = v; const f = document.getElementById("llvVista"); if (f) f.remove(); pintar(); }
+  function elegir(v) { llvQuieto(); elegido = v; const f = document.getElementById("llvVista"); if (f) f.remove(); pintar(); }
   function abrir(grupos, total) {
     const osc = matchMedia("(prefers-color-scheme: dark)").matches, azul = osc ? "#9db0ff" : "#0028c8";
     const fondo = caja("position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.55);display:flex;align-items:flex-end");
@@ -60,13 +61,8 @@
       h.className = "llv-cab";
       lista.appendChild(h);
     });
-    let chip = Array.from(cont.querySelectorAll("button,div,span,a")).find(e => !lista.contains(e) && !e.closest(".llv-mibar") && /^[^A-Za-z]*Menú[^A-Za-z]*$/.test(e.textContent));
-    if (!chip) return;
-    while (/^[^A-Za-z]*Menú[^A-Za-z]*$/.test(chip.parentElement.textContent)) chip = chip.parentElement;
-    const vieja = chip.parentElement;
-    vieja.classList.add("llv-vieja");
     let barra = cont.querySelector(".llv-mibar");
-    if (!barra) { barra = caja(""); barra.className = "llv-mibar"; vieja.after(barra); }
+    if (!barra) { barra = caja(""); barra.className = "llv-mibar"; lista.before(barra); }
     const firma = JSON.stringify([grupos, elegido]);
     if (barra.dataset.f !== firma) {
       barra.dataset.f = firma;
@@ -82,6 +78,21 @@
     }
     const info = Array.from(cont.querySelectorAll(".sub-muted")).find(e => !lista.contains(e) && /productos\s*•/.test(e.textContent));
     if (info && barra.nextElementSibling !== info) barra.after(info);
+    if (info) info.childNodes.forEach(t => { if (t.nodeType === 3) { const v = t.nodeValue.replace(/\d+ productos/, filas.length + " productos"); if (v !== t.nodeValue) t.nodeValue = v; } });
   }
   setInterval(pintar, 300);
 })();
+/* LLV-QUIETO: nunca bajar al elegir */
+function llvQuieto() {
+  const lista = document.getElementById("listMenuPlatos");
+  if (!lista) return;
+  lista.style.minHeight = "100vh";
+  setTimeout(function () {
+    const b = document.querySelector(".llv-mibar");
+    const d = b ? b.getBoundingClientRect().bottom - lista.getBoundingClientRect().top : 0;
+    if (d <= 0) return;
+    let z = lista.parentElement;
+    while (z && !(z.scrollTop > 0)) z = z.parentElement;
+    (z || document.scrollingElement).scrollTop -= d;
+  }, 30);
+}
