@@ -11574,3 +11574,31 @@ function llvQuieto() {
   }, 30);
 }
 
+
+/* LLV-BOTON-AGREGAR */
+(function () {
+  var s = document.createElement("style");
+  s.textContent = ".lv-pie{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:8px}" +
+    ".lv-pie .product-price{margin:0!important}" +
+    "html body .lv-agregar{position:static!important;display:inline-flex!important;align-items:center;gap:6px;width:auto!important;height:36px!important;margin:0!important;padding:0 14px!important;border:0!important;border-radius:12px!important;background:#0028ff!important;color:#fff!important;font-size:13px!important;font-weight:700!important;letter-spacing:.2px;box-shadow:0 4px 12px rgba(0,40,255,.25)!important;animation:none!important}" +
+    ".lv-agregar svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}";
+  document.head.appendChild(s);
+
+  var icono = '<svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>';
+  function mover() {
+    document.querySelectorAll(".product-thumb-box .btn-plus-abs").forEach(function (b) {
+      var fila = b.closest(".product-thumb-box").parentElement;
+      var precio = fila && fila.querySelector(".product-price");
+      if (!precio) return;
+      var pie = document.createElement("div");
+      pie.className = "lv-pie";
+      precio.parentElement.insertBefore(pie, precio);
+      pie.appendChild(precio);
+      pie.appendChild(b);
+      b.className = "lv-agregar";
+      b.innerHTML = icono + "<span>Agregar</span>";
+    });
+  }
+  mover();
+  new MutationObserver(mover).observe(document.body, { childList: true, subtree: true });
+})();
