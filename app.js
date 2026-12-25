@@ -798,11 +798,11 @@ async function abrirMenuRestaurante(rId, rNom, rLat, rLon, logoUrl) {
           <h4>${esc(p.nombre)}</h4>
           <p>${esc(p.descripcion || '')}</p>
         </div>
-        <div class="product-price">L. ${finalPrice.toFixed(2)}</div>
+        <div class="lv-pie"><div class="product-price">L. ${finalPrice.toFixed(2)}</div><button type="button" class="lv-agregar"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg><span>Agregar</span></button></div>
       </div>
       <div class="product-thumb-box">
         ${imgSrc ? `<img src="${imgSrc}" class="img-fill" loading="lazy" decoding="async" />` : '<svg class="ph-svg" viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#9AA3B2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6a2 2 0 0 0 2 2h3zM21 15v7"/></svg>'}
-        <button class="btn-plus-abs">+</button>
+        
       </div>
     `;
     row.onclick = () => mostrarPlatoPro(rId, rNom, p.nombre, p.descripcion || "", p.precio, imgSrc, p.opciones || "", rLat, rLon);
@@ -1231,11 +1231,11 @@ function filtrarResultados(q) {
           <h4>${p.pNom}</h4>
           <p class="sub-muted">De: ${p.rNom} • Envío L. ${envioPara(p.rLat, p.rLon)}</p>
         </div>
-        <div class="product-price">L. ${finalPrice.toFixed(2)}</div>
+        <div class="lv-pie"><div class="product-price">L. ${finalPrice.toFixed(2)}</div><button type="button" class="lv-agregar"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg><span>Agregar</span></button></div>
       </div>
       <div class="product-thumb-box">
         ${p.pImg ? `<img src="${p.pImg}" class="img-fill" loading="lazy" decoding="async" />` : '<svg class="ph-svg" viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#9AA3B2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6a2 2 0 0 0 2 2h3zM21 15v7"/></svg>'}
-        <button type="button" class="btn-plus-abs">+</button>
+        
       </div>
     `;
     row.onclick = () => mostrarPlatoPro(p.rId, p.rNom, p.pNom, p.pDesc, p.pPrec, p.pImg, p.pOps, p.rLat, p.rLon);
@@ -1453,7 +1453,7 @@ function mostrarPlatosPorPrecio(pO) {
   items.forEach(p => {
     const row = document.createElement("div");
     row.className = "product-row-card";
-    row.innerHTML = '<div class="product-info-left"><div><h4>' + p.pNom + '</h4><p class="sub-muted">De: ' + p.rNom + ' • Envío L. ' + envioPara(p.rLat, p.rLon) + '</p></div><div class="product-price">L. ' + precioVisible(p.pPrec, p.rLat, p.rLon).toFixed(2) + '</div></div><div class="product-thumb-box">' + (p.pImg ? '<img src="' + p.pImg + '" class="img-fill" />' : '🍽️') + '<button type="button" class="btn-plus-abs">+</button></div>';
+    row.innerHTML = '<div class="product-info-left"><div><h4>' + p.pNom + '</h4><p class="sub-muted">De: ' + p.rNom + ' • Envío L. ' + envioPara(p.rLat, p.rLon) + '</p></div><div class="lv-pie"><div class="product-price">L. ' + precioVisible(p.pPrec, p.rLat, p.rLon).toFixed(2) + '</div><button type="button" class="lv-agregar"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg><span>Agregar</span></button></div></div><div class="product-thumb-box">' + (p.pImg ? '<img src="' + p.pImg + '" class="img-fill" />' : '🍽️') + '</div>';
     row.onclick = () => mostrarPlatoPro(p.rId, p.rNom, p.pNom, p.pDesc, p.pPrec, p.pImg, p.pOps, p.rLat, p.rLon);
     list.appendChild(row);
   });
@@ -3231,7 +3231,7 @@ function _vFilaPlato(p, conLocal, palabras) {
   const sub = conLocal
     ? '<p class="sub-muted">De: ' + _vResaltar(p.rNom, palabras) + " • Envío L. " + envioPara(p.rLat, p.rLon) + "</p>"
     : "<p>" + _vResaltar(p.pDesc, palabras) + "</p>";
-  row.innerHTML = '<div class="product-info-left"><div><h4>' + _vResaltar(p.pNom, palabras) + "</h4>" + sub + '</div><div class="product-price">L. ' + precio.toFixed(2) + '</div></div><div class="product-thumb-box">' + (p.pImg ? '<img src="' + p.pImg + '" class="img-fill" />' : "🍽️") + '<button type="button" class="btn-plus-abs">+</button></div>';
+  row.innerHTML = '<div class="product-info-left"><div><h4>' + _vResaltar(p.pNom, palabras) + "</h4>" + sub + '</div><div class="lv-pie"><div class="product-price">L. ' + precio.toFixed(2) + '</div><button type="button" class="lv-agregar"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg><span>Agregar</span></button></div></div><div class="product-thumb-box">' + (p.pImg ? '<img src="' + p.pImg + '" class="img-fill" />' : "🍽️") + '</div>';
   row.onclick = () => mostrarPlatoPro(p.rId, p.rNom, p.pNom, p.pDesc, p.pPrec, p.pImg, p.pOps, p.rLat, p.rLon);
   return row;
 }
@@ -4209,11 +4209,11 @@ if (window.MutationObserver) {
               <h4>${esc(p.pNom)}</h4>
               <p>${esc(p.pDesc || '')}</p>
             </div>
-            <div class="product-price">L. ${finalPrice.toFixed(2)}</div>
+            <div class="lv-pie"><div class="product-price">L. ${finalPrice.toFixed(2)}</div><button type="button" class="lv-agregar"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg><span>Agregar</span></button></div>
           </div>
           <div class="product-thumb-box">
             ${imgSrc ? '<img class="img-fill" decoding="async"/>' : '🍽️'}
-            <button class="btn-plus-abs">+</button>
+            
           </div>
         `;
         { const _im = row.querySelector("img"); if (_im && imgSrc) _im.setAttribute("data-src", imgSrc); }
@@ -11575,30 +11575,13 @@ function llvQuieto() {
 }
 
 
-/* LLV-BOTON-AGREGAR */
+
+/* LLV-ESTILO-AGREGAR */
 (function () {
   var s = document.createElement("style");
   s.textContent = ".lv-pie{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:8px}" +
     ".lv-pie .product-price{margin:0!important}" +
-    "html body .lv-agregar{position:static!important;display:inline-flex!important;align-items:center;gap:6px;width:auto!important;height:36px!important;margin:0!important;padding:0 14px!important;border:0!important;border-radius:12px!important;background:#0028ff!important;color:#fff!important;font-size:13px!important;font-weight:700!important;letter-spacing:.2px;box-shadow:0 4px 12px rgba(0,40,255,.25)!important;animation:none!important}" +
+    "html body .lv-agregar{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border:0;border-radius:12px;background:#0028ff!important;color:#fff!important;font-size:13px;font-weight:700;box-shadow:0 4px 12px rgba(0,40,255,.25)}" +
     ".lv-agregar svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}";
   document.head.appendChild(s);
-
-  var icono = '<svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>';
-  function mover() {
-    document.querySelectorAll(".product-thumb-box .btn-plus-abs").forEach(function (b) {
-      var fila = b.closest(".product-thumb-box").parentElement;
-      var precio = fila && fila.querySelector(".product-price");
-      if (!precio) return;
-      var pie = document.createElement("div");
-      pie.className = "lv-pie";
-      precio.parentElement.insertBefore(pie, precio);
-      pie.appendChild(precio);
-      pie.appendChild(b);
-      b.className = "lv-agregar";
-      b.innerHTML = icono + "<span>Agregar</span>";
-    });
-  }
-  mover();
-  new MutationObserver(mover).observe(document.body, { childList: true, subtree: true });
 })();
