@@ -11585,3 +11585,43 @@ function llvQuieto() {
     ".lv-agregar svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}";
   document.head.appendChild(s);
 })();
+
+/* LLV-MINIMO-LISTA: minimos en las listas de productos */
+;(function () {
+  function datos(card) {
+    var f = card.onclick;
+    if (!f || String(f).indexOf("mostrarPlatoPro(") < 0) return null;
+    var real = mostrarPlatoPro, a = null;
+    mostrarPlatoPro = function () { a = arguments; };
+    try { f.call(card); } finally { mostrarPlatoPro = real; }
+    return a ? { rId: a[0], nom: a[2], unit: Number(a[4]), lat: a[7], lon: a[8] } : null;
+  }
+  function minimo(d) {
+    var km = kmHaciaSync(d.lat, d.lon);
+    var kmMin = typeof cfgKmMinimo === "undefined" ? 5 : cfgKmMinimo;
+    if (!(d.unit > 0) || d.unit >= 80 || !(Math.ceil(km) >= kmMin)) return 1;
+    var otros = leerCarrito().filter(function (i) { return i.rId === d.rId; })
+      .reduce(function (s, i) { return s + i.precio - (parseFloat(i.raw.split("||")[9]) || 0); }, 0);
+    var n = 1;
+    while (n < 5 && calcularTarifa(km, Math.round(otros + d.unit * n), 0).aumento > 0.8 * (otros + d.unit * n)) n++;
+    return n;
+  }
+  function palabra(nom) {
+    if (/caf[eé]|americano|capp?uc+ino|es?presso|latte|mocc?a/i.test(nom)) return "cafés";
+    return llvPalabra(nom);
+  }
+  function revisar() {
+    document.querySelectorAll(".product-row-card").forEach(function (card) {
+      try {
+        var el = card.querySelector(".product-price");
+        if (!el) return;
+        var d = card.llvD || (card.llvD = datos(card));
+        if (!d) return;
+        var n = minimo(d);
+        var t = (n > 1 ? n + " " + palabra(d.nom) + " · " : "") + "L. " + precioVisible(d.unit * n, d.lat, d.lon).toFixed(2);
+        if (el.textContent !== t) el.textContent = t;
+      } catch (e) { console.warn("minimo lista", e); }
+    });
+  }
+  setInterval(revisar, 800);
+})();
