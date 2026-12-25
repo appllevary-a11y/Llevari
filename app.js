@@ -11647,3 +11647,23 @@ window.llvBanPrecio = function (it, e) {
   window.addEventListener('popstate',function(){enInicio=false;});
 })();
 
+
+/* CARRITO-SIN-BOTONES */
+;(function(){
+  function ocultar(x){x.style.setProperty('display','none','important');}
+  function limpiar(){
+    document.querySelectorAll('button,a,div').forEach(function(x){
+      var t=(x.textContent||'').trim();
+      if(/^(🗑️?\s*)?Vaciar carrito$/.test(t)){ocultar(x);return;}
+      if(x.tagName!=='BUTTON'||!/^(↻\s*)?Reemplazar$/.test(t))return;
+      ocultar(x);
+      for(var c=x.parentElement;c&&c!==document.body;c=c.parentElement){
+        var botes=[].filter.call(c.querySelectorAll('button'),function(b){return /^(🗑️?)?$/.test(b.textContent.trim())&&b.querySelector('svg,img,i')||b.textContent.trim().indexOf('🗑')===0;});
+        if(botes.length){botes.forEach(ocultar);break;}
+        if(/Descripción/.test(c.textContent)&&/L\.\s*\d/.test(c.textContent))break;
+      }
+    });
+  }
+  new MutationObserver(limpiar).observe(document.body,{childList:true,subtree:true,characterData:true});
+  limpiar();
+})();
