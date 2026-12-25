@@ -11803,7 +11803,7 @@ llvPalabra = function (nombre) {
 function llvQuieto() {
   const lista = document.getElementById("listMenuPlatos");
   if (!lista) return;
-  lista.style.minHeight = "100vh";
+  lista.style.minHeight = "";
   setTimeout(function () {
     const b = document.querySelector(".llv-mibar");
     const d = b ? b.getBoundingClientRect().bottom - lista.getBoundingClientRect().top : 0;
