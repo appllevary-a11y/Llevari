@@ -1,5 +1,6 @@
 ;(function () {
   const antes = cambiarTab;
+window.llvAvisoCarrito = function () { aviso(function () { guardarCarrito([]); actualizarBadgeCarrito(); antes(0); }); };
   let atrasT = 0; window.addEventListener("popstate", function () { atrasT = Date.now(); }, true);
   function aviso(salir) {
     if (document.getElementById("lvSalir")) return;

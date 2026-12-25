@@ -64,6 +64,7 @@
   }
 
   function volverATabInicio() {
+if (window.llvAvisoCarrito && document.querySelector("#tabCarrito.active") && leerCarrito().length) { window.llvAvisoCarrito(); return; }
     mostrarTabInicioSinRecargar();
     const c = $("contRestaurantes");
     if (c && !c.children.length) cargarInicioPrincipal();

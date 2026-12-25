@@ -4629,6 +4629,7 @@ if (window.MutationObserver) {
   }
 
   function volverATabInicio() {
+if (window.llvAvisoCarrito && document.querySelector("#tabCarrito.active") && leerCarrito().length) { window.llvAvisoCarrito(); return; }
     mostrarTabInicioSinRecargar();
     const c = $("contRestaurantes");
     if (c && !c.children.length) cargarInicioPrincipal();
@@ -10737,6 +10738,7 @@ window.lvElegir = function (rId, p, q, linea, poner) {
 })();
 ;(function () {
   const antes = cambiarTab;
+window.llvAvisoCarrito = function () { aviso(function () { guardarCarrito([]); actualizarBadgeCarrito(); antes(0); }); };
   let atrasT = 0; window.addEventListener("popstate", function () { atrasT = Date.now(); }, true);
   function aviso(salir) {
     if (document.getElementById("lvSalir")) return;
