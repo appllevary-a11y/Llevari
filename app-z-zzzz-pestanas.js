@@ -19,7 +19,7 @@
     if (!barra || barra === document.body) return;
     const tabs = [a, b].map(x => { while (x.parentElement !== barra) x = x.parentElement; return x; });
     const lista = document.getElementById("listContHistorial");
-    const hist = !!lista && lista.getClientRects().length > 0;
+    const tx = lista ? lista.textContent : ""; const hist = /en curso/i.test(tx) ? false : /Cancelado|Entregado/.test(tx) ? true : window.llvTab === 1;
     const oscuro = matchMedia("(prefers-color-scheme: dark)").matches;
     poner(barra, { display: "flex", background: "rgba(128,128,128,.14)", "border-radius": "18px", border: "0", "box-shadow": "none", padding: "5px" });
     Array.from(barra.children).forEach(c => { if (!tabs.includes(c)) poner(c, { display: "none" }); });
@@ -33,3 +33,8 @@
     });
   }, 200);
 })();
+/* LLV-TAB: recordar la pestana tocada */
+addEventListener("click", function (e) {
+  const t = e.target.closest && e.target.closest(".llv-tab");
+  if (t) window.llvTab = t.classList.contains("llv-tab1") ? 1 : 0;
+}, true);
