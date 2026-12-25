@@ -9,7 +9,7 @@
     const re = /Restaurante:\s*([\s\S]*?)\s*Fecha:\s*([\s\S]*?)\s*Estado:\s*([^\d]*?)\s*(\d+\s*[x×][\s\S]*?)\s*(Productos:[\s\S]*)/;
     const vale = e => e.textContent.length < 900 && re.test(e.textContent);
     document.querySelectorAll("body div, body p, body span").forEach(e => {
-      if (e.dataset.llvRec || !e.isConnected || !vale(e) || Array.from(e.children).some(vale)) return;
+      if (!e.isConnected || !vale(e) || Array.from(e.children).some(vale)) return;
       const m = e.textContent.match(re);
       const r = el("text-align:left;font-size:14px;line-height:1.45;white-space:normal");
       r.append(el("font-size:16px;font-weight:800;text-align:center", m[1]),
