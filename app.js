@@ -9221,7 +9221,6 @@ function llvAzar(p) { var m = window.llvMezcla || (window.llvMezcla = {}), k = p
     no.onclick = window.llvCerrarCalif;
     c.appendChild(t);
     c.appendChild(ok);
-    c.appendChild(no);
     fondo.appendChild(c);
     document.body.appendChild(fondo);
   }
@@ -9478,10 +9477,7 @@ window.llvBadge = function (e, v) {
     return x;
   }
 
-  window.llvCerrarVersion = function () {
-    var v = document.getElementById("llvVersion");
-    if (v) v.remove();
-  };
+  window.llvCerrarVersion = function () {};
 
   function aviso(nueva) {
     if (document.getElementById("llvVersion")) return;
@@ -9490,15 +9486,13 @@ window.llvBadge = function (e, v) {
     var fondo = el("div", "position:fixed;top:0;left:0;right:0;bottom:0;z-index:100001;background:rgba(15,23,42,.68);display:flex;align-items:center;justify-content:center;padding:22px;opacity:0;transition:opacity .2s ease");
     fondo.id = "llvVersion";
     var c = el("div", "width:100%;max-width:340px;box-sizing:border-box;padding:28px 22px 20px;border-radius:28px;text-align:center;font-family:system-ui,sans-serif;transform:scale(.92);transition:transform .25s cubic-bezier(.2,1.2,.4,1);box-shadow:0 22px 56px rgba(0,0,0,.4);background:" + (osc ? "#1F1A30;color:#F5F3FF" : "#fff;color:#14102E"));
-    c.appendChild(el("div", "width:76px;height:76px;margin:0 auto 16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:38px;background:linear-gradient(135deg,#0028FF,#001FC4);box-shadow:0 10px 24px rgba(91,33,182,.45)", "🚀"));
+    c.appendChild(el("div", "width:76px;height:76px;margin:0 auto 16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:38px;background:linear-gradient(135deg,#0028FF,#001FC4);box-shadow:0 10px 24px rgba(91,33,182,.45)", ""));
+    c.lastChild.innerHTML = '<svg viewBox="0 0 64 48" width="52" height="39" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 14h9M4 22h7M2 30h6"/><rect x="14" y="10" width="17" height="16" rx="3" fill="#fff"/><circle cx="21" cy="37" r="6"/><circle cx="52" cy="37" r="6"/><path d="M27 37h19c0-7 3-10 7-11M14 31h22l5 6M53 26l-7-17h-7"/></svg>';
     c.appendChild(el("div", "font-size:22px;font-weight:800;margin-bottom:8px", "¡Nueva versión disponible!"));
     c.appendChild(el("div", "font-size:15px;line-height:1.45;opacity:.75;margin-bottom:22px", "Actualiza ahora para tener las últimas mejoras de Llevari."));
     var ok = el("button", "display:block;width:100%;border:0;border-radius:16px;padding:15px;font-size:16px;font-weight:800;color:#fff;outline:none;-webkit-tap-highlight-color:transparent;background:linear-gradient(135deg,#0028FF,#001FC4);box-shadow:0 8px 20px rgba(91,33,182,.4)", "Actualizar ahora");
     ok.type = "button";
     ok.onclick = function () { ok.textContent = "Actualizando…"; location.reload(); };
-    var no = el("button", "display:block;width:100%;margin-top:6px;border:0;background:none;padding:12px;font-size:14px;font-weight:700;opacity:.6;color:inherit", "Ahora no");
-    no.type = "button";
-    no.onclick = window.llvCerrarVersion;
     c.appendChild(ok);
     c.appendChild(no);
     fondo.appendChild(c);
@@ -11140,58 +11134,6 @@ function llvPalabra(nombre) {
   if (/\b(bebidas?|refrescos?|jugos?|sodas?|coca|pepsi|agua|caf[eé]|licuados?|horchata|chai|smoothie|frapp?[eé])(\s|$)/.test(n)) return "bebidas";
   return "unid.";
 }
-/* LLV-MOTO: icono propio en el aviso de actualizar */
-;(function () {
-  const svg = '<svg viewBox="0 0 64 48" width="62" height="47" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">' +
-    '<g class="llv-vel"><path d="M2 14h9M4 22h7M2 30h6"/></g>' +
-    '<rect x="14" y="10" width="17" height="16" rx="3" fill="#fff"/><path d="M19 16h7" stroke="#0028ff"/>' +
-    '<circle cx="21" cy="37" r="6"/><circle cx="52" cy="37" r="6"/>' +
-    '<path d="M27 37h19c0-7 3-10 7-11M14 31h22l5 6M53 26l-7-17h-7"/></svg>';
-  setInterval(function () {
-    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-    const lista = [];
-    while (w.nextNode()) if (w.currentNode.nodeValue.includes("\u{1F680}")) lista.push(w.currentNode);
-    lista.forEach(function (n) {
-      let p = n.parentElement, es = false;
-      for (let i = 0; i < 4 && p && p !== document.body; i++, p = p.parentElement) {
-        if (/actualiza|versi[oó]n/i.test(p.textContent)) { es = true; break; }
-      }
-      if (!es) return;
-      const s = document.createElement("span");
-      s.style.cssText = "display:inline-flex;align-items:center;justify-content:center";
-      s.innerHTML = svg;
-      n.replaceWith(s);
-      s.querySelector(".llv-vel").animate(
-        [{ transform: "translateX(3px)", opacity: .35 }, { transform: "translateX(-1px)", opacity: 1 }],
-        { duration: 650, iterations: Infinity, direction: "alternate" });
-    });
-  }, 200);
-})();
-/* LLV-OBLIGA2: el aviso de actualizar no se puede quitar */
-;(function () {
-  let capa = null;
-  addEventListener("click", function (e) {
-    if (!capa || !capa.contains(e.target)) return;
-    const b = e.target.closest("button, a");
-    if (b && /actualiza/i.test(b.textContent)) return;
-    e.stopImmediatePropagation();
-    e.preventDefault();
-  }, true);
-  setInterval(function () {
-    if (capa) {
-      if (!capa.isConnected) document.body.appendChild(capa);
-      return;
-    }
-    document.querySelectorAll("button, a, div, span").forEach(function (x) {
-      if (x.children.length || x.textContent.trim() !== "Ahora no") return;
-      let p = x.parentElement;
-      while (p && p !== document.body && getComputedStyle(p).position !== "fixed") p = p.parentElement;
-      if (!p || p === document.body || !/actualizar/i.test(p.textContent)) return;
-      x.style.setProperty("display", "none", "important");
-      capa = p;
-    });
-  }, 200);
-})();
 /* LLV-SUBMENU: entregados y cancelados separados */
 ;(function () {
   let ver = "e";
