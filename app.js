@@ -8513,18 +8513,7 @@ function llvAzar(p) { var m = window.llvMezcla || (window.llvMezcla = {}), k = p
       if (!(Number(p.subtotal) >= total)) return alert("Los precios cambiaron. Arma el pedido desde el menú.");
       total = Number(p.subtotal);
     }
-    carritoRestPendiente = null;
-    restIdSeleccionadoTemp = p.rId;
-    rNombreTemp = p.restaurante_nombre;
-    imgPlatoTemp = img;
-    platoTemp = lineas.join("\n");
-    descPlatoTemp = descs.join("\n");
-    precioPlatoTemp = total;
-    extrasPlatoTemp = extras;
-    restauranteLatTemp = p.restaurante_lat;
-    restauranteLonTemp = p.restaurante_lon;
-    abrirPantallaTipoServicio();
-    document.getElementById("svItemNombre").style.whiteSpace = "pre-line";
+    llvRepetirAlCarrito(p, lineas, prods, total);
   }
 
   b.onclick = function () {
@@ -11682,4 +11671,23 @@ function llvAjustaOps(ops, q) {
     d += quita; poner(i, +m[1] - quita);
   }
   return a.filter(Boolean).join(" + ");
+}
+
+/* REPETIR-AL-CARRITO */
+function llvRepetirAlCarrito(p, lineas, prods, total) {
+  var items = lineas.map(function (l) {
+    var m = l.match(/^(\d+)x (.+)$/), nom = m[2].trim().toLowerCase();
+    var k = Object.keys(prods).filter(function (n) { return nom === n || nom.indexOf(n + " (") === 0; }).sort(function (a, b) { return b.length - a.length; })[0];
+    var x = prods[k];
+    return { l: l, v: Number(x.precio) * Number(m[1]), img: formatearImagen(x.imagenUrl), desc: String(x.descripcion || "") };
+  });
+  var suma = items.reduce(function (s, i) { return s + i.v; }, 0);
+  items.forEach(function (it, i) {
+    descCarritoTemp = it.desc;
+    extraCarritoTemp = i ? it.v : 0;
+    agregarAlCarrito(p.rId, p.restaurante_nombre, it.l, i ? it.v : it.v + (total - suma), "", it.img, p.restaurante_lat, p.restaurante_lon);
+  });
+  descCarritoTemp = ""; extraCarritoTemp = 0;
+  var lbl = document.getElementById("lblNavCarrito");
+  if (lbl) lbl.closest(".nav-item").click();
 }
