@@ -11725,3 +11725,19 @@ function llvLista(com, caja, item) {
   ['pointerup','pointercancel','touchend','touchcancel'].forEach(function(n){document.addEventListener(n,soltar,true);});
   document.addEventListener('contextmenu',function(e){if(e.target.closest&&e.target.closest('#llvSug2 small'))e.preventDefault();},true);
 })();
+
+/* VER-FOTO */
+;(function(){
+  function poner(){
+    document.querySelectorAll('#llvSug2 .k img.ph').forEach(function(img){
+      if(img.dataset.vf)return;
+      img.dataset.vf='1';
+      var b=document.createElement('button');
+      b.type='button';b.className='llv-vf';b.textContent='⛶ Ver foto';
+      b.onclick=function(e){e.preventDefault();e.stopPropagation();if(window.llvAbrirVista)window.llvAbrirVista(img.currentSrc||img.src);};
+      img.insertAdjacentElement('afterend',b);
+    });
+  }
+  new MutationObserver(poner).observe(document.body,{childList:true,subtree:true});
+  poner();
+})();
