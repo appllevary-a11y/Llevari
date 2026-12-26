@@ -3901,3 +3901,14 @@ html body #gridTodosLocales .rest-card-grid{min-width:0;min-height:176px;box-siz
 
 /* SIN-BOTE */
 html body .llc-del{display:none !important}
+
+/* ACOMPANAR-PRO */
+html body #llvSug2 .llv-exg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:10px;flex:none}
+html body #llvSug2 .llv-ex{display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:12px;border-radius:18px;background:rgba(128,128,160,.12);border:1px solid rgba(128,128,160,.22)}
+html body #llvSug2 .llv-ex > :not(.i):not(.ctl):not(img){display:none !important}
+html body #llvSug2 .llv-ex img{width:100%;height:80px;object-fit:cover;border-radius:12px}
+html body #llvSug2 .llv-ex .n{font-weight:800;font-size:14px;line-height:1.25;margin-bottom:4px}
+html body #llvSug2 .llv-ex small,html body #llvSug2 .llv-ex s{display:none}
+html body #llvSug2 .llv-ex .i b{font-size:13px;font-weight:700;opacity:.8}
+html body #llvSug2 .llv-ex .ctl{display:flex;align-items:center;justify-content:flex-end;gap:10px}
+html body #llvSug2 .llv-ex .ctl button{width:36px;height:36px;border:0;border-radius:12px;background:#0028ff !important;color:#fff !important;font-size:20px;font-weight:700;padding:0}

@@ -7706,11 +7706,7 @@ function sumaAntojos(items) { return items.reduce(function (a, it) { if (esAntoj
         f.forEach(function (p) { item(p, "k", c); });
       });
     }
-    if (com.length) {
-      caja("lb", "Para acompañar tu pedido");
-      var l = caja("l");
-      com.forEach(function (p) { item(p, "f", l); });
-    }
+      llvAcompanar(com, caja, item, nombres);
     pie();
     fondo.querySelector(".x").onclick = function () { fondo.remove(); };
     no.onclick = function () { fondo.remove(); seguir(rId); };
@@ -11690,4 +11686,27 @@ function llvRepetirAlCarrito(p, lineas, prods, total) {
   descCarritoTemp = ""; extraCarritoTemp = 0;
   var lbl = document.getElementById("lblNavCarrito");
   if (lbl) lbl.closest(".nav-item").click();
+}
+
+/* ACOMPANAR-PRO */
+function llvAcompanar(com, caja, item, nombres) {
+  if (!com.length) return;
+  var re = /bebida|refresco|\bagua\b|jugo|gaseosa|\bsoda\b|\bcaf[eé]|horchata|jamaica|limonada|\bcoca\b|pepsi|cerveza|licuado/i;
+  var beb = com.filter(function (p) { return re.test(p.n); });
+  var ext = com.filter(function (p) { return !re.test(p.n); });
+  var plato = String((nombres && nombres[0]) || "").replace(/^\d+x\s*/, "").replace(/\s*\(.*/, "").replace(/[<>&]/g, "");
+  if (beb.length) {
+    caja("lb", "🥤 Para tomar");
+    var c = caja("c");
+    beb.forEach(function (p) { item(p, "k", c); });
+  }
+  if (ext.length) {
+    caja("lb", "✨ Hazlo más rico" + (plato ? "<span>" + plato + "</span>" : ""));
+    var g = caja("llv-exg");
+    ext.forEach(function (p) {
+      item(p, "llv-ex", g);
+      var n = g.lastChild.querySelector(".n");
+      if (n) n.textContent = p.n.replace(/^extra\s+/i, "");
+    });
+  }
 }
