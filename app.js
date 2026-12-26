@@ -11726,18 +11726,22 @@ function llvLista(com, caja, item) {
   document.addEventListener('contextmenu',function(e){if(e.target.closest&&e.target.closest('#llvSug2 small'))e.preventDefault();},true);
 })();
 
+
 /* VER-FOTO */
 ;(function(){
-  function poner(){
-    document.querySelectorAll('#llvSug2 .k img.ph').forEach(function(img){
-      if(img.dataset.vf)return;
-      img.dataset.vf='1';
+  setInterval(function(){
+    document.querySelectorAll('#llvSug2 .k, #llvSug2 .llv-t').forEach(function(card){
+      var img=card.querySelector('img');
+      if(!img||card.querySelector('.llv-vf'))return;
       var b=document.createElement('button');
       b.type='button';b.className='llv-vf';b.textContent='⛶ Ver foto';
-      b.onclick=function(e){e.preventDefault();e.stopPropagation();if(window.llvAbrirVista)window.llvAbrirVista(img.currentSrc||img.src);};
+      b.style.cssText='display:block;flex:none;width:100%;margin:6px 0 0;padding:5px 0;border:1px solid #6C8BFF;border-radius:999px;background:transparent;color:#6C8BFF;font-size:11px;font-weight:700';
+      b.onclick=function(e){
+        e.preventDefault();e.stopPropagation();
+        if(window.llvAbrirVista)window.llvAbrirVista(img.currentSrc||img.src);
+        var v=document.getElementById('llvVista');if(v)v.style.zIndex='2147483646';
+      };
       img.insertAdjacentElement('afterend',b);
     });
-  }
-  new MutationObserver(poner).observe(document.body,{childList:true,subtree:true});
-  poner();
+  },500);
 })();
