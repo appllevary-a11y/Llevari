@@ -11689,14 +11689,19 @@ function llvRepetirAlCarrito(p, lineas, prods, total) {
 }
 
 
-/* LISTA-ORDEN */
+
+/* FILA-ACOMP */
 function llvLista(com, caja, item) {
-  var re = /bebida|refresco|\bagua\b|jugo|gaseosa|\bsoda\b|\bcaf[eé]|horchata|jamaica|limonada|\bcoca\b|pepsi|cerveza|licuado/i;
-  [["Bebidas", true], ["Extras", false]].forEach(function (s) {
-    var a = com.filter(function (p) { return re.test(p.n) === s[1]; });
-    if (!a.length) return;
-    caja("lb", s[0]);
-    var l = caja("llv-lr");
-    a.forEach(function (p) { item(p, "llv-r", l); });
+  if (!com.length) return;
+  var em = [[/cerveza|michelada/i,"🍺"],[/\bagua\b/i,"💧"],[/caf[eé]/i,"☕"],[/bebida|refresco|jugo|gaseosa|soda|horchata|jamaica|limonada|coca|pepsi/i,"🥤"],[/aguacate/i,"🥑"],[/queso/i,"🧀"],[/chorizo|carne|\bres\b|cerdo|tocino/i,"🥩"],[/pollo/i,"🍗"],[/huevo/i,"🍳"],[/tortilla/i,"🫓"],[/papa/i,"🍟"],[/aderezo|salsa|cebolla|chile|encurtido|frijol|crema/i,"🥣"]];
+  caja("lb", "Para acompañar tu pedido<span>Desliza →</span>");
+  var fila = caja("llv-fila");
+  com.forEach(function (p) {
+    item(p, "llv-t", fila);
+    var s = fila.lastChild.querySelector("span.ph");
+    if (!s) return;
+    var e = em.filter(function (x) { return x[0].test(p.n); })[0];
+    s.className = "llv-em";
+    s.textContent = e ? e[1] : "🍽️";
   });
 }
