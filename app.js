@@ -1,3 +1,32 @@
+/* TOCAR-FOTO */
+;(function(){
+  function cerrar(){var v=document.getElementById('llvZoom');if(v)v.remove();return !!v;}
+  window.addEventListener('popstate',function(e){if(cerrar())e.stopImmediatePropagation();},true);
+  window.addEventListener('click',function(e){
+    if(cerrar()){e.preventDefault();e.stopImmediatePropagation();return;}
+    var panel=document.getElementById('llvSug2');
+    if(!panel||!panel.contains(e.target)||e.target.closest('button'))return;
+    var src='';
+    document.elementsFromPoint(e.clientX,e.clientY).some(function(n){
+      if(!panel.contains(n))return false;
+      if(n.tagName==='IMG'){src=n.currentSrc||n.src;return true;}
+      var m=/url\(["']?(.*?)["']?\)/.exec(getComputedStyle(n).backgroundImage);
+      if(m){src=m[1];return true;}
+      return false;
+    });
+    if(!src)return;
+    e.preventDefault();e.stopImmediatePropagation();
+    var v=document.createElement('div');v.id='llvZoom';
+    v.style.cssText='position:fixed;inset:0;z-index:2147483647;background:rgba(5,5,10,.96)';
+    var f=document.createElement('div');
+    f.style.cssText='position:absolute;inset:76px 14px 14px;background:center/contain no-repeat';
+    f.style.backgroundImage='url('+JSON.stringify(src)+')';
+    var x=document.createElement('button');x.type='button';x.setAttribute('aria-label','Cerrar');
+    x.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    x.style.cssText='position:absolute;top:18px;right:16px;width:40px;height:40px;padding:0;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.22);border-radius:50%;background:rgba(255,255,255,.12);backdrop-filter:blur(8px)';
+    v.appendChild(f);v.appendChild(x);document.body.appendChild(v);
+  },true);
+})();
 /* =========================================================================
  * LLEVARI - CLIENTE WEB COMPLETO Y CORREGIDO
  * ========================================================================= */
@@ -11734,31 +11763,3 @@ function llvLista(com, caja, item) {
   document.addEventListener(n,function(e){e.preventDefault();},true);
 });
 
-/* TOCAR-FOTO */
-;(function(){
-  function cerrar(){var v=document.getElementById('llvZoom');if(v)v.remove();return !!v;}
-  window.addEventListener('popstate',function(e){if(cerrar())e.stopImmediatePropagation();},true);
-  window.addEventListener('click',function(e){
-    if(cerrar()){e.preventDefault();e.stopImmediatePropagation();return;}
-    var panel=document.getElementById('llvSug2');
-    if(!panel||!panel.contains(e.target)||e.target.closest('button'))return;
-    var src='';
-    document.elementsFromPoint(e.clientX,e.clientY).some(function(n){
-      if(!panel.contains(n))return false;
-      if(n.tagName==='IMG'){src=n.currentSrc||n.src;return true;}
-      var m=/url\(["']?(.*?)["']?\)/.exec(getComputedStyle(n).backgroundImage);
-      if(m){src=m[1];return true;}
-      return false;
-    });
-    if(!src)return;
-    e.preventDefault();e.stopImmediatePropagation();
-    var v=document.createElement('div');v.id='llvZoom';
-    v.style.cssText='position:fixed;inset:0;z-index:2147483647;background:rgba(0,0,0,.94)';
-    var f=document.createElement('div');
-    f.style.cssText='position:absolute;inset:70px 16px 16px;background:center/contain no-repeat';
-    f.style.backgroundImage='url('+JSON.stringify(src)+')';
-    var x=document.createElement('button');x.type='button';x.textContent='✕';
-    x.style.cssText='position:absolute;top:14px;right:14px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:#111;font-size:20px;font-weight:800';
-    v.appendChild(f);v.appendChild(x);document.body.appendChild(v);
-  },true);
-})();
