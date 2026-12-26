@@ -3937,3 +3937,8 @@ html body #llvSug2 .c .k .ctl button{width:32px !important;height:32px !importan
 /* VER-FOTO */
 html body #llvSug2 .k .llv-vf{display:block;width:100%;margin:6px 0 0;padding:5px 0;border:1px solid rgba(128,128,150,.35);border-radius:999px;background:transparent;color:#6C8BFF;font-size:11px;font-weight:700}
 html body #llvVista{z-index:2147483646 !important}
+
+/* NO-COPIAR */
+html body, html body *{-webkit-user-select:none !important;user-select:none !important;-webkit-touch-callout:none !important}
+html body img{-webkit-user-drag:none}
+html body input, html body textarea{-webkit-user-select:text !important;user-select:text !important}

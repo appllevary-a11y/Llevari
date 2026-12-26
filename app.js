@@ -11751,3 +11751,8 @@ function llvLista(com, caja, item) {
     v.appendChild(i);document.body.appendChild(v);
   },true);
 })();
+
+/* NO-COPIAR */
+;['contextmenu','dragstart','copy','cut','paste','drop'].forEach(function(n){
+  document.addEventListener(n,function(e){e.preventDefault();},true);
+});
