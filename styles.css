@@ -3915,3 +3915,18 @@ html body #llvSug2 .llv-t small,html body #llvSug2 .llv-t s{display:none}
 html body #llvSug2 .llv-t .i b{display:block;margin-top:4px;font-size:14px;font-weight:800}
 html body #llvSug2 .llv-t .ctl{display:flex;justify-content:flex-end;align-items:center;gap:10px}
 html body #llvSug2 .llv-t .ctl button{width:34px !important;height:34px !important;min-width:0;padding:0;border:0 !important;border-radius:50% !important;background:#0028ff !important;color:#fff !important;font-size:20px;font-weight:700;line-height:1}
+
+/* SUG-COMPACTA */
+html body #llvSug2 .c .k{flex:0 0 150px !important;width:150px !important;min-width:0 !important;min-height:0 !important;height:auto !important;padding:9px !important;box-sizing:border-box}
+html body #llvSug2 .c .k .ph{width:100% !important;height:84px !important;min-height:0 !important;border-radius:12px !important;object-fit:cover}
+html body #llvSug2 .c .k .i{min-height:0 !important;padding:6px 0 0 !important;margin:0 !important}
+html body #llvSug2 .c .k .n{font-size:13px !important;min-height:0 !important;margin:0 !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #llvSug2 .c .k small{display:block;font-size:11px !important;min-height:0 !important;margin:2px 0 !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html body #llvSug2 .c .k .i b{font-size:13px !important}
+html body #llvSug2 .c .k .i s{font-size:10px !important;margin-left:5px !important}
+html body #llvSug2 .c .k .pie{margin:6px 0 0 !important;padding:0 !important;min-height:0 !important}
+html body #llvSug2 .c .k .pie em{font-size:11px !important;padding:3px 8px !important}
+html body #llvSug2 .c .k .ctl button{width:32px !important;height:32px !important;min-width:0 !important;padding:0 !important;font-size:18px !important}
+#llvLeer{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:28px;background:rgba(0,0,0,.55);pointer-events:none}
+#llvLeer div{max-width:340px;padding:18px 20px;border-radius:18px;background:#fff;color:#1f2937;font-size:16px;line-height:1.45}
+#llvLeer b{display:block;margin-bottom:6px;color:#0028ff}

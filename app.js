@@ -11705,3 +11705,23 @@ function llvLista(com, caja, item) {
     s.textContent = e ? e[1] : "🍽️";
   });
 }
+
+/* LEER-DESC */
+;(function(){
+  var t,x=0,y=0;
+  function soltar(){clearTimeout(t);var v=document.getElementById('llvLeer');if(v)v.remove();}
+  document.addEventListener('pointerdown',function(e){
+    var s=e.target.closest&&e.target.closest('#llvSug2 small');
+    if(!s)return;
+    soltar();x=e.clientX;y=e.clientY;
+    t=setTimeout(function(){
+      var v=document.createElement('div'),c=document.createElement('div'),n=document.createElement('b'),n0=s.parentNode.querySelector('.n');
+      v.id='llvLeer';n.textContent=n0?n0.textContent:'';
+      c.appendChild(n);c.appendChild(document.createTextNode(s.textContent));
+      v.appendChild(c);document.body.appendChild(v);
+    },350);
+  },true);
+  document.addEventListener('pointermove',function(e){if(!document.getElementById('llvLeer')&&Math.abs(e.clientX-x)+Math.abs(e.clientY-y)>12)clearTimeout(t);},true);
+  ['pointerup','pointercancel','touchend','touchcancel'].forEach(function(n){document.addEventListener(n,soltar,true);});
+  document.addEventListener('contextmenu',function(e){if(e.target.closest&&e.target.closest('#llvSug2 small'))e.preventDefault();},true);
+})();
