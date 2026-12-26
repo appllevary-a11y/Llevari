@@ -7500,7 +7500,7 @@ document.getElementById("btnDishAddToCart").addEventListener("click", function (
     var a = leerCarrito(), it = a[idx], x = partes(it), q = x.q + d;
     if (q < 1) return;
     var p = it.raw.split("||");
-    p[2] = q + "x " + x.n;
+    p[2] = q + "x " + x.n; if (p[4]) p[4] = llvAjustaOps(p[4], q);
     p[3] = (it.precio / x.q * q).toFixed(2);
     if (p.length > 9) p[9] = String((it.ext || 0) / x.q * q);
     it.raw = p.join("||");
@@ -10177,7 +10177,7 @@ window.llvBadge = function (e, v) {
       p[2] = n + "x " + p[2].replace(/^\d+x\s*/, "");
       p[3] = (unit * n + ex * n / qty).toFixed(2);
       if (ex) p[9] = (ex * n / qty).toFixed(2);
-      p[4] = p[4].replace(/^(\d+)× /, function (m, c) { return (Number(c) + n - qty) + "× "; });
+      p[4] = llvAjustaOps(p[4], n);
       it.raw = p.join("||");
       cambio = true;
       toast("Pedido mínimo: " + n + " unidades por la distancia");
@@ -11667,3 +11667,20 @@ window.llvBanPrecio = function (it, e) {
   new MutationObserver(limpiar).observe(document.body,{childList:true,subtree:true,characterData:true});
   limpiar();
 })();
+
+/* CONTADOR-OPS */
+function llvAjustaOps(ops, q) {
+  var a = String(ops).split(" + "), re = /^(\d+)× /, total = 0, primero = -1;
+  a.forEach(function (s, i) { var m = re.exec(s); if (m) { total += +m[1]; if (primero < 0) primero = i; } });
+  if (primero < 0) return ops;
+  var d = q - total;
+  function poner(i, v) { a[i] = v > 0 ? a[i].replace(re, v + "× ") : ""; }
+  if (d > 0) poner(primero, +re.exec(a[primero])[1] + d);
+  for (var i = a.length - 1; i >= 0 && d < 0; i--) {
+    var m = re.exec(a[i]);
+    if (!m) continue;
+    var quita = Math.min(+m[1], -d);
+    d += quita; poner(i, +m[1] - quita);
+  }
+  return a.filter(Boolean).join(" + ");
+}
