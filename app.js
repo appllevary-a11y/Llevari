@@ -1,7 +1,7 @@
 /* TOCAR-FOTO */
 ;(function(){
   function cerrar(){var v=document.getElementById('llvZoom');if(v)v.remove();return !!v;}
-  window.addEventListener('popstate',function(e){if(cerrar())e.stopImmediatePropagation();},true);
+  window.addEventListener('popstate',function(e){if(cerrar()){e.stopImmediatePropagation();return;}var s=document.getElementById('llvSug2');if(s){s.remove();e.stopImmediatePropagation();}},true);
   window.addEventListener('click',function(e){
     if(cerrar()){e.preventDefault();e.stopImmediatePropagation();return;}
     var panel=document.getElementById('llvSug2');
