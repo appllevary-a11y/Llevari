@@ -11728,11 +11728,18 @@ function llvLista(com, caja, item) {
 
 
 
+
+/* NO-COPIAR */
+;['contextmenu','dragstart','copy','cut','paste','drop'].forEach(function(n){
+  document.addEventListener(n,function(e){e.preventDefault();},true);
+});
+
 /* TOCAR-FOTO */
 ;(function(){
+  function cerrar(){var v=document.getElementById('llvZoom');if(v)v.remove();return !!v;}
+  window.addEventListener('popstate',function(e){if(cerrar())e.stopImmediatePropagation();},true);
   window.addEventListener('click',function(e){
-    var v=document.getElementById('llvZoom');
-    if(v){v.remove();e.preventDefault();e.stopImmediatePropagation();return;}
+    if(cerrar()){e.preventDefault();e.stopImmediatePropagation();return;}
     var panel=document.getElementById('llvSug2');
     if(!panel||!panel.contains(e.target)||e.target.closest('button'))return;
     var src='';
@@ -11745,14 +11752,13 @@ function llvLista(com, caja, item) {
     });
     if(!src)return;
     e.preventDefault();e.stopImmediatePropagation();
-    v=document.createElement('div');v.id='llvZoom';
-    v.style.cssText='position:fixed;inset:0;z-index:2147483647;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;padding:16px';
-    var i=document.createElement('img');i.src=src;i.style.cssText='max-width:100%;max-height:100%;border-radius:16px';
-    v.appendChild(i);document.body.appendChild(v);
+    var v=document.createElement('div');v.id='llvZoom';
+    v.style.cssText='position:fixed;inset:0;z-index:2147483647;background:rgba(0,0,0,.94)';
+    var f=document.createElement('div');
+    f.style.cssText='position:absolute;inset:70px 16px 16px;background:center/contain no-repeat';
+    f.style.backgroundImage='url('+JSON.stringify(src)+')';
+    var x=document.createElement('button');x.type='button';x.textContent='✕';
+    x.style.cssText='position:absolute;top:14px;right:14px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:#111;font-size:20px;font-weight:800';
+    v.appendChild(f);v.appendChild(x);document.body.appendChild(v);
   },true);
 })();
-
-/* NO-COPIAR */
-;['contextmenu','dragstart','copy','cut','paste','drop'].forEach(function(n){
-  document.addEventListener(n,function(e){e.preventDefault();},true);
-});
