@@ -11727,21 +11727,27 @@ function llvLista(com, caja, item) {
 })();
 
 
-/* VER-FOTO */
+
+/* TOCAR-FOTO */
 ;(function(){
-  setInterval(function(){
-    document.querySelectorAll('#llvSug2 .k, #llvSug2 .llv-t').forEach(function(card){
-      var img=card.querySelector('img');
-      if(!img||card.querySelector('.llv-vf'))return;
-      var b=document.createElement('button');
-      b.type='button';b.className='llv-vf';b.textContent='⛶ Ver foto';
-      b.style.cssText='display:block;flex:none;width:100%;margin:6px 0 0;padding:5px 0;border:1px solid #6C8BFF;border-radius:999px;background:transparent;color:#6C8BFF;font-size:11px;font-weight:700';
-      b.onclick=function(e){
-        e.preventDefault();e.stopPropagation();
-        if(window.llvAbrirVista)window.llvAbrirVista(img.currentSrc||img.src);
-        var v=document.getElementById('llvVista');if(v)v.style.zIndex='2147483646';
-      };
-      img.insertAdjacentElement('afterend',b);
+  window.addEventListener('click',function(e){
+    var v=document.getElementById('llvZoom');
+    if(v){v.remove();e.preventDefault();e.stopImmediatePropagation();return;}
+    var panel=document.getElementById('llvSug2');
+    if(!panel||!panel.contains(e.target)||e.target.closest('button'))return;
+    var src='';
+    document.elementsFromPoint(e.clientX,e.clientY).some(function(n){
+      if(!panel.contains(n))return false;
+      if(n.tagName==='IMG'){src=n.currentSrc||n.src;return true;}
+      var m=/url\(["']?(.*?)["']?\)/.exec(getComputedStyle(n).backgroundImage);
+      if(m){src=m[1];return true;}
+      return false;
     });
-  },500);
+    if(!src)return;
+    e.preventDefault();e.stopImmediatePropagation();
+    v=document.createElement('div');v.id='llvZoom';
+    v.style.cssText='position:fixed;inset:0;z-index:2147483647;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;padding:16px';
+    var i=document.createElement('img');i.src=src;i.style.cssText='max-width:100%;max-height:100%;border-radius:16px';
+    v.appendChild(i);document.body.appendChild(v);
+  },true);
 })();
