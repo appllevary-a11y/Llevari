@@ -116,3 +116,5 @@
     });
   }, 900);
 })();
+
+firebase.auth().onAuthStateChanged(function (u) { try { if (u) localStorage.setItem("lvSesion", "1"); else localStorage.removeItem("lvSesion"); } catch (e) {} });
