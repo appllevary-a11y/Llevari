@@ -78,3 +78,9 @@ html body #layoutAuth #layoutLogin,html body #layoutAuth #layoutRegistro,html bo
 #layoutAuth #layoutRegistro .lv-mal{border:2px solid #f4516c!important}
 #layoutAuth #layoutRegistro .lv-error{color:#f4607a;font-size:13px;margin:-6px 0 12px 10px;text-align:left}
 #layoutAuth #layoutRegistro #err-cbAcepto{margin-top:8px}
+/*P2*/ #layoutAuth #layoutRegistro #layoutRegPaso2 h3{margin:0 0 6px;font-size:28px;font-weight:900;text-align:left}
+/*P2*/ #layoutAuth #layoutRegistro #layoutRegPaso2 .card-desc{margin:0 0 16px;font-size:14px;text-align:left}
+/*P2*/ #layoutAuth #layoutRegistro #contDireccionesReg:empty{display:none}
+/*P2*/ #layoutAuth #layoutRegistro #layoutRegPaso2 .btn{width:100%;margin:0 0 12px!important;min-height:52px;border-radius:14px!important;background:linear-gradient(90deg,#1237e8,#3d6bff)!important;font:700 16px sans-serif!important;letter-spacing:.04em!important;text-transform:none!important}
+/*P2*/ #layoutAuth #layoutRegistro #btnRegistrarmeFinal:disabled{opacity:.5}
+/*P2*/ #layoutAuth #layoutRegistro #lnkRegVolverPaso1{display:block;margin-top:18px;font-size:14px;font-weight:700;text-align:center}
