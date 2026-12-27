@@ -48,3 +48,8 @@ body:has(#lvIntro) #layoutLogin *{animation-play-state:paused!important}
 @keyframes lvSube{from{opacity:0;transform:translateY(14px)}}
 @keyframes lvPanel{from{opacity:0;transform:translateY(90px)}}
 @keyframes lvEntra{from{opacity:0}}
+/*FOCO*/
+#layoutAuth .card input:not([type=checkbox]):not([type=radio]),#layoutAuth .card select{outline:0;transition:border-color .25s,box-shadow .25s,transform .25s}
+#layoutAuth .card input:not([type=checkbox]):not([type=radio]):focus,#layoutAuth .card select:focus{border-color:#1237e8!important;box-shadow:0 0 0 4px rgba(18,55,232,.18)!important;transform:translateY(-2px)}
+#layoutAuth .lv-et{transition:color .25s,transform .25s}
+#layoutAuth .lv-et:has(+*>input:focus){color:var(--l)!important;transform:translateX(6px)}
