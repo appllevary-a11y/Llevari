@@ -516,7 +516,7 @@ function initMapPicker(lat, lon) {
   if (!mapPicker) {
     mapPicker = new maplibregl.Map({
       container: 'mapContainerPick',
-      style: 'https://tiles.openfreemap.org/styles/liberty',
+      style: matchMedia("(prefers-color-scheme: dark)").matches ? "https://tiles.openfreemap.org/styles/dark" : "https://tiles.openfreemap.org/styles/liberty",
       center: [lon, lat],
       zoom: 16.5,
       attributionControl: false
@@ -1699,7 +1699,8 @@ async function pedirDesdeCarrito(rId) {
 }
 
 // ===== MAPA DE UBICACION (igual que la app) + AGREGAR UBICACION =====
-const ESTILO_CALLE = "https://tiles.openfreemap.org/styles/liberty";
+let ESTILO_CALLE = matchMedia("(prefers-color-scheme: dark)").matches ? "https://tiles.openfreemap.org/styles/dark" : "https://tiles.openfreemap.org/styles/liberty";
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", e => { ESTILO_CALLE = e.matches ? "https://tiles.openfreemap.org/styles/dark" : "https://tiles.openfreemap.org/styles/liberty"; if (mapPicker && !mapaSat) mapPicker.setStyle(ESTILO_CALLE); });
 const ESTILO_SAT = { version: 8, sources: { sat: { type: "raster", tileSize: 256, maxzoom: 19, attribution: "© Esri", tiles: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"] } }, layers: [{ id: "sat", type: "raster", source: "sat" }] };
 let mapaSat = false, meMarker = null, tRev = null, tSea = null, controlesMapaListos = false, agregandoDesdeApp = false;
 
@@ -1712,7 +1713,6 @@ function prepararControlesMapa() {
   const res = document.getElementById("geoResults");
   box.style.zIndex = "11";
   inp.placeholder = "🔍 Buscar calle, colonia o lugar";
-  inp.style.cssText = "width:100%;padding:13px 16px;border:none;border-radius:16px;font-size:15px;background:#fff;box-shadow:0 4px 16px rgba(59,7,100,.25);outline:none;color:#1F1B2E";
   inp.addEventListener("input", () => {
     clearTimeout(tSea);
     const v = inp.value.trim();
@@ -1746,18 +1746,15 @@ function prepararControlesMapa() {
   const bc = document.createElement("button");
   bc.id = "btnCapaMapa";
   bc.className = "map-fab-btn";
-  bc.textContent = "🛰️";
-  bc.style.cssText = "top:128px;bottom:auto;right:14px";
+  bc.textContent = "Satélite";
   bc.onclick = () => {
     if (!mapPicker) return;
     mapaSat = !mapaSat;
     mapPicker.setStyle(mapaSat ? ESTILO_SAT : ESTILO_CALLE);
-    bc.textContent = mapaSat ? "🗺️" : "🛰️";
+    bc.textContent = mapaSat ? "Mapa" : "Satélite";
   };
   lay.appendChild(bc);
-  document.getElementById("mapAddr").style.bottom = "150px";
   const fab = document.getElementById("btnMiUbi");
-  fab.style.bottom = "205px";
   fab.onclick = () => irAMiUbicacion(false);
   document.getElementById("shadow").style.transition = "all .18s ease";
 }

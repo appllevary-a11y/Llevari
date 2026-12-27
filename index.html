@@ -20,7 +20,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Llevari" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <link rel="stylesheet" href="styles.css?v=1798359047" />
+  <link rel="stylesheet" href="styles.css?v=1798359197" />
   <link rel="preconnect" href="https://unpkg.com" />
   <link rel="preconnect" href="https://www.gstatic.com" />
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
@@ -39,7 +39,7 @@
 <meta property="og:url" content="https://llevari.online/">
 <meta property="og:image" content="https://llevari.online/logo.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Llevari","alternateName":"Llevari App","url":"https://llevari.online/"}</script>
-  <link rel="stylesheet" href="auth-nuevo.css?v=1798359047">
+  <link rel="stylesheet" href="auth-nuevo.css?v=1798359197">
 </head>
 <body>
 <script id="lvZonaJs">
@@ -186,7 +186,7 @@ window.lvVelo = function (color, suave) {
     <!-- PANTALLA: SELECTOR DE UBICACIÓN / MAPA -->
     <div id="layoutMapa" class="screen full-screen hidden">
       <div class="map-topbar">
-        <button id="btnCerrarMapa" class="btn-text">❮ Volver</button>
+        <button id="btnCerrarMapa" class="btn-text">‹</button>
         <span class="map-title">Ubica tu dirección</span>
       </div>
       <div id="mapContainerPick" class="map-view"></div>
@@ -201,11 +201,11 @@ window.lvVelo = function (color, suave) {
         <div id="geoResults" class="geo-results hidden"></div>
       </div>
       <div id="mapAddr" class="map-addr-pill hidden"></div>
-      <button id="btnMiUbi" class="map-fab-btn">🎯</button>
+      <button id="btnMiUbi" class="map-fab-btn">◎</button>
 
       <div class="map-card-confirm">
-        <p class="confirm-title">📍 Mueve el mapa para centrar el pin</p>
-        <button id="btnConfirmarUbiMapa" class="btn btn-success" onclick="document.getElementById('modalDetalleDir').classList.remove('hidden');">CONFIRMAR UBICACIÓN ✅</button>
+        <p class="confirm-title">Mueve el mapa hasta tu puerta</p>
+        <button id="btnConfirmarUbiMapa" class="btn btn-success" onclick="document.getElementById('modalDetalleDir').classList.remove('hidden');">Confirmar ubicación &nbsp;→</button>
       </div>
     </div>
 
@@ -449,9 +449,9 @@ window.lvVelo = function (color, suave) {
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-messaging-compat.js"></script>
-  <script src="app.js?v=1798359047"></script>
+  <script src="app.js?v=1798359197"></script>
 
-  <script src="chat.js?v=1798359047"></script>
-  <script src="auth-nuevo.js?v=1798359047" defer></script>
+  <script src="chat.js?v=1798359197"></script>
+  <script src="auth-nuevo.js?v=1798359197" defer></script>
 </body>
 </html>

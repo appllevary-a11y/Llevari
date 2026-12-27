@@ -84,3 +84,21 @@ html body #layoutAuth #layoutLogin,html body #layoutAuth #layoutRegistro,html bo
 /*P2*/ #layoutAuth #layoutRegistro #layoutRegPaso2 .btn{width:100%;margin:0 0 12px!important;min-height:52px;border-radius:14px!important;background:linear-gradient(90deg,#1237e8,#3d6bff)!important;font:700 16px sans-serif!important;letter-spacing:.04em!important;text-transform:none!important}
 /*P2*/ #layoutAuth #layoutRegistro #btnRegistrarmeFinal:disabled{opacity:.5}
 /*P2*/ #layoutAuth #layoutRegistro #lnkRegVolverPaso1{display:block;margin-top:18px;font-size:14px;font-weight:700;text-align:center}
+/*MAPA*/ html:not(#z) body #layoutMapa{--mf:#fff;--mt:#111827;--mb:#e3e3e8;--ms:#eef1ff;--ml:#1237e8}
+/*MAPA*/ @media (prefers-color-scheme:dark){html:not(#z) body #layoutMapa{--mf:#111319;--mt:#f5f5f5;--mb:#2c2c32;--ms:#1c2340;--ml:#8ea2ff}}
+/*MAPA*/ html:not(#z) body #layoutMapa .map-topbar{background:var(--mf)!important;color:var(--mt)!important;height:68px;box-sizing:border-box;padding:0 14px!important;display:flex;align-items:center}
+/*MAPA*/ html:not(#z) body #layoutMapa #btnCerrarMapa{width:42px;height:42px;flex:none;padding:0;border:0;border-radius:20px 20px 20px 6px;background:var(--ms)!important;color:var(--ml)!important;font-size:24px}
+/*MAPA*/ html:not(#z) body #layoutMapa .map-title{color:var(--mt)!important;font-size:17px;font-weight:800;padding-right:42px}
+/*MAPA*/ html:not(#z) body #layoutMapa #mapSearch{top:77px!important;left:12px!important;right:12px!important}
+/*MAPA*/ html:not(#z) body #layoutMapa #inputGeoSearch{width:100%;box-sizing:border-box;padding:12px 16px;border:1px solid var(--mb);border-radius:16px;font-size:15px;background:var(--mf);color:var(--mt);outline:0}
+/*MAPA*/ html:not(#z) body #layoutMapa #geoResults{background:var(--mf)!important;color:var(--mt)!important}
+/*MAPA*/ html:not(#z) body #layoutMapa #geoResults div{color:var(--mt)!important}
+/*MAPA*/ html:not(#z) body #layoutMapa .map-fab-btn{width:48px;height:48px;right:12px!important;bottom:auto!important;border:1px solid var(--mb);border-radius:22px 22px 22px 6px!important;background:var(--mf)!important;color:var(--ml)!important;font:700 11px sans-serif;padding:0}
+/*MAPA*/ html:not(#z) body #layoutMapa #btnCapaMapa{top:134px!important}
+/*MAPA*/ html:not(#z) body #layoutMapa #btnMiUbi{top:203px!important;font-size:22px}
+/*MAPA*/ html:not(#z) body #layoutMapa .map-addr-pill{left:13px!important;right:13px!important;bottom:141px!important;transform:none!important;max-width:none!important;background:var(--mf)!important;color:var(--mt)!important;border:1px solid var(--mb);border-radius:18px;padding:11px 16px;font-size:12.5px;text-align:left}
+/*MAPA*/ html:not(#z) body #layoutMapa .map-card-confirm{position:absolute;left:10px!important;right:10px!important;bottom:12px!important;margin:0!important;padding:18px!important;border-radius:30px 30px 30px 6px!important;background:var(--mf)!important}
+/*MAPA*/ html:not(#z) body #layoutMapa .confirm-title{color:var(--mt)!important;font-size:14px;font-weight:800;margin:0 0 14px;text-align:left}
+/*MAPA*/ html:not(#z) body #layoutMapa #btnConfirmarUbiMapa{width:100%;min-height:48px;margin:0!important;border:0!important;border-radius:22px 22px 22px 6px!important;background:linear-gradient(90deg,#1237e8,#3d6bff)!important;color:#fff!important;font:700 15px sans-serif!important;text-transform:none!important}
+/*MAPA*/ html:not(#z) body #layoutMapa #pin .head{background:#1237e8!important}
+/*MAPA*/ html:not(#z) body #layoutMapa #pin .head::after{background:#fff!important}
