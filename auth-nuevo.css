@@ -123,3 +123,9 @@ html:not(#z) body #llvRec input:not(.rc-cod){display:block;width:100%;height:56p
 #llvRec .rc-ok{width:100%;height:54px;margin-top:20px;border:0;border-radius:27px;background:#1237e8;color:#fff;font-size:15px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
 #llvRec .rc-ok:disabled{opacity:.6}
 #llvRec .rc-no{display:block;width:100%;margin-top:12px;padding:10px;border:0;background:none;color:var(--l);font-size:14px}
+#llvSeg{--f:#fff;--t:#111827;--s:#5b6270;--b:#e3e3e8;position:fixed;top:0;left:0;right:0;bottom:0;z-index:99999;background:rgba(3,8,40,.65);display:flex;align-items:center;justify-content:center;padding:20px;font-family:system-ui,sans-serif}
+@media (prefers-color-scheme:dark){#llvSeg{--f:#11131f;--t:#fff;--s:#a1a1b5;--b:#2a3a6e}}
+#llvSeg .sg-caja{width:100%;max-width:420px;max-height:100%;overflow-y:auto;box-sizing:border-box;padding:24px 24px 20px;background:var(--f);border:1px solid var(--b);border-radius:22px}
+#llvSeg h2{margin:0;color:var(--t);font-size:20px;font-weight:800}
+#llvSeg p{margin:12px 0 18px;color:var(--s);font-size:14px;line-height:1.45;white-space:pre-line}
+#llvSeg button{width:100%;height:50px;border:0;border-radius:14px;background:#1237e8;color:#fff;font-size:15px;font-weight:700}

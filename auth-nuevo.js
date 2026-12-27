@@ -330,3 +330,23 @@
     ev.preventDefault(); ev.stopImmediatePropagation(); abrir();
   }, true);
 })();
+
+/*AVISOSEG*/
+(function () {
+  try { if (localStorage.getItem("llvSeg1")) return; } catch (e) {}
+  var espera = setInterval(function () {
+    var login = document.getElementById("layoutLogin");
+    if (!login || !login.getClientRects().length) return;
+    clearInterval(espera);
+    var d = document.createElement("div");
+    d.id = "llvSeg";
+    d.innerHTML = '<div class="sg-caja"><h2>Mejoramos tu seguridad</h2>' +
+      '<p>Actualizamos el inicio de sesión para proteger mejor tu cuenta.\n\n• Si tu contraseña es correcta pero aparece como incorrecta, toca «¿Olvidaste tu contraseña?» y crea una nueva.\n\n• El código llega al correo de tu cuenta. Revisa también Spam.\n\n• Si no te llega o ya no tienes acceso a ese correo, crea una cuenta nueva con «Continuar con Google».\n\nDisculpa las molestias. ¡Gracias por preferir Llevari!</p>' +
+      '<button type="button">Entendido</button></div>';
+    d.querySelector("button").onclick = function () {
+      try { localStorage.setItem("llvSeg1", "1"); } catch (e) {}
+      d.remove();
+    };
+    document.body.appendChild(d);
+  }, 3000);
+})();
