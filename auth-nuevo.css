@@ -38,7 +38,7 @@ body:has(#layoutAuth:not(.hidden)),body:has(#layoutAuth:not(.hidden)) :has(>#lay
 #layoutAuth .lv-et:has(+*>input:focus){color:var(--l)!important;transform:translateX(6px)}
 @media (min-width:600px){
 html body #layoutAuth{background:linear-gradient(135deg,#1a45ff,#0a1fa8)!important;overflow-y:auto}
-html body #layoutAuth #layoutLogin,html body #layoutAuth #layoutRegistro,html body #layoutAuth #layoutRecuperar{width:92%!important;max-width:460px!important;margin:6vh auto!important;border-radius:32px!important;overflow:hidden}
+html body #layoutAuth #layoutLogin,html body #layoutAuth #layoutRegistro{width:92%!important;max-width:460px!important;margin:6vh auto!important;border-radius:32px!important;overflow:hidden}
 #layoutLogin .lv-cabeza{height:220px}
 }
 

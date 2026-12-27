@@ -20,7 +20,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Llevari" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <link rel="stylesheet" href="styles.css?v=1798360002" />
+  <link rel="stylesheet" href="styles.css?v=1798360098" />
   <link rel="preconnect" href="https://unpkg.com" />
   <link rel="preconnect" href="https://www.gstatic.com" />
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
@@ -39,7 +39,7 @@
 <meta property="og:url" content="https://llevari.online/">
 <meta property="og:image" content="https://llevari.online/logo.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Llevari","alternateName":"Llevari App","url":"https://llevari.online/"}</script>
-  <link rel="stylesheet" href="auth-nuevo.css?v=1798360002">
+  <link rel="stylesheet" href="auth-nuevo.css?v=1798360098">
 </head>
 <body>
 <script id="lvZonaJs">
@@ -111,24 +111,12 @@ window.lvVelo = function (color, suave) {
             <div class="input-group"><input type="email" id="etLogTelefono" placeholder="Escribe tu correo" /></div>
             <span class="lv-et">Contraseña</span>
             <div class="input-group"><input type="password" id="etLogPin" placeholder="Escribe tu contraseña" /></div>
-            <a href="javascript:void(0)" id="lnkOlvidoPin" class="text-link center" onclick="document.getElementById('layoutLogin').classList.add('hidden'); document.getElementById('layoutRecuperar').classList.remove('hidden');">¿Olvidaste tu contraseña?</a>
+            <a href="javascript:void(0)" id="lnkOlvidoPin" class="text-link center">¿Olvidaste tu contraseña?</a>
             <button id="btnIniciarSesion" class="btn btn-primary">Iniciar sesión</button>
             <div class="lv-o">o continúa con</div>
             <button type="button" class="lv-google"><b>G</b>Continuar con Google</button>
             <a href="javascript:void(0)" class="text-link center lv-crear">¿No tienes cuenta?&nbsp; <em>Regístrate</em></a>
           </div>
-        </div>
-
-        <!-- RECUPERAR CONTRASEÑA -->
-        <div id="layoutRecuperar" class="card hidden">
-          <h2>Recupera tu contraseña</h2>
-          <p class="card-desc">Escribe el correo de tu cuenta y te enviaremos un enlace.</p>
-          <div class="input-group">
-            <input type="email" id="etRecCorreo" placeholder="Correo electrónico" />
-          </div>
-          <div id="tvRecEstado" class="msg-alert success hidden"></div>
-          <button id="btnRecEnviar" class="btn btn-primary">ENVIAR ENLACE</button>
-          <a href="javascript:void(0)" id="lnkVolverLogin" class="text-link center" onclick="document.getElementById('layoutRecuperar').classList.add('hidden'); document.getElementById('layoutLogin').classList.remove('hidden');">❮ Volver a iniciar sesión</a>
         </div>
 
         <!-- REGISTRO: PASO 1 -->
@@ -449,9 +437,9 @@ window.lvVelo = function (color, suave) {
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-messaging-compat.js"></script>
-  <script src="app.js?v=1798360002"></script>
+  <script src="app.js?v=1798360098"></script>
 
-  <script src="chat.js?v=1798360002"></script>
-  <script src="auth-nuevo.js?v=1798360002" defer></script>
+  <script src="chat.js?v=1798360098"></script>
+  <script src="auth-nuevo.js?v=1798360098" defer></script>
 </body>
 </html>

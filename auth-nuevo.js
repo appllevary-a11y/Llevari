@@ -96,7 +96,7 @@
       }
     });
   });
-  ["layoutLogin", "layoutRegistro", "layoutRecuperar", "layoutRegPaso1", "layoutRegPaso2", "layoutAppMain"].forEach(function (id) {
+  ["layoutLogin", "layoutRegistro", "layoutRegPaso1", "layoutRegPaso2", "layoutAppMain"].forEach(function (id) {
     var e = document.getElementById(id);
     if (e) ver.observe(e);
   });
@@ -324,6 +324,7 @@
     reloj = setInterval(tiempo, 500);
     if (window.visualViewport) { visualViewport.addEventListener("resize", ajustar); ajustar(); }
   }
+  window.llvCerrarRec = function () { if (caja) cerrar(false); };
   document.addEventListener("click", function (ev) {
     if (!ev.target.closest("#lnkOlvidoPin")) return;
     ev.preventDefault(); ev.stopImmediatePropagation(); abrir();

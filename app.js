@@ -224,22 +224,6 @@ function bindUIEvents() {
   const btnLog = document.getElementById("btnIniciarSesion");
   if (btnLog) btnLog.addEventListener("click", iniciarSesion);
 
-  const lnkOlv = document.getElementById("lnkOlvidoPin");
-  if (lnkOlv) lnkOlv.addEventListener("click", (e) => {
-    e.preventDefault();
-    document.getElementById("layoutLogin").classList.add("hidden");
-    document.getElementById("layoutRecuperar").classList.remove("hidden");
-  });
-
-  const lnkVol = document.getElementById("lnkVolverLogin");
-  if (lnkVol) lnkVol.addEventListener("click", (e) => {
-    e.preventDefault();
-    document.getElementById("layoutRecuperar").classList.add("hidden");
-    document.getElementById("layoutLogin").classList.remove("hidden");
-  });
-
-  const btnRec = document.getElementById("btnRecEnviar");
-  if (btnRec) btnRec.addEventListener("click", enviarRecuperacion);
 
   const lnkReg = document.getElementById("lnkIrRegistro");
   if (lnkReg) lnkReg.addEventListener("click", (e) => {
@@ -405,20 +389,6 @@ async function iniciarSesion() {
   }
 }
 
-async function enviarRecuperacion() {
-  const c = document.getElementById("etRecCorreo").value.trim();
-  if (!c) return alert("Escribe tu correo");
-  try {
-    await auth.sendPasswordResetEmail(c);
-    const msg = document.getElementById("tvRecEstado");
-    if (msg) {
-      msg.textContent = "✅ Si el correo está registrado, te enviamos el enlace. Revisa Spam.";
-      msg.classList.remove("hidden");
-    }
-  } catch (e) {
-    alert("Error enviando recuperación: " + e.message);
-  }
-}
 
 
 function abrirMapaNuevaDireccion() {
@@ -4476,7 +4446,7 @@ if (window.llvAvisoCarrito && document.querySelector("#tabCarrito.active") && le
     const logueado = sesion();
     const authCtx = vis("layoutAuth") || (vis("layoutMapa") && !logueado);
     if (authCtx) {
-      if (vis("layoutRecuperar")) L.push({ id: "rec", cerrar: () => clic("lnkVolverLogin") });
+      if ($("llvRec")) L.push({ id: "rec", cerrar: () => window.llvCerrarRec() });
       if (vis("layoutRegistro")) {
         L.push({ id: "reg", cerrar: () => clic("lnkRegVolverLog") });
         if (vis("layoutRegPaso2")) L.push({ id: "reg2", cerrar: () => clic("lnkRegVolverPaso1") });
