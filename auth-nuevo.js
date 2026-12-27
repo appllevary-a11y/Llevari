@@ -98,3 +98,20 @@
   var o = document.getElementById("lnkOlvidoPin"), b = document.getElementById("btnIniciarSesion");
   if (o && b) b.parentNode.insertBefore(o, b);
 })();
+/*V4*/
+(function () {
+  var login = document.getElementById("layoutLogin");
+  function subir() {
+    if (!login.offsetParent) return;
+    var actual = parseFloat(login.style.marginTop) || 0;
+    var hueco = login.getBoundingClientRect().top + window.scrollY;
+    if (Math.abs(hueco) > 1) login.style.setProperty("margin-top", (actual - hueco) + "px", "important");
+  }
+  [100, 700, 2000, 4000].forEach(function (ms) { setTimeout(subir, ms); });
+  new ResizeObserver(subir).observe(document.body);
+  setTimeout(function () {
+    login.querySelectorAll(".lv-legal, .lv-legal *").forEach(function (e) {
+      e.childNodes.forEach(function (n) { if (n.nodeType === 3) n.textContent = n.textContent.replace(/📜|📄/g, ""); });
+    });
+  }, 900);
+})();

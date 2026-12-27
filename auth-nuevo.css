@@ -35,3 +35,5 @@ body:has(#layoutAuth:not(.hidden)),body:has(#layoutAuth:not(.hidden)) :has(>#lay
 #layoutLogin h2,#layoutLogin .card-desc{display:none!important}
 #layoutLogin .lv-cabeza{height:max(230px,30vh)}
 #layoutLogin #lnkOlvidoPin{margin:-6px 0 4px!important}
+/*V4*/
+#layoutAuth,#layoutAuth :has(#layoutLogin){justify-content:flex-start!important;align-content:flex-start!important;padding-top:0!important;top:0!important;transform:none!important}
