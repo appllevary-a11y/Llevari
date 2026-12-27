@@ -67,3 +67,33 @@
   new ResizeObserver(subir).observe(document.body);
   au.onAuthStateChanged(function (u) { try { if (u) localStorage.setItem("lvSesion", "1"); else localStorage.removeItem("lvSesion"); } catch (e) {} });
 })();
+
+/*MOV*/
+(function () {
+  var suave = "cubic-bezier(.2,.8,.2,1)";
+  function anima(e, desde, ms, espera) {
+    if (e && e.animate) e.animate([desde, {}], { duration: ms, delay: espera || 0, easing: suave, fill: "backwards" });
+  }
+  var ver = new IntersectionObserver(function (lista) {
+    lista.forEach(function (x) {
+      if (!x.isIntersecting) { x.target.lvVisto = false; return; }
+      if (x.target.lvVisto) return;
+      x.target.lvVisto = true;
+      var e = x.target;
+      if (e.id === "layoutLogin") {
+        anima(e.querySelector(".lv-cabeza b"), { opacity: 0, letterSpacing: ".8em" }, 1200);
+        anima(e.querySelector(".lv-cabeza i"), { transform: "scaleX(0)" }, 500, 700);
+        anima(e.querySelector(".lv-cabeza small"), { opacity: 0, transform: "translateY(14px)" }, 600, 900);
+        anima(e.querySelector(".lv-panel"), { opacity: 0, transform: "translateY(90px)" }, 800, 250);
+      } else if (e.id === "layoutAppMain") {
+        anima(e, { opacity: 0 }, 300);
+      } else {
+        anima(e, { opacity: 0, transform: "translateX(40px)" }, 350);
+      }
+    });
+  });
+  ["layoutLogin", "layoutRegistro", "layoutRecuperar", "layoutRegPaso1", "layoutRegPaso2", "layoutAppMain"].forEach(function (id) {
+    var e = document.getElementById(id);
+    if (e) ver.observe(e);
+  });
+})();
