@@ -83,6 +83,7 @@ window.lvVelo = function (color, suave) {
 <script>
 (function () {
   var p = document.getElementById("lvIntro");
+  /*SINSESION*/ try { if (!localStorage.getItem("telefono")) { p.remove(); return; } } catch (e) {}
   try { if (sessionStorage.getItem("lvMismaVisita")) { p.remove(); return; } } catch (e) {}
   var t = Date.now(), ido = false;
   function salir() {
