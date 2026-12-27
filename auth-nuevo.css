@@ -77,3 +77,4 @@ html body #layoutAuth #layoutLogin,html body #layoutAuth #layoutRegistro,html bo
 @media (max-width:480px){/*PERFIL-ANCHO*/#layoutAuth #layoutRegistro{width:100vw!important;margin:0 0 0 calc(50% - 50vw)!important}}
 #layoutAuth #layoutRegistro .lv-mal{border:2px solid #f4516c!important}
 #layoutAuth #layoutRegistro .lv-error{color:#f4607a;font-size:13px;margin:-6px 0 12px 10px;text-align:left}
+#layoutAuth #layoutRegistro #err-cbAcepto{margin-top:8px}
