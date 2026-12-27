@@ -10,7 +10,7 @@
     var g = new firebase.auth.GoogleAuthProvider();
     g.setCustomParameters({ prompt: "select_account" });
     try {
-      var u = (await au.signInWithPopup(g)).user;
+      var res = await au.signInWithPopup(g), u = res.user; /*NUEVO*/ if (res.additionalUserInfo && res.additionalUserInfo.isNewUser) localStorage.setItem("lvPendiente", u.uid);
       var correo = u.email.toLowerCase();
       var q = await firebase.firestore().collection("clientes").where("correo", "==", correo).get();
       if (!q.empty) {
@@ -45,7 +45,7 @@
 
   $("lnkRegVolverLog").addEventListener("click", function () {
     $("etRegCorreo").readOnly = false;
-    if (au.currentUser) au.signOut();
+    var p = au.currentUser; if (p) { if (localStorage.getItem("lvPendiente") === p.uid) p.delete().catch(function () { au.signOut(); }); else au.signOut(); }
   });
 
   for (var x = login.parentNode; x && x !== auth; x = x.parentNode) {
@@ -124,3 +124,16 @@
   i.parentNode.appendChild(b);
   pintar();
 });
+
+/*PENDIENTE*/
+(function () {
+  var fin = firebase.auth().onAuthStateChanged(async function (u) {
+    fin();
+    if (!u || localStorage.getItem("lvPendiente") !== u.uid) return;
+    try {
+      var q = await firebase.firestore().collection("clientes").where("correo", "==", u.email.toLowerCase()).get({ source: "server" });
+      if (q.empty) await u.delete();
+      localStorage.removeItem("lvPendiente");
+    } catch (e) { firebase.auth().signOut(); }
+  });
+})();
