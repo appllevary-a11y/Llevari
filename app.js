@@ -1701,7 +1701,7 @@ async function pedirDesdeCarrito(rId) {
 // ===== MAPA DE UBICACION (igual que la app) + AGREGAR UBICACION =====
 let ESTILO_CALLE = matchMedia("(prefers-color-scheme: dark)").matches ? "https://tiles.openfreemap.org/styles/dark" : "https://tiles.openfreemap.org/styles/liberty";
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", e => { ESTILO_CALLE = e.matches ? "https://tiles.openfreemap.org/styles/dark" : "https://tiles.openfreemap.org/styles/liberty"; if (mapPicker && !mapaSat) mapPicker.setStyle(ESTILO_CALLE); });
-const ESTILO_SAT = { version: 8, sources: { sat: { type: "raster", tileSize: 256, maxzoom: 19, attribution: "© Esri", tiles: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"] } }, layers: [{ id: "sat", type: "raster", source: "sat" }] };
+const ESTILO_SAT = { version: 8, sources: { sat: { type: "raster", tileSize: 256, maxzoom: 17, attribution: "© Esri", tiles: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"] } }, layers: [{ id: "sat", type: "raster", source: "sat" }] };
 let mapaSat = false, meMarker = null, tRev = null, tSea = null, controlesMapaListos = false, agregandoDesdeApp = false;
 
 function prepararControlesMapa() {
