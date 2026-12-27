@@ -39,7 +39,7 @@
 <meta property="og:url" content="https://llevari.online/">
 <meta property="og:image" content="https://llevari.online/logo.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Llevari","alternateName":"Llevari App","url":"https://llevari.online/"}</script>
-  <link rel="stylesheet" href="auth-nuevo.css?v=18">
+  <link rel="stylesheet" href="auth-nuevo.css?v=19">
 </head>
 <body>
 <script id="lvZonaJs">
@@ -133,8 +133,7 @@ window.lvVelo = function (color, suave) {
 
         <!-- REGISTRO: PASO 1 -->
         <div id="layoutRegistro" class="card hidden">
-          <h2>Crea tu cuenta</h2>
-          <p class="card-desc">Regístrate rápido y empieza a ordenar.</p>
+          <div class="lv-top"><h2>Completa tu perfil</h2><p>Correo verificado con Google ✓</p></div>
           
           <div id="layoutRegPaso1">
             <div class="input-group"><input type="text" id="etRegNombre" placeholder="Nombre completo" /></div>
@@ -149,14 +148,14 @@ window.lvVelo = function (color, suave) {
               </select>
               <input type="tel" id="etRegTelefono" placeholder="Número" />
             </div>
-            <label class="form-label">Selecciona tu Ciudad:</label>
+            <label class="form-label">CIUDAD</label>
             <select id="spRegCiudad" class="select-full">
               <option value="Choluteca" selected>Choluteca</option>
               <option value="Tegucigalpa">Tegucigalpa</option>
               <option value="San Pedro Sula">San Pedro Sula</option>
               <option value="Comayagua">Comayagua</option>
             </select>
-            <label class="form-label">Idioma de preferencia:</label>
+            <label class="form-label">IDIOMA</label>
             <select id="spRegIdioma" class="select-full">
               <option value="Español" selected>Español</option>
               <option value="English">English</option>
@@ -166,7 +165,7 @@ window.lvVelo = function (color, suave) {
               <input type="checkbox" id="cbAcepto" />
               <span>Soy mayor de 18 años y acepto los Términos y Condiciones y la Política de Privacidad</span>
             </label>
-            <button id="btnRegPasoSiguiente" class="btn btn-warning">SIGUIENTE</button>
+            <button id="btnRegPasoSiguiente" class="btn btn-warning">Continuar &nbsp;→</button>
             <a href="javascript:void(0)" id="lnkRegVolverLog" class="text-link center" onclick="document.getElementById('layoutRegistro').classList.add('hidden'); document.getElementById('layoutLogin').classList.remove('hidden');">¿Ya tienes una cuenta? Inicia sesión</a>
           </div>
 
@@ -453,6 +452,6 @@ window.lvVelo = function (color, suave) {
   <script src="app.js?v=13"></script>
 
   <script src="chat.js?v=1794545029"></script>
-  <script src="auth-nuevo.js?v=18" defer></script>
+  <script src="auth-nuevo.js?v=19" defer></script>
 </body>
 </html>
