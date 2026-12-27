@@ -1,0 +1,56 @@
+(function () {
+  var au = firebase.auth(), login = document.getElementById("layoutLogin");
+  if (!login) return;
+  var $ = function (id) { return document.getElementById(id); };
+
+  var cab = document.createElement("div");
+  cab.className = "lv-cabeza";
+  cab.innerHTML = "<b>LLEVARI</b><small>Tu antojo, en camino</small>";
+  login.insertBefore(cab, login.firstChild);
+
+  var extra = document.createElement("div");
+  extra.innerHTML = '<div class="lv-o">o continúa con</div><button type="button" class="lv-google">G&nbsp;&nbsp;Continuar con Google</button><a href="javascript:void(0)" class="text-link center lv-crear">¿No tienes cuenta? Regístrate</a>';
+  login.appendChild(extra);
+
+  async function entrar() {
+    var g = new firebase.auth.GoogleAuthProvider();
+    g.setCustomParameters({ prompt: "select_account" });
+    try {
+      var u = (await au.signInWithPopup(g)).user;
+      var correo = u.email.toLowerCase();
+      var q = await firebase.firestore().collection("clientes").where("correo", "==", correo).get();
+      if (!q.empty) {
+        var d = q.docs[0].data();
+        var datos = { nombre: d.nombre || "", telefono: d.telefono || q.docs[0].id, ciudad: d.ciudad || "Choluteca", lat: d.latitud || 13.3024, lon: d.longitud || -87.1921, dir_desc: d.direccion_desc || "" };
+        Object.keys(datos).forEach(function (k) { localStorage.setItem(k, datos[k]); });
+        location.reload();
+        return;
+      }
+      login.classList.add("hidden");
+      $("layoutRegistro").classList.remove("hidden");
+      $("etRegNombre").value = u.displayName || "";
+      $("etRegCorreo").value = correo;
+      $("etRegCorreo").readOnly = true;
+      $("layoutRegistro").querySelector("h2").textContent = "Completa tu perfil";
+    } catch (e) {
+      if (e.code !== "auth/popup-closed-by-user" && e.code !== "auth/cancelled-popup-request") alert("No se pudo entrar con Google (" + (e.code || e.message) + ")");
+    }
+  }
+  extra.querySelector(".lv-google").onclick = entrar;
+  extra.querySelector(".lv-crear").onclick = entrar;
+
+  var crear = au.createUserWithEmailAndPassword.bind(au);
+  au.createUserWithEmailAndPassword = function (c, p) {
+    var u = au.currentUser;
+    if (u && u.email && u.email.toLowerCase() === c) {
+      if (u.providerData.some(function (x) { return x.providerId === "password"; })) return u.updatePassword(p);
+      return u.linkWithCredential(firebase.auth.EmailAuthProvider.credential(c, p));
+    }
+    return crear(c, p);
+  };
+
+  $("lnkRegVolverLog").addEventListener("click", function () {
+    $("etRegCorreo").readOnly = false;
+    if (au.currentUser) au.signOut();
+  });
+})();
