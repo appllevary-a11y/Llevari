@@ -5,12 +5,11 @@
 #layoutAuth input:not([type=checkbox]):not([type=radio]),#layoutAuth select{background:var(--f)!important;color:var(--t)!important;border:1px solid var(--b)!important;border-radius:28px!important;min-height:52px;padding:0 20px!important;font-size:16px!important}
 #layoutAuth .btn{background:#1237e8!important;color:#fff!important;border-radius:28px!important;min-height:54px;box-shadow:none!important}
 #layoutAuth .text-link{color:var(--l)!important}
-#layoutAuth .lv-cabeza{background:linear-gradient(135deg,#1a45ff,#0a1fa8);border-radius:28px 28px 28px 8px;padding:40px 16px;margin-bottom:22px;text-align:center}
+#layoutAuth .lv-cabeza{background:linear-gradient(135deg,#1a45ff,#0a1fa8);text-align:center}
 #layoutAuth .lv-cabeza b{display:block;color:#fff;font:400 34px sans-serif;letter-spacing:.4em}
 #layoutAuth .lv-cabeza small{color:#c7d2fe;font-size:15px}
 #layoutAuth .lv-o{text-align:center;opacity:.6;margin:16px 0}
 #layoutAuth .lv-google{width:100%;min-height:54px;border-radius:28px;border:1px solid var(--b);background:var(--f);color:var(--t);font:600 16px sans-serif}
-/*V2*/
 #layoutLogin{padding:0!important;margin:0 auto!important;width:100%!important;max-width:480px!important;border-radius:0!important}
 #layoutLogin .lv-cabeza{border-radius:0;margin:0;padding:0 16px 32px;height:max(242px,34vh);box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center}
 #layoutLogin .lv-cabeza b{padding-left:.42em;letter-spacing:.42em}
@@ -28,14 +27,11 @@
 #layoutAuth .lv-crear em{font-style:normal;color:var(--l)}
 #layoutAuth .lv-legal,#layoutAuth .lv-legal *{font-size:12px!important;color:#8a8f98!important;text-align:center}
 #layoutAuth .lv-legal{margin-top:20px}
-/*V3*/
 body:has(#layoutAuth:not(.hidden)),body:has(#layoutAuth:not(.hidden)) :has(>#layoutAuth),#layoutAuth,#layoutAuth :has(>#layoutLogin){padding:0!important;margin:0!important;max-width:none!important;width:100%!important}
 @media (max-width:480px){#layoutAuth #layoutLogin{width:100vw!important;margin:0 0 0 calc(50% - 50vw)!important}}
 #layoutLogin .lv-cabeza{height:max(230px,30vh)}
 #layoutLogin #lnkOlvidoPin{margin:-6px 0 4px!important}
-/*V4*/
 #layoutAuth,#layoutAuth :has(#layoutLogin){justify-content:flex-start!important;align-content:flex-start!important;padding-top:0!important;top:0!important;transform:none!important}
-/*ANIM*/
 #layoutLogin .lv-cabeza b{animation:lvLetras 1.2s cubic-bezier(.2,.8,.2,1) backwards}
 #layoutLogin .lv-cabeza i{animation:lvRaya .5s ease-out .7s backwards}
 #layoutLogin .lv-cabeza small{animation:lvSube .6s ease-out .9s backwards}
@@ -48,12 +44,10 @@ body:has(#lvIntro) #layoutLogin *{animation-play-state:paused!important}
 @keyframes lvSube{from{opacity:0;transform:translateY(14px)}}
 @keyframes lvPanel{from{opacity:0;transform:translateY(90px)}}
 @keyframes lvEntra{from{opacity:0}}
-/*FOCO*/
 #layoutAuth .card input:not([type=checkbox]):not([type=radio]),#layoutAuth .card select{outline:0;transition:border-color .25s,box-shadow .25s,transform .25s}
 #layoutAuth .card input:not([type=checkbox]):not([type=radio]):focus,#layoutAuth .card select:focus{border-color:#1237e8!important;box-shadow:0 0 0 4px rgba(18,55,232,.18)!important;transform:translateY(-2px)}
 #layoutAuth .lv-et{transition:color .25s,transform .25s}
 #layoutAuth .lv-et:has(+*>input:focus){color:var(--l)!important;transform:translateX(6px)}
-/*ANCHO*/
 @media (min-width:600px){
 html body #layoutAuth{background:linear-gradient(135deg,#1a45ff,#0a1fa8)!important;overflow-y:auto}
 html body #layoutAuth #layoutLogin,html body #layoutAuth #layoutRegistro,html body #layoutAuth #layoutRecuperar{width:92%!important;max-width:460px!important;margin:6vh auto!important;border-radius:32px!important;overflow:hidden}

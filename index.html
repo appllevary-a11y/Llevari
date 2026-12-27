@@ -39,7 +39,7 @@
 <meta property="og:url" content="https://llevari.online/">
 <meta property="og:image" content="https://llevari.online/logo.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Llevari","alternateName":"Llevari App","url":"https://llevari.online/"}</script>
-  <link rel="stylesheet" href="auth-nuevo.css?v=9">
+  <link rel="stylesheet" href="auth-nuevo.css?v=10">
 </head>
 <body>
 <script id="lvZonaJs">
@@ -100,24 +100,28 @@ window.lvVelo = function (color, suave) {
   <div id="appRoot">
 
     <!-- PANTALLA: AUTENTICACIÓN -->
-    <div id="layoutAuth" class="screen full-screen auth-gradient">
+    <div id="layoutAuth" class="screen full-screen">
       <div class="auth-scroll">
 
         <!-- LOGIN -->
         <div id="layoutLogin" class="card">
-          <div class="input-group">
-            <input type="email" id="etLogTelefono" placeholder="Correo electrónico" />
+          <div class="lv-cabeza"><b>LLEVARI</b><i></i><small>Tu antojo, en camino</small></div>
+          <div class="lv-panel">
+            <span class="lv-et">Correo electrónico</span>
+            <div class="input-group"><input type="email" id="etLogTelefono" placeholder="Escribe tu correo" /></div>
+            <span class="lv-et">Contraseña</span>
+            <div class="input-group"><input type="password" id="etLogPin" placeholder="Escribe tu contraseña" /></div>
+            <a href="javascript:void(0)" id="lnkOlvidoPin" class="text-link center" onclick="document.getElementById('layoutLogin').classList.add('hidden'); document.getElementById('layoutRecuperar').classList.remove('hidden');">¿Olvidaste tu contraseña?</a>
+            <button id="btnIniciarSesion" class="btn btn-primary">Iniciar sesión</button>
+            <div class="lv-o">o continúa con</div>
+            <button type="button" class="lv-google"><b>G</b>Continuar con Google</button>
+            <a href="javascript:void(0)" class="text-link center lv-crear">¿No tienes cuenta?&nbsp; <em>Regístrate</em></a>
           </div>
-          <div class="input-group">
-            <input type="password" id="etLogPin" placeholder="Contraseña" />
-          </div>
-          <button id="btnIniciarSesion" class="btn btn-primary">ENTRAR AHORA</button>
-          <a href="javascript:void(0)" id="lnkOlvidoPin" class="text-link center" onclick="document.getElementById('layoutLogin').classList.add('hidden'); document.getElementById('layoutRecuperar').classList.remove('hidden');">¿Olvidaste tu contraseña?</a>
         </div>
 
         <!-- RECUPERAR CONTRASEÑA -->
         <div id="layoutRecuperar" class="card hidden">
-          <h2>Recupera tu contraseña 🔑</h2>
+          <h2>Recupera tu contraseña</h2>
           <p class="card-desc">Escribe el correo de tu cuenta y te enviaremos un enlace.</p>
           <div class="input-group">
             <input type="email" id="etRecCorreo" placeholder="Correo electrónico" />
@@ -129,7 +133,7 @@ window.lvVelo = function (color, suave) {
 
         <!-- REGISTRO: PASO 1 -->
         <div id="layoutRegistro" class="card hidden">
-          <h2>Crea tu cuenta 🚀</h2>
+          <h2>Crea tu cuenta</h2>
           <p class="card-desc">Regístrate rápido y empieza a ordenar.</p>
           
           <div id="layoutRegPaso1">
@@ -162,17 +166,17 @@ window.lvVelo = function (color, suave) {
               <input type="checkbox" id="cbAcepto" />
               <span>Soy mayor de 18 años y acepto los Términos y Condiciones y la Política de Privacidad</span>
             </label>
-            <button id="btnRegPasoSiguiente" class="btn btn-warning">SIGUIENTE ➔</button>
+            <button id="btnRegPasoSiguiente" class="btn btn-warning">SIGUIENTE</button>
             <a href="javascript:void(0)" id="lnkRegVolverLog" class="text-link center" onclick="document.getElementById('layoutRegistro').classList.add('hidden'); document.getElementById('layoutLogin').classList.remove('hidden');">¿Ya tienes una cuenta? Inicia sesión</a>
           </div>
 
           <!-- REGISTRO: PASO 2 -->
           <div id="layoutRegPaso2" class="hidden">
-            <h3>Tus Direcciones 📍</h3>
+            <h3>Tus Direcciones</h3>
             <p class="card-desc">Agrega al menos una dirección para entregas.</p>
             <div id="contDireccionesReg" class="address-list"></div>
             <button id="btnRegNuevaDirMapa" class="btn btn-blue">+ Agregar Nueva Dirección en Mapa</button>
-            <button id="btnRegistrarmeFinal" class="btn btn-success" disabled>FINALIZAR REGISTRO ✅</button>
+            <button id="btnRegistrarmeFinal" class="btn btn-success" disabled>FINALIZAR REGISTRO</button>
             <a href="javascript:void(0)" id="lnkRegVolverPaso1" class="text-link center" onclick="document.getElementById('layoutRegPaso2').classList.add('hidden'); document.getElementById('layoutRegPaso1').classList.remove('hidden');">❮ Volver a datos</a>
           </div>
         </div>
@@ -449,6 +453,6 @@ window.lvVelo = function (color, suave) {
   <script src="app.js?v=1798262064"></script>
 
   <script src="chat.js?v=1794545029"></script>
-  <script src="auth-nuevo.js?v=9" defer></script>
+  <script src="auth-nuevo.js?v=10" defer></script>
 </body>
 </html>

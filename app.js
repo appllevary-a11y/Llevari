@@ -1526,8 +1526,8 @@ function abrirAjustes() {
   m.innerHTML = '<div class="dialog-card">' +
     '<h3 style="margin-bottom:4px">Ajustes ⚙️</h3>' +
     '<p class="card-desc" style="margin-bottom:16px">Información legal de LLEVARI.</p>' +
-    '<button class="btn btn-outline-primary" id="ajTer" style="margin-bottom:12px">📜 Términos y Condiciones</button>' +
-    '<button class="btn btn-outline-primary" id="ajPol" style="margin-bottom:12px">📄 Política de Privacidad</button>' +
+    '<button class="btn btn-outline-primary" id="ajTer" style="margin-bottom:12px">Términos y Condiciones</button>' +
+    '<button class="btn btn-outline-primary" id="ajPol" style="margin-bottom:12px">Política de Privacidad</button>' +
     '<button class="btn btn-muted" id="ajCer">CERRAR</button></div>';
   document.getElementById("ajTer").onclick = () => verLegal("Términos y Condiciones", LEGAL_TERMINOS);
   document.getElementById("ajPol").onclick = () => verLegal("Política de Privacidad", LEGAL_POLITICA);
@@ -2061,7 +2061,7 @@ function verLegal(titulo, texto, desdeAjustes) {
 function filaLinksLegales(centrado) {
   const row = document.createElement("div");
   row.style.cssText = "display:flex;flex-wrap:wrap;justify-content:" + (centrado ? "center" : "flex-start") + ";gap:6px 14px;margin:12px 0";
-  [["📜 Términos y Condiciones", "Términos y Condiciones", LEGAL_TERMINOS], ["📄 Política de Privacidad", "Política de Privacidad", LEGAL_POLITICA]].forEach(x => {
+  [["Términos y Condiciones", "Términos y Condiciones", LEGAL_TERMINOS], ["Política de Privacidad", "Política de Privacidad", LEGAL_POLITICA]].forEach(x => {
     const a = document.createElement("a");
     a.href = "javascript:void(0)";
     a.textContent = x[0];
@@ -2087,8 +2087,8 @@ function abrirAjustes() {
   m.innerHTML = '<div class="dialog-card">' +
     '<h3 style="margin-bottom:4px">Cuenta y legal ⚙️</h3>' +
     '<p class="card-desc" style="margin-bottom:16px">Información legal y de tu cuenta.</p>' +
-    '<button class="btn btn-primary" id="ajPol" style="margin-bottom:10px">📄 Política de Privacidad</button>' +
-    '<button class="btn btn-primary" id="ajTer" style="margin-bottom:10px">📜 Términos y Condiciones</button>' +
+    '<button class="btn btn-primary" id="ajPol" style="margin-bottom:10px">Política de Privacidad</button>' +
+    '<button class="btn btn-primary" id="ajTer" style="margin-bottom:10px">Términos y Condiciones</button>' +
     '<button class="btn btn-blue" id="ajCon" style="margin-bottom:10px">✉️ Contacto y soporte</button>' +
     '<p class="sub-muted" style="margin:8px 0 12px;line-height:1.4">Si eliminas tu cuenta se borran tu perfil, direcciones, historial de pedidos y mensajes del chat. Los pedidos en los registros del local se conservan solo de forma anonimizada.</p>' +
     '<button class="btn btn-danger" id="ajEli" style="margin-bottom:10px">🗑 Eliminar mi cuenta</button>' +
