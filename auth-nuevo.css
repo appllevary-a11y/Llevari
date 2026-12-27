@@ -53,3 +53,9 @@ body:has(#lvIntro) #layoutLogin *{animation-play-state:paused!important}
 #layoutAuth .card input:not([type=checkbox]):not([type=radio]):focus,#layoutAuth .card select:focus{border-color:#1237e8!important;box-shadow:0 0 0 4px rgba(18,55,232,.18)!important;transform:translateY(-2px)}
 #layoutAuth .lv-et{transition:color .25s,transform .25s}
 #layoutAuth .lv-et:has(+*>input:focus){color:var(--l)!important;transform:translateX(6px)}
+/*ANCHO*/
+@media (min-width:600px){
+html body #layoutAuth{background:linear-gradient(135deg,#1a45ff,#0a1fa8)!important;overflow-y:auto}
+html body #layoutAuth #layoutLogin,html body #layoutAuth #layoutRegistro,html body #layoutAuth #layoutRecuperar{width:92%!important;max-width:460px!important;margin:6vh auto!important;border-radius:32px!important;overflow:hidden}
+#layoutLogin .lv-cabeza{height:220px}
+}

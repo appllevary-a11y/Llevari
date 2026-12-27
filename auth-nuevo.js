@@ -103,6 +103,7 @@
   var login = document.getElementById("layoutLogin");
   function subir() {
     if (!login.offsetParent) return;
+    if (innerWidth >= 600) { login.style.removeProperty("margin-top"); return; }
     var actual = parseFloat(login.style.marginTop) || 0;
     var hueco = login.getBoundingClientRect().top + window.scrollY;
     if (Math.abs(hueco) > 1) login.style.setProperty("margin-top", (actual - hueco) + "px", "important");
