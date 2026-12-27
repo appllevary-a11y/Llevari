@@ -211,3 +211,121 @@
     if (primero) { ev.preventDefault(); ev.stopImmediatePropagation(); primero.focus(); }
   }, true);
 })();
+
+/*RECUPERA*/
+(function () {
+  var API = "https://us-central1-llevari.cloudfunctions.net/";
+  var caja, q = function (s) { return caja.querySelector(s); };
+  var paso, correo, codigo, ocupado, reloj, avisoT;
+  function llamar(nombre, data) {
+    return fetch(API + nombre, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ data: data }) })
+      .then(function (r) {
+        if (r.ok) return "";
+        return r.json().then(function (j) { return j.error.message.replace("Codigo", "Código"); });
+      })
+      .catch(function () { return "Sin conexión, intenta de nuevo"; });
+  }
+  function guardado() { try { return JSON.parse(localStorage.getItem("llvCod")) || {}; } catch (e) { return {}; } }
+  function guardar(v) { try { v ? localStorage.setItem("llvCod", JSON.stringify(v)) : localStorage.removeItem("llvCod"); } catch (e) {} }
+  function aviso(t) {
+    var a = q(".rc-aviso"); a.textContent = "⚠  " + t; a.hidden = false;
+    clearTimeout(avisoT); avisoT = setTimeout(function () { a.hidden = true; }, 4500);
+  }
+  function pintar() {
+    var v = q(".rc-cod").value;
+    caja.querySelectorAll(".rc-cajas b").forEach(function (b, i) { b.textContent = v.charAt(i); b.classList.toggle("act", i === v.length); });
+  }
+  function ver(n, sub) {
+    paso = n;
+    q("h2").textContent = ["Recupera tu contraseña", "Pon el código", "Nueva contraseña"][n - 1];
+    q("p").textContent = sub;
+    q(".rc-mail").hidden = n !== 1;
+    q(".rc-zona").hidden = n !== 2;
+    q(".rc-claves").hidden = n !== 3;
+    q(".rc-ok").textContent = ["Enviar código", "Verificar código", "Guardar contraseña"][n - 1];
+    q(".rc-ok").disabled = false;
+    q(".rc-aviso").hidden = true;
+    if (n === 2) { q(".rc-cod").value = ""; pintar(); q(".rc-cod").focus(); tiempo(); }
+  }
+  function tiempo() {
+    if (paso !== 2) return;
+    var r = (guardado().vence || 0) - Date.now();
+    q(".rc-barra i").style.width = Math.max(0, Math.min(100, r / 6000)) + "%";
+    if (r > 0) q(".rc-reloj").textContent = "Vence en " + Math.floor(r / 60000) + ":" + ("0" + Math.floor(r / 1000) % 60).slice(-2);
+    else { q(".rc-reloj").textContent = "El código venció. Toca Cancelar y pide otro."; q(".rc-ok").disabled = true; }
+  }
+  function cerrar(olvidar) {
+    if (olvidar) guardar(null);
+    clearInterval(reloj);
+    if (window.visualViewport) visualViewport.removeEventListener("resize", ajustar);
+    caja.remove(); caja = null;
+  }
+  function ajustar() { if (caja) { caja.style.height = visualViewport.height + "px"; caja.style.top = visualViewport.offsetTop + "px"; } }
+  function enviar() {
+    if (ocupado) return;
+    var data = {};
+    if (paso === 1) {
+      var m = q(".rc-mail").value.trim().toLowerCase();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)) return aviso("Escribe tu correo");
+      correo = m;
+    } else if (paso === 2) {
+      codigo = q(".rc-cod").value;
+      if (codigo.length !== 6) return aviso("El código tiene 6 números");
+      data.codigo = codigo;
+    } else {
+      var a = q(".rc-c1").value.trim(), b = q(".rc-c2").value.trim();
+      if (a.length < 6 || a !== b) return aviso("Deben coincidir y tener mínimo 6 caracteres");
+      data.codigo = codigo; data.clave = a;
+    }
+    data.correo = correo;
+    var ok = q(".rc-ok"), texto = ok.textContent, mia = caja;
+    ocupado = true; ok.disabled = true; ok.textContent = "Espera...";
+    llamar(paso === 1 ? "pedirCodigoCliente" : "cambiarConCodigoCliente", data).then(function (error) {
+      ocupado = false;
+      if (caja !== mia) return;
+      ok.disabled = false; ok.textContent = texto;
+      if (error) {
+        aviso(error);
+        if (paso === 2) { q(".rc-zona").classList.add("mal"); setTimeout(function () { if (caja !== mia) return; q(".rc-zona").classList.remove("mal"); q(".rc-cod").value = ""; pintar(); }, 900); }
+        return;
+      }
+      if (paso === 1) {
+        guardar({ correo: correo, vence: Date.now() + 600000 });
+        ver(2, "Si tu cuenta existe, te llegó a " + correo + ". Revisa también Spam.");
+      } else if (paso === 2) {
+        ok.disabled = true; ok.textContent = "Código correcto"; q(".rc-zona").classList.add("bien");
+        setTimeout(function () { if (caja === mia) ver(3, "Mínimo 6 caracteres"); }, 800);
+      } else {
+        var campo = document.querySelector("#layoutLogin input:not([type=password])");
+        if (campo) campo.value = correo;
+        cerrar(true);
+        alert("Listo, inicia sesión con tu nueva contraseña");
+      }
+    });
+  }
+  function abrir() {
+    if (caja) return;
+    caja = document.createElement("div");
+    caja.id = "llvRec";
+    caja.innerHTML = '<div class="rc-hoja"><h2></h2><p></p>' +
+      '<input class="rc-mail" type="email" placeholder="Correo electrónico" autocomplete="email">' +
+      '<div class="rc-zona"><div class="rc-reloj"></div><div class="rc-barra"><i></i></div><div class="rc-cajas"><b></b><b></b><b></b><b></b><b></b><b></b><input class="rc-cod" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></div></div>' +
+      '<div class="rc-claves"><input class="rc-c1" type="password" placeholder="Nueva contraseña"><input class="rc-c2" type="password" placeholder="Repite la contraseña"></div>' +
+      '<div class="rc-aviso"></div><button type="button" class="rc-ok"></button><button type="button" class="rc-no">Cancelar</button></div>';
+    document.body.appendChild(caja);
+    var previo = document.querySelector("#layoutLogin input:not([type=password])");
+    if (previo && previo.value.indexOf("@") > 0) q(".rc-mail").value = previo.value.trim();
+    q(".rc-ok").onclick = enviar;
+    q(".rc-no").onclick = function () { cerrar(true); };
+    q(".rc-cod").oninput = function () { this.value = this.value.replace(/\D/g, "").slice(0, 6); pintar(); if (this.value.length === 6) enviar(); };
+    var g = guardado();
+    if (g.vence > Date.now()) { correo = g.correo; ver(2, "Usa el código que te llegó a " + correo + ". Revisa también Spam."); }
+    else ver(1, "Te enviaremos un código a tu correo");
+    reloj = setInterval(tiempo, 500);
+    if (window.visualViewport) { visualViewport.addEventListener("resize", ajustar); ajustar(); }
+  }
+  document.addEventListener("click", function (ev) {
+    if (!ev.target.closest("#lnkOlvidoPin")) return;
+    ev.preventDefault(); ev.stopImmediatePropagation(); abrir();
+  }, true);
+})();
