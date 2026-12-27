@@ -137,3 +137,34 @@
     } catch (e) { firebase.auth().signOut(); }
   });
 })();
+
+/*VIGIA*/
+(function () {
+  var au = firebase.auth(), actual = "", soltar = null;
+  function vive(d) { var x = d.data(); return !!(d.exists && x && (x.nombre || x.correo)); }
+  function revisar() {
+    var tel = au.currentUser ? localStorage.getItem("telefono") || "" : "";
+    if (tel === actual) return;
+    if (soltar) soltar();
+    soltar = null;
+    actual = tel;
+    if (!tel) return;
+    var ref = firebase.firestore().collection("clientes").doc(tel);
+    soltar = ref.onSnapshot({ includeMetadataChanges: true }, function (d) {
+      if (vive(d) || d.metadata.fromCache) return;
+      setTimeout(async function () {
+        try {
+          var s = await ref.get({ source: "server" });
+          if (vive(s) || tel !== actual) return;
+          if (soltar) soltar();
+          if (s.exists) await ref.delete().catch(function () {});
+          await au.signOut();
+          localStorage.clear();
+          alert("Tu cuenta fue eliminada");
+          location.reload();
+        } catch (e) {}
+      }, 3000);
+    }, function () { actual = ""; });
+  }
+  setInterval(revisar, 2000);
+})();
