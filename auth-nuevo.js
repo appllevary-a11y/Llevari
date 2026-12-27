@@ -97,3 +97,26 @@
     if (e) ver.observe(e);
   });
 })();
+
+/*OJO*/
+["etLogPin", "etRegPin"].forEach(function (id) {
+  var i = document.getElementById(id);
+  if (!i) return;
+  var b = document.createElement("button");
+  b.type = "button";
+  b.className = "lv-ojo";
+  b.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><g class="a"><path d="M2 12C5 6.500 8.500 5 12 5s7 1.500 10 7c-3 5.500-6.500 7-10 7S5 17.500 2 12Z"/><circle cx="12" cy="12" r="3.500" fill="currentColor"/><circle cx="13.300" cy="10.700" r="1.100" fill="#fff" stroke="none"/></g><g class="c"><path d="M3 10c2.500 3.500 5.500 5 9 5s6.500-1.500 9-5M12 15v3.500M7 13.800l-1.800 3M17 13.800l1.800 3"/></g></svg>';
+  function pintar() {
+    var oculta = i.type === "password";
+    b.classList.toggle("oculta", oculta);
+    b.setAttribute("aria-label", oculta ? "Mostrar contraseña" : "Ocultar contraseña");
+  }
+  b.onclick = function () {
+    i.type = i.type === "password" ? "text" : "password";
+    pintar();
+    if (b.firstChild.animate) b.firstChild.animate([{ transform: "scaleY(.2)" }, { transform: "scaleY(1)" }], 180);
+  };
+  i.parentNode.style.position = "relative";
+  i.parentNode.appendChild(b);
+  pintar();
+});

@@ -41,3 +41,9 @@ html body #layoutAuth{background:linear-gradient(135deg,#1a45ff,#0a1fa8)!importa
 html body #layoutAuth #layoutLogin,html body #layoutAuth #layoutRegistro,html body #layoutAuth #layoutRecuperar{width:92%!important;max-width:460px!important;margin:6vh auto!important;border-radius:32px!important;overflow:hidden}
 #layoutLogin .lv-cabeza{height:220px}
 }
+
+/*OJO*/
+#layoutAuth .lv-ojo{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:42px;height:40px;padding:0;border:0;border-radius:16px 16px 16px 5px;background:rgba(18,55,232,.09);color:var(--l);display:flex;align-items:center;justify-content:center}
+#layoutAuth .lv-ojo .c,#layoutAuth .lv-ojo.oculta .a{display:none}
+#layoutAuth .lv-ojo.oculta .c{display:inline}
+#layoutAuth #etLogPin,#layoutAuth #etRegPin{width:100%;box-sizing:border-box;padding-right:60px!important}
