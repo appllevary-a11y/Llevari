@@ -420,27 +420,6 @@ async function enviarRecuperacion() {
   }
 }
 
-async function validarPaso1Registro() {
-  const n = document.getElementById("etRegNombre").value.trim();
-  const c = document.getElementById("etRegCorreo").value.trim().toLowerCase();
-  const telNum = document.getElementById("etRegTelefono").value.trim();
-  const p = document.getElementById("etRegPin").value;
-  const cb = document.getElementById("cbAcepto").checked;
-
-  if (!n || !c || !telNum || !p) return alert("Completa todos los campos");
-  if (!cb) return alert("Debes aceptar los términos y la política");
-  if (p.length < 6) return alert("La contraseña debe tener al menos 6 caracteres");
-
-  const telF = document.getElementById("spRegPais").value + telNum;
-  const docTel = await db.collection("clientes").doc(telF).get();
-  if (docTel.exists) return alert("Teléfono ya registrado");
-
-  const snapEmail = await db.collection("clientes").where("correo", "==", c).get();
-  if (!snapEmail.empty) return alert("Correo ya registrado");
-
-  document.getElementById("layoutRegPaso1").classList.add("hidden");
-  document.getElementById("layoutRegPaso2").classList.remove("hidden");
-}
 
 function abrirMapaNuevaDireccion() {
   document.getElementById("layoutAuth").classList.add("hidden");
