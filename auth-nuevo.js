@@ -54,3 +54,42 @@
     if (au.currentUser) au.signOut();
   });
 })();
+/*V2*/
+(function () {
+  var login = document.getElementById("layoutLogin"), auth = document.getElementById("layoutAuth");
+  if (!login || !auth) return;
+  var otras = ["layoutRegistro", "layoutRecuperar"].map(function (i) { return document.getElementById(i); });
+  for (var x = login; x && x !== auth; x = x.parentNode) {
+    for (var s = x.previousElementSibling; s; s = s.previousElementSibling) {
+      if (!otras.some(function (o) { return o && (s === o || s.contains(o)); })) s.style.setProperty("display", "none", "important");
+    }
+    if (x !== login) { x.style.setProperty("padding", "0", "important"); x.style.setProperty("margin", "0 auto", "important"); x.style.setProperty("width", "100%", "important"); }
+  }
+  auth.style.setProperty("padding", "0", "important");
+
+  var cab = login.querySelector(".lv-cabeza");
+  cab.insertBefore(document.createElement("i"), cab.querySelector("small"));
+  var panel = document.createElement("div");
+  panel.className = "lv-panel";
+  while (cab.nextSibling) panel.appendChild(cab.nextSibling);
+  login.appendChild(panel);
+
+  [["etLogTelefono", "Correo electrónico", "Escribe tu correo"], ["etLogPin", "Contraseña", "Escribe tu contraseña"]].forEach(function (c) {
+    var i = document.getElementById(c[0]), t = document.createElement("span");
+    t.className = "lv-et";
+    t.textContent = c[1];
+    i.placeholder = c[2];
+    i.parentNode.parentNode.insertBefore(t, i.parentNode);
+  });
+  document.getElementById("btnIniciarSesion").textContent = "Iniciar sesión";
+  panel.querySelector(".lv-google").innerHTML = "<b>G</b>Continuar con Google";
+  panel.querySelector(".lv-crear").innerHTML = "¿No tienes cuenta?&nbsp; <em>Regístrate</em>";
+
+  setTimeout(function () {
+    var a = Array.prototype.find.call(panel.querySelectorAll("a,button,span"), function (e) { return /Términos/.test(e.textContent); });
+    if (!a) return;
+    var caja = a.parentNode === panel ? a : a.parentNode;
+    caja.classList.add("lv-legal");
+    panel.appendChild(caja);
+  }, 600);
+})();

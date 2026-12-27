@@ -11,3 +11,21 @@
 #layoutLogin>h2,#layoutLogin>.card-desc,#lnkIrRegistro{display:none!important}
 #layoutAuth .lv-o{text-align:center;opacity:.6;margin:16px 0}
 #layoutAuth .lv-google{width:100%;min-height:54px;border-radius:28px;border:1px solid var(--b);background:var(--f);color:var(--t);font:600 16px sans-serif}
+/*V2*/
+#layoutLogin{padding:0!important;margin:0 auto!important;width:100%!important;max-width:480px!important;border-radius:0!important}
+#layoutLogin .lv-cabeza{border-radius:0;margin:0;padding:0 16px 32px;height:max(242px,34vh);box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#layoutLogin .lv-cabeza b{padding-left:.42em;letter-spacing:.42em}
+#layoutLogin .lv-cabeza i{width:36px;height:2px;background:#fff;margin:8px 0 12px}
+#layoutLogin .lv-panel{position:relative;margin-top:-32px;background:var(--f);border-radius:36px 36px 0 0;padding:28px 24px 24px}
+#layoutLogin .input-group{margin:8px 0 16px!important}
+#layoutLogin .input-group input{width:100%;box-sizing:border-box}
+#layoutAuth #layoutLogin .lv-et{display:block;font-size:15px;color:var(--t)!important;text-align:left}
+#layoutLogin #lnkOlvidoPin{display:block;text-align:right!important;margin:0 0 8px!important;padding:4px 0 12px}
+#layoutLogin #btnIniciarSesion{width:100%;font:700 16px sans-serif!important;text-transform:none!important;letter-spacing:0!important}
+#layoutAuth .lv-o{display:flex;align-items:center;gap:12px;font-size:13px}
+#layoutAuth .lv-o:before,#layoutAuth .lv-o:after{content:"";flex:1;height:1px;background:currentColor;opacity:.5}
+#layoutAuth .lv-google b{color:#1a73e8;font-size:22px;margin-right:12px;vertical-align:-1px}
+#layoutAuth .lv-crear{display:block;margin-top:20px;color:#8a8f98!important}
+#layoutAuth .lv-crear em{font-style:normal;color:var(--l)}
+#layoutAuth .lv-legal,#layoutAuth .lv-legal *{font-size:12px!important;color:#8a8f98!important;text-align:center}
+#layoutAuth .lv-legal{margin-top:20px}
