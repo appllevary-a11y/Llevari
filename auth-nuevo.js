@@ -3,6 +3,10 @@
   if (!login || !auth) return;
   var $ = function (id) { return document.getElementById(id); };
   async function entrar() {
+    /*SINMEZCLA*/
+    try { localStorage.clear(); } catch (e) {}
+    try { miTelefono = ""; miNombre = ""; miDireccionDesc = ""; } catch (e) {}
+    try { listaDireccionesReg.length = 0; indiceDireccionSeleccionada = -1; actualizarListaDireccionesReg(); } catch (e) {}
     var g = new firebase.auth.GoogleAuthProvider();
     g.setCustomParameters({ prompt: "select_account" });
     try {
