@@ -35,3 +35,16 @@ body:has(#layoutAuth:not(.hidden)),body:has(#layoutAuth:not(.hidden)) :has(>#lay
 #layoutLogin #lnkOlvidoPin{margin:-6px 0 4px!important}
 /*V4*/
 #layoutAuth,#layoutAuth :has(#layoutLogin){justify-content:flex-start!important;align-content:flex-start!important;padding-top:0!important;top:0!important;transform:none!important}
+/*ANIM*/
+#layoutLogin .lv-cabeza b{animation:lvLetras 1.2s cubic-bezier(.2,.8,.2,1) backwards}
+#layoutLogin .lv-cabeza i{animation:lvRaya .5s ease-out .7s backwards}
+#layoutLogin .lv-cabeza small{animation:lvSube .6s ease-out .9s backwards}
+#layoutLogin .lv-panel{animation:lvPanel .8s cubic-bezier(.2,.8,.2,1) .25s backwards}
+#layoutRegistro:not(.hidden),#layoutRecuperar:not(.hidden),#layoutRegPaso1:not(.hidden),#layoutRegPaso2:not(.hidden){animation:lvSube .35s ease-out backwards}
+#layoutAppMain:not(.hidden){animation:lvEntra .3s ease-out}
+body:has(#lvIntro) #layoutLogin *{animation-play-state:paused!important}
+@keyframes lvLetras{from{opacity:0;letter-spacing:.8em}}
+@keyframes lvRaya{from{transform:scaleX(0)}}
+@keyframes lvSube{from{opacity:0;transform:translateY(14px)}}
+@keyframes lvPanel{from{opacity:0;transform:translateY(90px)}}
+@keyframes lvEntra{from{opacity:0}}
