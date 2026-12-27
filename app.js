@@ -122,15 +122,15 @@ function calcularTarifa(kmReal, subtotal, ext) {
   const pago = cfgPagoKm[kmCobro - KM_MIN] || 40;
   const cubrir = pago + cfgGanancia;
   const pMax = Math.max.apply(null, [0].concat(cfgPagoKm)); const envio = pMax > 0 ? Math.min(cfgEnvioMax, Math.round(cfgEnvioMax * pago / pMax)) : cfgEnvioMax;
-  const base = cubrir;
+  const envioF = Math.min(cubrir + envio, cfgEnvioMax), base = cubrir + envio - envioF;
   const minimo = kmCobro >= cfgKmMinimo ? cfgMinimoLargo : 0;
   const sb = Math.max(0, subtotal - (Number(ext) || 0));
   const maximo = Math.round(sb * cfgTopePct / 100.0);
-  const holgura = Math.max(0, maximo - base);
+  const holgura = Math.max(0, maximo - cubrir);
   const extra = Math.min(holgura, Math.round(sb * cfgExtraPct / 100.0));
   const aumento = base + extra;
   const ganancia = cfgGanancia + extra;
-  return { kmCobro, pago, envio, base, minimo, extra, aumento, ganancia };
+  return { kmCobro, pago, envio: envioF, base, minimo, extra, aumento, ganancia };
 }
 
 function kmHaciaSync(rLat, rLon) {
@@ -160,7 +160,7 @@ function escucharTarifas() {
     if (!doc.exists) return;
     const d = doc.data();
     if (d.tope_aumento_pct) cfgTopePct = d.tope_aumento_pct;
-    if (d.envio_visible_max) cfgEnvioMax = d.envio_visible_max;
+    if (d.envio_visible_max != null) cfgEnvioMax = d.envio_visible_max;
     if (d.ganancia_pedido) cfgGanancia = d.ganancia_pedido;
     if (d.ganancia_extra_pct) cfgExtraPct = d.ganancia_extra_pct;
     if (d.pedido_minimo) cfgMinimoLargo = d.pedido_minimo;
