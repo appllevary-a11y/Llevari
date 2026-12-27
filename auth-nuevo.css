@@ -8,7 +8,6 @@
 #layoutAuth .lv-cabeza{background:linear-gradient(135deg,#1a45ff,#0a1fa8);border-radius:28px 28px 28px 8px;padding:40px 16px;margin-bottom:22px;text-align:center}
 #layoutAuth .lv-cabeza b{display:block;color:#fff;font:400 34px sans-serif;letter-spacing:.4em}
 #layoutAuth .lv-cabeza small{color:#c7d2fe;font-size:15px}
-#layoutLogin>h2,#layoutLogin>.card-desc,#lnkIrRegistro{display:none!important}
 #layoutAuth .lv-o{text-align:center;opacity:.6;margin:16px 0}
 #layoutAuth .lv-google{width:100%;min-height:54px;border-radius:28px;border:1px solid var(--b);background:var(--f);color:var(--t);font:600 16px sans-serif}
 /*V2*/
@@ -32,7 +31,6 @@
 /*V3*/
 body:has(#layoutAuth:not(.hidden)),body:has(#layoutAuth:not(.hidden)) :has(>#layoutAuth),#layoutAuth,#layoutAuth :has(>#layoutLogin){padding:0!important;margin:0!important;max-width:none!important;width:100%!important}
 @media (max-width:480px){#layoutAuth #layoutLogin{width:100vw!important;margin:0 0 0 calc(50% - 50vw)!important}}
-#layoutLogin h2,#layoutLogin .card-desc{display:none!important}
 #layoutLogin .lv-cabeza{height:max(230px,30vh)}
 #layoutLogin #lnkOlvidoPin{margin:-6px 0 4px!important}
 /*V4*/

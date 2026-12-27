@@ -37,7 +37,7 @@
 <meta property="og:url" content="https://llevari.online/">
 <meta property="og:image" content="https://llevari.online/logo.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Llevari","alternateName":"Llevari App","url":"https://llevari.online/"}</script>
-  <link rel="stylesheet" href="auth-nuevo.css?v=4">
+  <link rel="stylesheet" href="auth-nuevo.css?v=5">
 </head>
 <body>
 <script id="lvZonaJs">
@@ -100,15 +100,9 @@ window.lvVelo = function (color, suave) {
     <!-- PANTALLA: AUTENTICACIÓN -->
     <div id="layoutAuth" class="screen full-screen auth-gradient">
       <div class="auth-scroll">
-        <div class="brand-header">
-          <h1 class="brand-title">🛵 LLEVARI</h1>
-          <p class="brand-subtitle">Tus antojos favoritos a la puerta</p>
-        </div>
 
         <!-- LOGIN -->
         <div id="layoutLogin" class="card">
-          <h2>¡Hola de nuevo! 👋</h2>
-          <p class="card-desc">Inicia sesión para continuar con tus pedidos.</p>
           <div class="input-group">
             <input type="email" id="etLogTelefono" placeholder="Correo electrónico" />
           </div>
@@ -117,7 +111,6 @@ window.lvVelo = function (color, suave) {
           </div>
           <button id="btnIniciarSesion" class="btn btn-primary">ENTRAR AHORA</button>
           <a href="javascript:void(0)" id="lnkOlvidoPin" class="text-link center" onclick="document.getElementById('layoutLogin').classList.add('hidden'); document.getElementById('layoutRecuperar').classList.remove('hidden');">¿Olvidaste tu contraseña?</a>
-          <a href="javascript:void(0)" id="lnkIrRegistro" class="text-link center" onclick="document.getElementById('layoutLogin').classList.add('hidden'); document.getElementById('layoutRegistro').classList.remove('hidden');">¿No tienes cuenta? Regístrate aquí</a>
         </div>
 
         <!-- RECUPERAR CONTRASEÑA -->
@@ -454,6 +447,6 @@ window.lvVelo = function (color, suave) {
   <script src="app.js?v=1798262064"></script>
 
   <script src="chat.js?v=1794545029"></script>
-  <script src="auth-nuevo.js?v=4" defer></script>
+  <script src="auth-nuevo.js?v=5" defer></script>
 </body>
 </html>
