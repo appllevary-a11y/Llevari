@@ -168,3 +168,46 @@
   }
   setInterval(revisar, 2000);
 })();
+
+/*PERFIL-VALIDA*/
+(function () {
+  var LARGO = { "+504": 8, "+503": 8, "+502": 8, "+52": 10, "+1": 10 };
+  var $ = function (id) { return document.getElementById(id); };
+  var largo = function () { return LARGO[$("spRegPais").value] || 8; };
+  var CAMPOS = [
+    ["etRegNombre", ".input-group", function (e) { return e.value.trim() ? "" : "Completa tu nombre"; }],
+    ["etRegTelefono", ".phone-row", function (e) { return !e.value ? "Rellena tu número de teléfono" : e.value.length === largo() ? "" : "El número debe tener " + largo() + " dígitos"; }],
+    ["etRegPin", ".input-group", function (e) { return e.value.length >= 6 ? "" : "Crea una contraseña de mínimo 6 caracteres"; }],
+    ["cbAcepto", ".checkbox-row", function (e) { return e.checked ? "" : "Marca esta casilla para continuar"; }]
+  ];
+  function marca(id, caja, texto) {
+    var e = $(id), c = e.closest(caja), m = $("err-" + id);
+    (id === "cbAcepto" ? c : e).classList.toggle("lv-mal", !!texto);
+    if (!texto) { if (m) m.remove(); return; }
+    if (!m) { m = document.createElement("div"); m.id = "err-" + id; m.className = "lv-error"; c.insertAdjacentElement("afterend", m); }
+    m.textContent = texto;
+  }
+  function limpiaNumero() {
+    var e = $("etRegTelefono"), n = e.value.replace(/\D/g, ""), cod = $("spRegPais").value.slice(1);
+    if (n.length > largo() && n.indexOf(cod) === 0) n = n.slice(cod.length);
+    e.value = n.slice(0, largo());
+  }
+  function alEscribir(ev) {
+    var id = ev.target.id;
+    if (id === "etRegTelefono" || id === "spRegPais") { limpiaNumero(); marca("etRegTelefono", ".phone-row", ""); return; }
+    CAMPOS.forEach(function (c) { if (c[0] === id) marca(id, c[1], ""); });
+  }
+  document.addEventListener("input", alEscribir, true);
+  document.addEventListener("change", alEscribir, true);
+  document.addEventListener("click", function (ev) {
+    if (!ev.target.closest("#btnRegPasoSiguiente")) return;
+    limpiaNumero();
+    var primero = null;
+    CAMPOS.forEach(function (c) {
+      var t = c[2]($(c[0]));
+      marca(c[0], c[1], t);
+      if (t && !primero) primero = $(c[0]);
+    });
+    if (primero) { ev.preventDefault(); ev.stopImmediatePropagation(); primero.focus(); }
+  }, true);
+})();

@@ -75,3 +75,5 @@ html body #layoutAuth #layoutLogin,html body #layoutAuth #layoutRegistro,html bo
 #layoutAuth #layoutRegistro #btnRegPasoSiguiente{width:100%;border-radius:14px!important;background:linear-gradient(90deg,#1237e8,#3d6bff)!important;font:700 16px sans-serif!important;text-transform:none!important}
 #layoutAuth #layoutRegistro #lnkRegVolverLog{display:block;margin-top:22px}
 @media (max-width:480px){/*PERFIL-ANCHO*/#layoutAuth #layoutRegistro{width:100vw!important;margin:0 0 0 calc(50% - 50vw)!important}}
+#layoutAuth #layoutRegistro .lv-mal{border:2px solid #f4516c!important}
+#layoutAuth #layoutRegistro .lv-error{color:#f4607a;font-size:13px;margin:-6px 0 12px 10px;text-align:left}
