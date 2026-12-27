@@ -93,3 +93,8 @@
     panel.appendChild(caja);
   }, 600);
 })();
+/*V3*/
+(function () {
+  var o = document.getElementById("lnkOlvidoPin"), b = document.getElementById("btnIniciarSesion");
+  if (o && b) b.parentNode.insertBefore(o, b);
+})();

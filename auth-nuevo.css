@@ -29,3 +29,9 @@
 #layoutAuth .lv-crear em{font-style:normal;color:var(--l)}
 #layoutAuth .lv-legal,#layoutAuth .lv-legal *{font-size:12px!important;color:#8a8f98!important;text-align:center}
 #layoutAuth .lv-legal{margin-top:20px}
+/*V3*/
+body:has(#layoutAuth:not(.hidden)),body:has(#layoutAuth:not(.hidden)) :has(>#layoutAuth),#layoutAuth,#layoutAuth :has(>#layoutLogin){padding:0!important;margin:0!important;max-width:none!important;width:100%!important}
+@media (max-width:480px){#layoutAuth #layoutLogin{width:100vw!important;margin:0 0 0 calc(50% - 50vw)!important}}
+#layoutLogin h2,#layoutLogin .card-desc{display:none!important}
+#layoutLogin .lv-cabeza{height:max(230px,30vh)}
+#layoutLogin #lnkOlvidoPin{margin:-6px 0 4px!important}
