@@ -3945,3 +3945,8 @@ html body input, html body textarea{-webkit-user-select:text !important;user-sel
 
 /* LLV-SIN-LUZ */
 #colUbi::before{content:none!important;animation:none!important}
+/* LLV-EXTRA */
+.llv-cu{margin-left:6px;font-size:14px;font-weight:500;color:#7a8199}
+.llv-extra{display:block;width:max-content;margin-top:8px;padding:6px 12px;border-radius:99px;background:#eaf0ff;color:#0028ff;font-size:13px;font-weight:600}
+.llv-extra[data-n="1"]{animation:llvExtra .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes llvExtra{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
