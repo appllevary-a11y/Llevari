@@ -5461,7 +5461,7 @@ function llvGuiaAndroid() {
     const r = totales();
     const rp = pintarPrecios();
     const m = rp.items[0], q = currentDishQty;
-    (function(){var d=$("modalDishPrice"),x=q>1?extrasMain():0,n=d.dataset.x!=String(x);d.dataset.x=x;d.innerHTML=htmlPrecio((m.solo-x)/q,(r.totProd-x)/q)+(q>1?"<span class=llv-cu>c/u</span>":"")+(x?"<span class=llv-extra data-n="+(n?1:0)+">+ L. "+x+" en extras</span>":"");})();
+    (function(){var d=$("modalDishPrice"),x=q>1?extrasMain():0,p=(m.mostrado-x)/q,u=q>1?T(currentDishBasePrice,0).totProd:0,a=u>p?Math.floor((1-p/u)*100+1e-9):0,n=d.dataset.x!=String(x),k=d.dataset.a!=String(a);d.dataset.x=x;d.dataset.a=a;d.innerHTML=htmlPrecio((m.solo-x)/q,p)+(q>1?"<span class=llv-cu>c/u</span>":"")+(a>0?"<span class=llv-ahorro data-n="+(k?1:0)+">Ahorras "+a+"% por llevar "+q+"</span>":"")+(x?"<span class=llv-extra data-n="+(n?1:0)+">+ L. "+x+" en extras</span>":"");})();
     $("modalDishSubtotal").textContent = "L. " + r.totProd;
     $("btnDishAddToCart").textContent = "Agregar L. " + r.totProd;
     try { pintarResumen(r, rp); } catch (e) {}
