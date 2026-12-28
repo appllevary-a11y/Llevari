@@ -8718,7 +8718,14 @@ function llvAzar(p) { var m = window.llvMezcla || (window.llvMezcla = {}), k = p
     document.querySelectorAll("img").forEach(function (i) { if (!i.dataset.llvv && !i.closest("#llvVista") && (i.offsetWidth >= 70 || !i.complete)) agregar(i); });
     sincronizar();
   }
-  function pedir() { if (!raf) raf = requestAnimationFrame(revisar); }
+  function pedir() {}
+  /* LLV-TOQUE: vista previa al tocar la foto */
+  document.addEventListener("click", function (e) {
+    var i = e.target;
+    if (!i || i.tagName !== "IMG" || i.offsetWidth < 70 || i.closest("#llvVista,.hero-slider-wrap,.leaflet-container,.maplibregl-map")) return;
+    e.stopPropagation(); e.preventDefault();
+    abrir(i.currentSrc || i.src);
+  }, true);
   try { new MutationObserver(pedir).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "src"] }); } catch (e) {}
   window.addEventListener("load", pedir);
   setTimeout(pedir, 600);
