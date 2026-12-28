@@ -8630,7 +8630,7 @@ function llvAzar(p) { var m = window.llvMezcla || (window.llvMezcla = {}), k = p
   function cerrar() { if (!ov) return; limpiar(); if (histOn) { histOn = false; try { history.back(); } catch (e) {} } }
   function dist(a, b) { return Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY); }
   function abrir(src) {
-    if (!src || ov) return;
+    if (ov && !ov.isConnected) { limpiar(); histOn = false; } if (!src || ov) return;
     S = 1; TX = 0; TY = 0; mode = ""; lastTap = 0;
     ov = document.createElement("div");
     ov.id = "llvVista";
