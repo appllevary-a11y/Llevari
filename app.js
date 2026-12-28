@@ -5461,7 +5461,7 @@ function llvGuiaAndroid() {
     const r = totales();
     const rp = pintarPrecios();
     const m = rp.items[0], q = currentDishQty;
-    $("modalDishPrice").innerHTML = htmlPrecio((m.solo + r.totProd - m.mostrado) / q, r.totProd / q) + (q > 1 ? " c/u" : "");
+    $("modalDishPrice").innerHTML = htmlPrecio((m.solo - (q > 1 ? extrasMain() : 0)) / q, (r.totProd - (q > 1 ? extrasMain() : 0)) / q) + (q > 1 ? " c/u" + (extrasMain() ? " + L. " + extrasMain() + " extra" : "") : "");
     $("modalDishSubtotal").textContent = "L. " + r.totProd;
     $("btnDishAddToCart").textContent = "Agregar L. " + r.totProd;
     try { pintarResumen(r, rp); } catch (e) {}
