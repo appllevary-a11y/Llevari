@@ -10004,7 +10004,7 @@ window.llvBadge = function (e, v) {
     if (currentDishQty < 2 || !grupos().some(function (g) { return g.dataset.lvini; })) return;
     let total = 0;
     grupos().forEach(function (g) { filas(g).forEach(function (r) { total += num(r) * precio(r); }); });
-    currentDishExtra = bebidas() + total / currentDishQty;
+    var nv = bebidas() + total / currentDishQty; if (Math.abs(currentDishExtra - nv) > 0.001) { currentDishExtra = nv; setTimeout(function () { recalcularModalPlato(); }, 0); } /* LLV-PRECIO */
   }
   function preparar(g) {
     if (g.dataset.lvini) return;
