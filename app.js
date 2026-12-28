@@ -8736,7 +8736,6 @@ function llvAzar(p) { var m = window.llvMezcla || (window.llvMezcla = {}), k = p
       x = e.clientX; y = e.clientY;
       reloj = setTimeout(function () {
         largo = true; abierta = true;
-        history.pushState({ lvVista: 1 }, "");
         abrir(i.currentSrc || i.src);
       }, 500);
     }, { capture: true, passive: true });
@@ -8745,7 +8744,6 @@ function llvAzar(p) { var m = window.llvMezcla || (window.llvMezcla = {}), k = p
     document.addEventListener("pointercancel", soltar, true);
     document.addEventListener("contextmenu", function (e) { if (foto(e) || largo) e.preventDefault(); }, true);
     function atras(e) { if (!abierta) return; abierta = false; e.stopImmediatePropagation(); cerrar(); }
-    window.addEventListener("popstate", atras, true);
     function revisarCierre() {
       var v = document.getElementById("llvVista");
       var s = v && getComputedStyle(v);
@@ -8753,7 +8751,6 @@ function llvAzar(p) { var m = window.llvMezcla || (window.llvMezcla = {}), k = p
     }
     document.addEventListener("click", function (e) {
       if (largo || Date.now() < hasta) { e.stopPropagation(); e.preventDefault(); return; }
-      if (abierta) setTimeout(revisarCierre, 350);
     }, true);
   })();
   try { new MutationObserver(pedir).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "src"] }); } catch (e) {}
