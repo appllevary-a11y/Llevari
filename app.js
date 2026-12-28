@@ -11809,3 +11809,18 @@ function llvLista(com, caja, item) {
   });
   new MutationObserver(function () { setTimeout(pintar, 60); }).observe(precio, { childList: true, characterData: true, subtree: true });
 })();
+
+/* LLV-SEL */
+(function () {
+  var c = document.getElementById("modalDishOptions");
+  if (!c) return;
+  function marcar() {
+    c.querySelectorAll(".option-row").forEach(function (r) {
+      var b = r.querySelector("[data-lvp] b");
+      var on = r.closest(".lv-multi") ? !!b && Number(b.textContent) > 0 : r.classList.contains("sel");
+      r.classList.toggle("llv-on", on);
+    });
+  }
+  new MutationObserver(marcar).observe(c, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class"] });
+  marcar();
+})();
