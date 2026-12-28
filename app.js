@@ -8719,13 +8719,43 @@ function llvAzar(p) { var m = window.llvMezcla || (window.llvMezcla = {}), k = p
     sincronizar();
   }
   function pedir() {}
-  /* LLV-TOQUE: vista previa al tocar la foto */
-  document.addEventListener("click", function (e) {
-    var i = e.target;
-    if (!i || i.tagName !== "IMG" || i.offsetWidth < 70 || i.closest("#llvVista,.hero-slider-wrap,.leaflet-container,.maplibregl-map")) return;
-    e.stopPropagation(); e.preventDefault();
-    abrir(i.currentSrc || i.src);
-  }, true);
+  /* LLV-TOQUE: vista previa al mantener presionada la foto */
+  (function () {
+    var reloj = 0, x = 0, y = 0, abierta = false, largo = false, hasta = 0;
+    var css = document.createElement("style");
+    css.textContent = "img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}";
+    document.head.appendChild(css);
+    function foto(e) {
+      var i = e.target;
+      return i && i.tagName === "IMG" && i.offsetWidth >= 70 && !i.closest("#llvVista,.hero-slider-wrap,.leaflet-container,.maplibregl-map") ? i : null;
+    }
+    function soltar() { clearTimeout(reloj); if (largo) { largo = false; hasta = Date.now() + 500; } }
+    document.addEventListener("pointerdown", function (e) {
+      var i = foto(e); hasta = 0; clearTimeout(reloj);
+      if (!i) return;
+      x = e.clientX; y = e.clientY;
+      reloj = setTimeout(function () {
+        largo = true; abierta = true;
+        history.pushState({ lvVista: 1 }, "");
+        abrir(i.currentSrc || i.src);
+      }, 500);
+    }, { capture: true, passive: true });
+    document.addEventListener("pointermove", function (e) { if (Math.abs(e.clientX - x) + Math.abs(e.clientY - y) > 12) clearTimeout(reloj); }, { capture: true, passive: true });
+    document.addEventListener("pointerup", soltar, true);
+    document.addEventListener("pointercancel", soltar, true);
+    document.addEventListener("contextmenu", function (e) { if (foto(e) || largo) e.preventDefault(); }, true);
+    function atras(e) { if (!abierta) return; abierta = false; e.stopImmediatePropagation(); cerrar(); }
+    window.addEventListener("popstate", atras, true);
+    function revisarCierre() {
+      var v = document.getElementById("llvVista");
+      var s = v && getComputedStyle(v);
+      if (abierta && (!v || s.display === "none" || s.visibility === "hidden" || s.opacity === "0")) history.back();
+    }
+    document.addEventListener("click", function (e) {
+      if (largo || Date.now() < hasta) { e.stopPropagation(); e.preventDefault(); return; }
+      if (abierta) setTimeout(revisarCierre, 350);
+    }, true);
+  })();
   try { new MutationObserver(pedir).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "src"] }); } catch (e) {}
   window.addEventListener("load", pedir);
   setTimeout(pedir, 600);
