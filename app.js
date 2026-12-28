@@ -11709,3 +11709,62 @@ function llvLista(com, caja, item) {
   document.addEventListener(n,function(e){e.preventDefault();},true);
 });
 
+
+/*ESCALERA*/
+(function () {
+  var precio = document.getElementById("modalDishPrice"), opciones = document.getElementById("modalDishOptions");
+  if (!precio || !opciones) return;
+  var estilo = document.createElement("style");
+  estilo.textContent = "#llvEsc{--t:#14182b;--s:#6b7280;--f:#f1f4ff;--b:#d5dcfb;--a:#0028ff;margin:4px 16px 16px;padding:16px;background:var(--f);border-radius:22px 22px 22px 6px;text-align:left}" +
+    "@media (prefers-color-scheme:dark){#llvEsc{--t:#fff;--s:#8b8d98;--f:#262a3d;--b:#3a4060;--a:#8ea2ff}}" +
+    "#llvEsc[hidden]{display:none}#llvEsc .t{font-size:15.5px;font-weight:700;line-height:1.35;color:var(--t)}#llvEsc .t em{font-style:normal;color:var(--a)}" +
+    "#llvEsc .s{font-size:12px;color:var(--s);margin:3px 0 12px}#llvEsc .e{display:flex;gap:8px;align-items:flex-end}" +
+    "#llvEsc button{flex:1;padding:0;border:0;background:none;font-family:inherit}" +
+    "#llvEsc button b{display:flex;align-items:center;justify-content:center;box-sizing:border-box;border:1.5px solid var(--b);border-radius:14px 14px 6px 14px;color:var(--t);font-size:16px}" +
+    "#llvEsc button.on b{background:#0028ff;border-color:#0028ff;color:#fff;box-shadow:0 8px 18px rgba(0,40,255,.35)}" +
+    "#llvEsc button span{display:block;margin-top:6px;font-size:12px;color:var(--s)}#llvEsc button.on span{font-weight:700}";
+  document.head.appendChild(estilo);
+  var caja = document.createElement("div");
+  caja.id = "llvEsc";
+  caja.hidden = true;
+  opciones.parentNode.insertBefore(caja, opciones);
+
+  function unidad(n) {
+    var sub = Math.round(currentDishBasePrice * n);
+    return (sub + calcularTarifa(kmHaciaSync(currentDishData.rLat, currentDishData.rLon), sub).aumento) / n;
+  }
+  function ir(n) {
+    for (var i = 0; i < 20 && currentDishQty !== n; i++) {
+      var antes = currentDishQty;
+      document.getElementById(currentDishQty < n ? "btnDishPlus" : "btnDishMinus").click();
+      if (currentDishQty === antes) break;
+    }
+    pintar();
+  }
+  function pintar() {
+    try {
+      var menos = document.getElementById("btnDishMinus");
+      var minimo = currentDishQty > 1 && menos.style.visibility === "hidden";
+      var p = [unidad(1), unidad(2), unidad(3)];
+      var coincide = currentDishQty > 3 || precio.textContent.indexOf(unidad(currentDishQty).toFixed(2)) >= 0;
+      if (currentDishExtra || minimo || !coincide || p[1] >= p[0] || p[2] >= p[1] || p[0] - p[2] < 5) { caja.hidden = true; return; }
+      var nombre = document.getElementById("modalDishTitle").textContent.trim().toLowerCase();
+      var plural = /^\S+[ao]s$/.test(nombre);
+      var cada = /as$/.test(nombre) && plural ? "cada una" : plural ? "cada uno" : "cada unidad";
+      var L = function (v) { return "L. " + v.toFixed(2).replace(".00", ""); };
+      var html = '<div class="t">Lleva 3 y ' + cada + ' te sale en <em>' + L(p[2]) + '</em></div><div class="s">El mismo viaje, más comida 🛵</div><div class="e">';
+      p.forEach(function (v, i) {
+        var n = i + 1;
+        html += '<button type="button" data-n="' + n + '"' + (currentDishQty === n || (n === 3 && currentDishQty > 3) ? ' class="on"' : "") +
+          '><b style="height:' + (74 - i * 10) + 'px">' + L(v) + '</b><span>' + n + " " + (plural ? (n > 1 ? nombre : nombre.slice(0, -1)) : "und") + "</span></button>";
+      });
+      caja.innerHTML = html + "</div>";
+      caja.hidden = false;
+    } catch (e) { caja.hidden = true; }
+  }
+  caja.addEventListener("click", function (ev) {
+    var b = ev.target.closest("button");
+    if (b) ir(Number(b.dataset.n));
+  });
+  new MutationObserver(function () { setTimeout(pintar, 60); }).observe(precio, { childList: true, characterData: true, subtree: true });
+})();
