@@ -4,6 +4,22 @@
   <script>try{if(!localStorage.getItem("lvSesion"))document.documentElement.classList.add("lv-sin")}catch(e){}</script>
   <style>html.lv-sin #lvIntro{display:none!important}</style>
   <meta charset="UTF-8" />
+<script>
+/*lvMedir*/
+if(location.search.indexOf("medir=1")>-1){(function(){
+  var L=[];
+  try{new PerformanceObserver(function(l){l.getEntries().forEach(function(e){
+    var s=(e.scripts||[]).slice().sort(function(a,b){return b.duration-a.duration})[0]||{};
+    L.push({d:Math.round(e.duration),t:Math.round(e.startTime/1000),q:(s.invoker||"dibujo o estilos").slice(-60),p:s.sourceCharPosition});
+  })}).observe({type:"long-animation-frame",buffered:true})}catch(x){}
+  setTimeout(function(){
+    var b=document.createElement("pre");
+    b.style.cssText="position:fixed;inset:0;z-index:2147483647;background:#000;color:#0f0;font-size:13px;padding:12px;margin:0;overflow:auto;white-space:pre-wrap";
+    b.textContent="TRABONES: "+L.length+"\n\n"+L.sort(function(a,c){return c.d-a.d}).slice(0,10).map(function(x){return x.d+" ms (seg "+x.t+") "+x.q+" pos "+x.p}).join("\n\n");
+    document.body.appendChild(b);
+  },15000);
+})();}
+</script>
   <meta name="viewport" content="width=480, user-scalable=no, viewport-fit=cover" />
   <style>html.llv-boot #appRoot .screen{visibility:hidden!important}html.llv-boot::before{content:"";position:fixed;top:0;left:0;right:0;bottom:0;z-index:149;background:radial-gradient(circle at 50% 38%,#0028FF,#001280 72%)}</style><script>document.documentElement.classList.add("llv-boot");setTimeout(function(){document.documentElement.classList.remove("llv-boot")},8000);</script>
   <script>if(navigator.standalone||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches))document.documentElement.classList.add("is-app");</script>
@@ -20,7 +36,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Llevari" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <link rel="stylesheet" href="styles.css?v=1798441389" />
+  <link rel="stylesheet" href="styles.css?v=1798441616" />
   <link rel="preconnect" href="https://unpkg.com" />
   <link rel="preconnect" href="https://www.gstatic.com" />
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
@@ -39,7 +55,7 @@
 <meta property="og:url" content="https://llevari.online/">
 <meta property="og:image" content="https://llevari.online/logo.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Llevari","alternateName":"Llevari App","url":"https://llevari.online/"}</script>
-  <link rel="stylesheet" href="auth-nuevo.css?v=1798441389">
+  <link rel="stylesheet" href="auth-nuevo.css?v=1798441616">
 </head>
 <body>
 <script id="lvZonaJs">
@@ -456,9 +472,9 @@ window.lvVelo = function (color, suave) {
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-messaging-compat.js"></script>
-  <script src="app.js?v=1798441389"></script>
+  <script src="app.js?v=1798441616"></script>
 
-  <script src="chat.js?v=1798441389"></script>
-  <script src="auth-nuevo.js?v=1798441389" defer></script>
+  <script src="chat.js?v=1798441616"></script>
+  <script src="auth-nuevo.js?v=1798441616" defer></script>
 </body>
 </html>
