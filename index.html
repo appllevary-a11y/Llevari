@@ -56,6 +56,14 @@ html.lv-sin #lvSkel{display:none}
 @media (prefers-color-scheme:dark){html.lv-skel #lvSkel{background:#0E0D13}#lvSkel div{background:#22212b}}
 </style>
 <div id="lvSkel" aria-hidden="true"><div></div><div></div><div></div><div></div></div>
+<style id="lvSkel2">
+#lvSkel{background:#E9ECF4!important}
+#lvSkel div{background:linear-gradient(#d3d9ea,#d3d9ea) 14px 14px/82px 82px no-repeat,linear-gradient(#d3d9ea,#d3d9ea) 110px 28px/55% 16px no-repeat,linear-gradient(#d3d9ea,#d3d9ea) 110px 62px/40% 12px no-repeat,#fff!important}
+#lvSkel div:nth-child(1){animation-delay:1s,1.5s!important}
+#lvSkel div:nth-child(2){animation-delay:1.4s,1.9s!important}
+#lvSkel div:nth-child(3){animation-delay:1.8s,2.3s!important}
+#lvSkel div:nth-child(4){animation-delay:2.2s,2.7s!important}
+</style>
 <script id="lvZonaJs">
 window.lvVelo = function (color, suave) {
   var v = document.createElement("div");
@@ -104,7 +112,7 @@ window.lvVelo = function (color, suave) {
   function salir() {
     if (ido) return;
     ido = true;
-    setTimeout(function () { var h=document.documentElement; h.classList.add("lv-skel"); setTimeout(function(){h.classList.remove("lv-skel")},1800); p.style.opacity = "0"; setTimeout(function () { p.remove(); }, 500); }, 600);
+    setTimeout(function () { var h=document.documentElement; h.classList.add("lv-skel"); setTimeout(function(){h.classList.remove("lv-skel")},3200); p.style.opacity = "0"; setTimeout(function () { p.remove(); }, 500); }, 600);
   }
   window.addEventListener("load", function () { requestAnimationFrame(function () { requestAnimationFrame(salir); }); });
   setTimeout(salir, 8000);
