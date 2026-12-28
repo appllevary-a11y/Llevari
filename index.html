@@ -20,7 +20,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Llevari" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <link rel="stylesheet" href="styles.css?v=1798440582" />
+  <link rel="stylesheet" href="styles.css?v=1798440744" />
   <link rel="preconnect" href="https://unpkg.com" />
   <link rel="preconnect" href="https://www.gstatic.com" />
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
@@ -39,7 +39,7 @@
 <meta property="og:url" content="https://llevari.online/">
 <meta property="og:image" content="https://llevari.online/logo.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Llevari","alternateName":"Llevari App","url":"https://llevari.online/"}</script>
-  <link rel="stylesheet" href="auth-nuevo.css?v=1798440582">
+  <link rel="stylesheet" href="auth-nuevo.css?v=1798440744">
 </head>
 <body>
 <script id="lvZonaJs">
@@ -230,10 +230,13 @@ window.lvVelo = function (color, suave) {
   </div>
 </div>
 <script>
-(function(){var t=Date.now(),s=0,i=setInterval(function(){
-  if(!s&&!document.getElementById("lvIntro"))s=Date.now();if((s&&Date.now()-s>1500&&document.querySelector("#contRestaurantes .hero-slider-wrap"))||Date.now()-t>12000){
-    var f=document.getElementById("lvFant");if(f)f.remove();clearInterval(i);
-  }
+(function(){var t=Date.now(),n=0,q=Date.now(),i=setInterval(function(){
+  var c=document.getElementById("contRestaurantes"),a=Date.now();
+  var k=c?c.getElementsByTagName("*").length:0;
+  if(k!==n){n=k;q=a;}
+  var fotos=c?Array.prototype.slice.call(c.querySelectorAll("img"),0,6):[];
+  var listo=!document.getElementById("lvIntro")&&k>20&&a-q>1200&&fotos.every(function(x){return x.complete||x.loading==="lazy"});
+  if(listo||a-t>15000){var f=document.getElementById("lvFant");if(f)f.remove();clearInterval(i);}
 },150);})();
 </script>
           <div id="contRestaurantes" class="scroll-content"></div>
@@ -453,9 +456,9 @@ window.lvVelo = function (color, suave) {
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-messaging-compat.js"></script>
-  <script src="app.js?v=1798440582"></script>
+  <script src="app.js?v=1798440744"></script>
 
-  <script src="chat.js?v=1798440582"></script>
-  <script src="auth-nuevo.js?v=1798440582" defer></script>
+  <script src="chat.js?v=1798440744"></script>
+  <script src="auth-nuevo.js?v=1798440744" defer></script>
 </body>
 </html>
