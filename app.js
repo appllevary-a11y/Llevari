@@ -10076,12 +10076,12 @@ window.llvBadge = function (e, v) {
     return n;
   }
   function boton() {
-    const b = document.getElementById("btnDishMinus");
+    const b = document.getElementById("btnDishMinus"); window.llvMin = minimo;
     if (b) b.style.visibility = minimo > 1 && currentDishQty <= minimo ? "hidden" : "";
   }
   const antes = mostrarPlatoPro;
   mostrarPlatoPro = function () {
-    minimo = 1;
+    minimo = window.llvMin = 1;
     const r = antes.apply(this, arguments);
     setTimeout(function () {
       try { minimo = calcular(); } catch (e) { console.warn("minimo", e); }
@@ -11743,22 +11743,29 @@ function llvLista(com, caja, item) {
   }
   function pintar() {
     try {
-      var menos = document.getElementById("btnDishMinus");
-      var minimo = currentDishQty > 1 && menos.style.visibility === "hidden";
-      var p = [unidad(1), unidad(2), unidad(3)];
-      var coincide = currentDishQty > 3 || precio.textContent.indexOf(unidad(currentDishQty).toFixed(2)) >= 0;
-      if (currentDishExtra || minimo || !coincide || p[1] >= p[0] || p[2] >= p[1] || p[0] - p[2] < 5) { caja.hidden = true; return; }
+      var m = window.llvMin || 1, q = currentDishQty;
+      var p = [unidad(m), unidad(m + 1), unidad(m + 2)];
+      var coincide = q > m + 2 || precio.textContent.indexOf(unidad(q).toFixed(2)) >= 0;
+      var baja = p[1] < p[0] && p[2] < p[1] && p[0] - p[2] >= 5;
+      if (currentDishExtra || !coincide || (m === 1 && !baja)) { caja.hidden = true; return; }
       var nombre = document.getElementById("modalDishTitle").textContent.trim().toLowerCase();
       var plural = /^\S+[ao]s$/.test(nombre);
       var cada = /as$/.test(nombre) && plural ? "cada una" : plural ? "cada uno" : "cada unidad";
       var L = function (v) { return "L. " + v.toFixed(2).replace(".00", ""); };
-      var html = '<div class="t">Lleva 3 y ' + cada + ' te sale en <em>' + L(p[2]) + '</em></div><div class="s">El mismo viaje, más comida 🛵</div><div class="e">';
-      p.forEach(function (v, i) {
-        var n = i + 1;
-        html += '<button type="button" data-n="' + n + '"' + (currentDishQty === n || (n === 3 && currentDishQty > 3) ? ' class="on"' : "") +
-          '><b style="height:' + (74 - i * 10) + 'px">' + L(v) + '</b><span>' + n + " " + (plural ? (n > 1 ? nombre : nombre.slice(0, -1)) : "und") + "</span></button>";
-      });
-      caja.innerHTML = html + "</div>";
+      var titulo = m > 1 ? "Por la distancia, el pedido es desde <em>" + m + " " + (plural ? nombre : "unidades") + "</em>"
+        : "Lleva 3 y " + cada + " te sale en <em>" + L(p[2]) + "</em>";
+      var nota = m === 1 ? "El mismo viaje, más comida 🛵" : baja ? "Entre más lleves, menos pagas por " + cada.replace("cada ", "") + " 🛵" : "Así el viaje hasta tu casa sí conviene 🛵";
+      var html = '<div class="t">' + titulo + '</div><div class="s">' + nota + "</div>";
+      if (baja) {
+        html += '<div class="e">';
+        p.forEach(function (v, i) {
+          var n = m + i;
+          html += '<button type="button" data-n="' + n + '"' + (q === n || (i === 2 && q > n) ? ' class="on"' : "") +
+            '><b style="height:' + (74 - i * 10) + 'px">' + L(v) + "</b><span>" + n + " " + (plural ? (n > 1 ? nombre : nombre.slice(0, -1)) : "und") + "</span></button>";
+        });
+        html += "</div>";
+      }
+      caja.innerHTML = html;
       caja.hidden = false;
     } catch (e) { caja.hidden = true; }
   }
