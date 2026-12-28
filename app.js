@@ -6665,7 +6665,7 @@ function llvGuiaAndroid() {
   let pend = 0;
   function agendar() {
     if (pend) return;
-    pend = requestAnimationFrame(() => { pend = 0; try { sincronizar(); } catch (e) {} });
+    pend = setTimeout(() => { pend = 0; try { sincronizar(); } catch (e) {} }, 600);
   }
 
   /* 1 sola lectura del local tocado, con tope de 2.5 s */
@@ -7417,7 +7417,7 @@ document.addEventListener("click", function (e) {
     else b.classList.add("hidden");
   }
   setInterval(function () { try { ponerBoton(); ponerBarra(); barra(); } catch (e) {} }, 800);
-  setInterval(tick, 250);
+  setInterval(tick, 1000);
 })();
 /* /LLV-TUT */
 
@@ -8080,7 +8080,7 @@ function llvAzar(p) { var m = window.llvMezcla || (window.llvMezcla = {}), k = p
   setInterval(revisar, 20000);
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") revisar(); });
   window.addEventListener("online", revisar);
-  try { new MutationObserver(function () { if (!raf) raf = requestAnimationFrame(function () { raf = 0; pintar(); }); }).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+  try { new MutationObserver(function () { if (!raf) raf = setTimeout(function () { raf = 0; pintar(); }, 600); }).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
 })();
 /* /LLV-ESTADO-RAPIDO */
 
