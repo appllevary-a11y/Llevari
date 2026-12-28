@@ -120,7 +120,7 @@ async function kmRuta(rLat, rLon, cLat, cLon) {
 function calcularTarifa(kmReal, subtotal, ext) {
   const kmCobro = Math.max(KM_MIN, Math.min(KM_MAX, Math.ceil(kmReal)));
   const pago = cfgPagoKm[kmCobro - KM_MIN] || 40;
-  const cubrir = pago + cfgGanancia;
+  const cubrir = pago + (subtotal < 50 ? 0 : cfgGanancia);
   const pMax = Math.max.apply(null, [0].concat(cfgPagoKm)); const envio = pMax > 0 ? Math.min(cfgEnvioMax, Math.round(cfgEnvioMax * pago / pMax)) : cfgEnvioMax;
   const envioF = Math.min(cubrir + envio, cfgEnvioMax), base = cubrir + envio - envioF;
   const minimo = kmCobro >= cfgKmMinimo ? cfgMinimoLargo : 0;
@@ -129,7 +129,7 @@ function calcularTarifa(kmReal, subtotal, ext) {
   const holgura = Math.max(0, maximo - cubrir);
   const extra = Math.min(holgura, Math.round(sb * cfgExtraPct / 100.0));
   const aumento = base + extra;
-  const ganancia = cfgGanancia + extra;
+  const ganancia = (subtotal < 50 ? 0 : cfgGanancia) + extra;
   return { kmCobro, pago, envio: envioF, base, minimo, extra, aumento, ganancia };
 }
 
