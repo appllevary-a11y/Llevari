@@ -3942,3 +3942,6 @@ html body #llvVista{z-index:2147483646 !important}
 html body, html body *{-webkit-user-select:none !important;user-select:none !important;-webkit-touch-callout:none !important}
 html body img{-webkit-user-drag:none}
 html body input, html body textarea{-webkit-user-select:text !important;user-select:text !important}
+
+/* LLV-SIN-LUZ */
+#colUbi::before{content:none!important;animation:none!important}
