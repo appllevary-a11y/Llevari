@@ -44,7 +44,7 @@
 <body>
 <style>
 #lvSkel{display:none}
-html.llv-boot #lvSkel{display:block;position:fixed;inset:0;z-index:2147483646;background:#E9ECF4;padding:20px}
+html.lv-skel #lvSkel{display:block;position:fixed;inset:0;z-index:2147483646;background:#E9ECF4;padding:20px}
 html.llv-boot #lvIntro{z-index:2147483647!important}
 html.lv-sin #lvSkel{display:none}
 #lvSkel div{height:110px;margin-bottom:16px;border-radius:16px;background:#fff;opacity:0;animation:lvS .5s forwards,lvP 1.2s .9s infinite alternate}
@@ -53,7 +53,7 @@ html.lv-sin #lvSkel{display:none}
 #lvSkel div:nth-child(4){animation-delay:.45s,1.2s}
 @keyframes lvS{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @keyframes lvP{from{opacity:1}to{opacity:.45}}
-@media (prefers-color-scheme:dark){html.llv-boot #lvSkel{background:#0E0D13}#lvSkel div{background:#22212b}}
+@media (prefers-color-scheme:dark){html.lv-skel #lvSkel{background:#0E0D13}#lvSkel div{background:#22212b}}
 </style>
 <div id="lvSkel" aria-hidden="true"><div></div><div></div><div></div><div></div></div>
 <script id="lvZonaJs">
@@ -104,7 +104,7 @@ window.lvVelo = function (color, suave) {
   function salir() {
     if (ido) return;
     ido = true;
-    setTimeout(function () { p.style.opacity = "0"; setTimeout(function () { p.remove(); }, 500); }, 3000);
+    setTimeout(function () { var h=document.documentElement; h.classList.add("lv-skel"); setTimeout(function(){h.classList.remove("lv-skel")},1800); p.style.opacity = "0"; setTimeout(function () { p.remove(); }, 500); }, 600);
   }
   window.addEventListener("load", function () { requestAnimationFrame(function () { requestAnimationFrame(salir); }); });
   setTimeout(salir, 8000);
