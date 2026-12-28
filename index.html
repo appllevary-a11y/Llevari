@@ -20,7 +20,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Llevari" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <link rel="stylesheet" href="styles.css?v=1798440469" />
+  <link rel="stylesheet" href="styles.css?v=1798440582" />
   <link rel="preconnect" href="https://unpkg.com" />
   <link rel="preconnect" href="https://www.gstatic.com" />
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
@@ -39,7 +39,7 @@
 <meta property="og:url" content="https://llevari.online/">
 <meta property="og:image" content="https://llevari.online/logo.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Llevari","alternateName":"Llevari App","url":"https://llevari.online/"}</script>
-  <link rel="stylesheet" href="auth-nuevo.css?v=1798440469">
+  <link rel="stylesheet" href="auth-nuevo.css?v=1798440582">
 </head>
 <body>
 <script id="lvZonaJs">
@@ -90,7 +90,7 @@ window.lvVelo = function (color, suave) {
   function salir() {
     if (ido) return;
     ido = true;
-    setTimeout(function () { p.style.opacity = "0"; setTimeout(function () { p.remove(); }, 500); }, 3000);
+    setTimeout(function () { p.style.opacity = "0"; setTimeout(function () { p.remove(); }, 500); }, 600);
   }
   window.addEventListener("load", function () { requestAnimationFrame(function () { requestAnimationFrame(salir); }); });
   setTimeout(salir, 8000);
@@ -220,6 +220,7 @@ window.lvVelo = function (color, suave) {
 
       <main id="contV" class="content-viewport">
         <section id="tabInicio" class="tab-view active">
+<style>body:has(#lvFant) #contRestaurantes{visibility:hidden;height:0;overflow:hidden}</style>
 <div id="lvFant" style="grid-column:1/-1;padding:14px 16px">
   <div class="llv-sk-hero"></div>
   <div class="llv-sk-line" style="height:75px;border-radius:18px;margin-top:14px"></div>
@@ -229,8 +230,8 @@ window.lvVelo = function (color, suave) {
   </div>
 </div>
 <script>
-(function(){var t=Date.now(),i=setInterval(function(){
-  if(document.querySelector("#contRestaurantes .hero-slider-wrap")||Date.now()-t>12000){
+(function(){var t=Date.now(),s=0,i=setInterval(function(){
+  if(!s&&!document.getElementById("lvIntro"))s=Date.now();if((s&&Date.now()-s>1500&&document.querySelector("#contRestaurantes .hero-slider-wrap"))||Date.now()-t>12000){
     var f=document.getElementById("lvFant");if(f)f.remove();clearInterval(i);
   }
 },150);})();
@@ -452,9 +453,9 @@ window.lvVelo = function (color, suave) {
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-messaging-compat.js"></script>
-  <script src="app.js?v=1798440469"></script>
+  <script src="app.js?v=1798440582"></script>
 
-  <script src="chat.js?v=1798440469"></script>
-  <script src="auth-nuevo.js?v=1798440469" defer></script>
+  <script src="chat.js?v=1798440582"></script>
+  <script src="auth-nuevo.js?v=1798440582" defer></script>
 </body>
 </html>
