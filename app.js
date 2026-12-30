@@ -588,7 +588,10 @@ async function cargarInicioPrincipal() {
       if (r.ciudad && r.ciudad.toLowerCase() !== miCiudad.toLowerCase()) return;
       const lg = formatearImagen(r.logoUrl), cer = (r.estado || "").toUpperCase() === "CERRADO";
       const it = document.createElement("div"); it.className = "llv-logo-it";
-      it.innerHTML = '<div class="llv-logo-box">' + (lg ? '<img src="' + lg + '" class="img-fill" loading="lazy" decoding="async" />' : esc((r.nombre || "?").charAt(0).toUpperCase())) + '</div><span>' + esc(r.nombre || "") + '</span>';
+      it.innerHTML = '<div class="llv-logo-box">' + (lg && lg.indexOf("data:image/svg") !== 0 ? '<img src="' + lg + '" class="img-fill" loading="lazy" decoding="async" />' : esc((r.nombre || "?").split(/\s+/).filter(w => /^[a-záéíóúñ]/i.test(w)).slice(0, 2).map(w => w[0]).join("").toUpperCase())) + '</div><span>' + esc((r.nombre || "").toLowerCase().replace(/(^|\s|\()([a-záéíóúñ])/g, (x, a, b) => a + b.toUpperCase())) + '</span>';
+      if (cer) it.classList.add("lv-cerr-it");
+      const ic = [[/bakery|pan/i, "🥐"], [/mexican|taco|antojito|birri/i, "🌮"], [/chicken|pollo/i, "🍗"], [/pizza|domino|papa john/i, "🍕"], [/burger|wendy/i, "🍔"], [/coff|caf|espresso|expresso|dunkin/i, "☕"]].find(x => x[0].test(r.nombre || ""));
+      if (ic) it.dataset.ico = ic[1];
       it.onclick = () => { if (cer) { alert({ titulo: r.nombre || "Local", mensaje: "Este local está cerrado actualmente", imagen: lg }); return; } abrirMenuRestaurante(d.id, r.nombre, r.latitud || 0, r.longitud || 0, r.logoUrl); };
       fr.appendChild(it); });
     cont.appendChild(fr); }
