@@ -11825,38 +11825,33 @@ function llvLista(com, caja, item) {
   marcar();
 })();
 
-;/* LLV-CIRC */
+;/* LLV-APPGRID */
 (function () {
-  var T = [["#FF7A45","#E8364F"],["#4F7BFF","#1F2FD6"],["#12B886","#087F5B"],["#9C6BFF","#5F3DC4"],["#FFB020","#F76707"],["#22B8CF","#0B7285"]];
-  var I = [
-    [/pizza/, "M4 7Q12 2 20 7L12 21ZM10 9h.1M14 10h.1M12 14h.1"],
-    [/chicken|pollo|alitas/, "M9 9a6 6 0 1 0 12 0a6 6 0 1 0-12 0M10.5 13.5l-4 4M3.5 18a1.6 1.6 0 1 0 3 1a1.6 1.6 0 1 0 0-3"],
-    [/burger|wendy|hamburg/, "M4 10Q4 4 12 4T20 10ZM3.5 13.5h17M4 17h16q0 3-3 3H7q-3 0-3-3"],
-    [/bakery|reposter|panader/, "M3 17Q4 6 12 6T21 17Q17 19 16 14Q12 11 8 14Q7 19 3 17M9 7l1 5M15 7l-1 5"],
-    [/taco|birri|mexic/, "M3 18Q3 8 12 8T21 18ZM6 9.5Q7 4 10 7Q12 2.5 14 7Q17 4 18 9.5"],
-    [/cafe|café|coffee|dunkin/, "M5 9h11v6q0 5-5.500 5T5 15ZM16 11q4 0 4 2.500T16 16M8 3.500V6M12 3.500V6"]
-  ];
+  var TIENDA = '<svg viewBox="0 0 24 24"><path d="M5 3h14l2 5q0 3-3 3t-3-3q0 3-3 3t-3-3q0 3-3 3T3 8ZM5 11v10h14V11M10 21v-5h4v5"/></svg>';
   function pintar() {
     var home = Array.from(document.querySelectorAll("button,div")).some(function (b) { return b.childElementCount === 0 && b.textContent.trim() === "Ver todos los restaurantes" && b.offsetParent; });
+    if (!home) return;
     document.querySelectorAll(".rest-card-cover").forEach(function (c) {
-      var card = c.parentElement, h = card.querySelector("h4");
-      if (!h) return;
-      var n = h.textContent.trim(), s = 0;
-      for (var i = 0; i < n.length; i++) s = (s * 31 + n.toLowerCase().charCodeAt(i)) >>> 0;
-      var t = T[s % T.length];
+      var card = c.parentElement, body = card.querySelector(".rest-card-body"), h = card.querySelector("h4");
+      if (!body || !h) return;
+      card.parentElement.classList.add("lv-app");
       card.classList.add("lv-card");
-      card.style.setProperty("--lv-c", t[0]);
-      card.classList.toggle("lv-off", !!c.querySelector(".badge-status.cerrado"));
-      if (home) card.parentElement.classList.add("lv-circ");
-      if (c.querySelector("img.img-fill") || c.querySelector(".lv-ph")) return;
-      var ini = n.split(/[^\p{L}0-9]+/u).filter(Boolean).slice(0, 2).map(function (w) { return w[0].toUpperCase(); }).join("");
-      var ic = I.find(function (x) { return x[0].test(n.toLowerCase()); });
-      var d = document.createElement("div");
-      d.className = "lv-ph";
-      d.style.background = "linear-gradient(135deg," + t[0] + "," + t[1] + ")";
-      d.innerHTML = "<b>" + ini + "</b>" + (ic ? '<svg viewBox="0 0 24 24"><path d="' + ic[1] + '"/></svg>' : "");
-      c.classList.add("lv-sin");
-      c.appendChild(d);
+      var off = !!c.querySelector(".badge-status.cerrado");
+      card.classList.toggle("lv-off", off);
+      if (!c.querySelector("img.img-fill") && !c.querySelector(".lv-ph")) {
+        var d = document.createElement("div");
+        d.className = "lv-ph";
+        d.innerHTML = TIENDA;
+        c.appendChild(d);
+      }
+      var sub = body.querySelector(".lv-sub");
+      if (!sub) { sub = document.createElement("div"); sub.className = "lv-sub"; body.appendChild(sub); }
+      var copia = body.cloneNode(true);
+      copia.querySelector(".lv-sub").remove();
+      var m = copia.textContent.match(/Env[ií]o\s*L\.\s*\d+/) || copia.textContent.match(/L\.\s*\d+/);
+      var envio = m ? (m[0].indexOf("Env") === 0 ? m[0] : "Envío " + m[0]) : "";
+      var txt = off ? "No disponible" : "20-35 min" + (envio ? "  ·  " + envio : "");
+      if (sub.textContent !== txt) sub.textContent = txt;
     });
   }
   var pend = false;
@@ -11864,6 +11859,6 @@ function llvLista(com, caja, item) {
     if (pend) return;
     pend = true;
     requestAnimationFrame(function () { pend = false; pintar(); });
-  }).observe(document.body, { childList: true, subtree: true });
+  }).observe(document.body, { childList: true, subtree: true, characterData: true });
   pintar();
 })();
