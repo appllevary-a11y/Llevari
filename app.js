@@ -11874,3 +11874,21 @@ function llvLista(com, caja, item) {
   }).observe(document.body, { childList: true, subtree: true, characterData: true });
   pintar();
 })();
+;/* LLV-CENTRO */
+(function () {
+  function ver() {
+    var hay = Array.from(document.querySelectorAll(".lv-off")).some(function (x) { return x.offsetParent; });
+    document.querySelectorAll("div,h3,h4,p,span").forEach(function (s) {
+      if (s.childElementCount || s.textContent.trim() !== "Cerrados por ahora") return;
+      var v = hay ? "" : "none";
+      if (s.style.display !== v) s.style.setProperty("display", v, v ? "important" : "");
+    });
+  }
+  var pend = false;
+  new MutationObserver(function () {
+    if (pend) return;
+    pend = true;
+    setTimeout(function () { pend = false; ver(); }, 150);
+  }).observe(document.body, { childList: true, subtree: true });
+  ver();
+})();
