@@ -11828,14 +11828,18 @@ function llvLista(com, caja, item) {
 ;/* LLV-APPGRID */
 (function () {
   var TIENDA = '<svg viewBox="0 0 24 24"><path d="M5 3h14l2 5q0 3-3 3t-3-3q0 3-3 3t-3-3q0 3-3 3T3 8ZM5 11v10h14V11M10 21v-5h4v5"/></svg>';
+  function fijar(e, p, v) { if (e.style.getPropertyValue(p) !== v) e.style.setProperty(p, v, "important"); }
+  function texto(e, t) { if (e.textContent !== t) e.textContent = t; }
   function pintar() {
     var home = Array.from(document.querySelectorAll("button,div")).some(function (b) { return b.childElementCount === 0 && b.textContent.trim() === "Ver todos los restaurantes" && b.offsetParent; });
     if (!home) return;
     document.querySelectorAll(".rest-card-cover").forEach(function (c) {
-      var card = c.parentElement, body = card.querySelector(".rest-card-body"), h = card.querySelector("h4");
+      var card = c.parentElement, body = card.querySelector(".rest-card-body"), h = card.querySelector("h4"), grid = card.parentElement;
       if (!body || !h) return;
-      card.parentElement.classList.add("lv-app");
+      grid.classList.add("lv-app");
       card.classList.add("lv-card");
+      fijar(card, "background", "transparent"); fijar(card, "border", "0px"); fijar(card, "box-shadow", "none"); fijar(card, "padding", "0px");
+      fijar(body, "display", "none");
       var off = !!c.querySelector(".badge-status.cerrado");
       card.classList.toggle("lv-off", off);
       if (!c.querySelector("img.img-fill") && !c.querySelector(".lv-ph")) {
@@ -11844,14 +11848,22 @@ function llvLista(com, caja, item) {
         d.innerHTML = TIENDA;
         c.appendChild(d);
       }
-      var sub = body.querySelector(".lv-sub");
-      if (!sub) { sub = document.createElement("div"); sub.className = "lv-sub"; body.appendChild(sub); }
-      var copia = body.cloneNode(true);
-      copia.querySelector(".lv-sub").remove();
-      var m = copia.textContent.match(/Env[ií]o\s*L\.\s*\d+/) || copia.textContent.match(/L\.\s*\d+/);
-      var envio = m ? (m[0].indexOf("Env") === 0 ? m[0] : "Envío " + m[0]) : "";
-      var txt = off ? "No disponible" : "20-35 min" + (envio ? "  ·  " + envio : "");
-      if (sub.textContent !== txt) sub.textContent = txt;
+      var info = card.querySelector(".lv-info");
+      if (!info) {
+        info = document.createElement("div");
+        info.className = "lv-info";
+        info.innerHTML = '<div class="lv-nom"></div><div class="lv-sub"></div>';
+        card.appendChild(info);
+      }
+      var nom = h.textContent.trim().toLowerCase().replace(/(^|\s)(\S)/g, function (x, a, b) { return a + b.toUpperCase(); });
+      var m = body.textContent.match(/L\.\s*\d+/);
+      texto(info.firstChild, nom);
+      texto(info.lastChild, off ? "No disponible" : "20-35 min" + (m ? "  ·  Envío " + m[0] : ""));
+    });
+    document.querySelectorAll(".lv-app>:not(.lv-card)").forEach(function (s) {
+      if (s.textContent.indexOf("Cerrados por ahora") < 0 && s.textContent.trim()) return;
+      var hay = !!s.parentElement.querySelector(".lv-off");
+      fijar(s, "display", hay ? "block" : "none");
     });
   }
   var pend = false;
