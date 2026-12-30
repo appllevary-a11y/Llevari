@@ -9849,7 +9849,7 @@ window.llvBadge = function (e, v) {
       if (back) back.innerHTML = ARR;
       var por = document.createElement("div"); por.className = "llv-portada";
       var src = formatearImagen(logoUrl);
-      if (src) { var im = document.createElement("img"); im.src = src; im.alt = ""; por.appendChild(im); }
+      if (/^(http|data:image.(jpe?g|png|webp))/.test(src)) { var im = document.createElement("img"); im.src = src; im.alt = ""; por.appendChild(im); } else por.appendChild(document.createTextNode(String(rNom).trim().charAt(0).toUpperCase()));
       if (back) por.appendChild(back);
       cont.insertBefore(por, hd);
       var s = hd.querySelector(".sub-muted");
