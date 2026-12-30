@@ -11787,11 +11787,11 @@ function llvLista(com, caja, item) {
       var baja = p[1] < p[0] && p[2] < p[1] && p[0] - p[2] >= 5;
       if (currentDishExtra || !coincide || (m === 1 && !baja)) { caja.hidden = true; return; }
       var nombre = document.getElementById("modalDishTitle").textContent.trim().toLowerCase();
-      var plural = /^\S+[ao]s$/.test(nombre);
-      var cada = /as$/.test(nombre) && plural ? "cada una" : plural ? "cada uno" : "cada unidad";
+      var pal = llvNombre(nombre), plural = true; nombre = pal[1];
+      var cada = "cada " + pal[2];
       var L = function (v) { return "L. " + v.toFixed(2).replace(".00", ""); };
       var titulo = m > 1 ? "Por la distancia, el pedido es desde <em>" + m + " " + (plural ? nombre : "unidades") + "</em>"
-        : "Lleva 3 y " + cada + " te sale en <em>" + L(p[2]) + "</em>";
+        : "Lleva 3 " + pal[1] + " y " + cada + " te sale en <em>" + L(p[2]) + "</em>";
       var nota = m === 1 ? "El mismo viaje, más comida 🛵" : baja ? "Entre más lleves, menos pagas por " + cada.replace("cada ", "") + " 🛵" : "Así el viaje hasta tu casa sí conviene 🛵";
       var html = '<div class="t">' + titulo + '</div><div class="s">' + nota + "</div>";
       if (baja) {
@@ -11799,7 +11799,7 @@ function llvLista(com, caja, item) {
         p.forEach(function (v, i) {
           var n = m + i;
           html += '<button type="button" data-n="' + n + '"' + (q === n || (i === 2 && q > n) ? ' class="on"' : "") +
-            '><b style="height:' + (74 - i * 10) + 'px">' + L(v) + "</b><span>" + n + " " + (plural ? (n > 1 ? nombre : nombre.slice(0, -1)) : "und") + "</span></button>";
+            '><b style="height:' + (74 - i * 10) + 'px">' + L(v) + "</b><span>" + n + " " + (plural ? (n > 1 ? pal[1] : pal[0]) : "und") + "</span></button>";
         });
         html += "</div>";
       }
@@ -12049,3 +12049,14 @@ function llvPortada(rNom) {
     t = setTimeout(function () { document.documentElement.classList.remove("llv-atras"); }, 600);
   }, true);
 })();
+
+;/* LLV-NOMBRE */
+function llvNombre(t) {
+  var w = String(t).toLowerCase().replace(/\(.*?\)/g, "").trim().split(/\s+/);
+  var uno = function (x) { return x.length > 3 ? x.replace(/([aeiouáéó])s$/, "$1") : x; };
+  var claves = /^(combo|pizza|hamburguesa|burger|taco|pupusa|baleada|burrito|quesadilla|frapp?[eé]|frapuchatta|licuado|batido|caf[eé]|refresco|bebida|pastel|dona|wrap|s[aá]ndwich|calzone|ensalada|sopa|helado|postre|orden|plato)$/;
+  var p = w.map(uno).find(function (x) { return claves.test(x); }) || (w.length === 1 && w[0] ? uno(w[0]) : "unidad");
+  var pl = /[aeiouáéó]$/.test(p) ? p + "s" : /[sx]$/.test(p) ? p : p + "es";
+  if (p === "sándwich") pl = "sándwiches";
+  return [p, pl, /a$|^(orden|unidad)$/.test(p) ? "una" : "uno"];
+}
