@@ -12026,15 +12026,7 @@ function llvLista(com, caja, item) {
 })();
 ;/* LLV-PORTICONO */
 function llvPortada(rNom) {
-  var L = [
-    [/bakery|pan/i, "M3 17c0-6 4-10 9-10s9 4 9 10l-4 1c0-3-2-5-5-5s-5 2-5 5zM9 8l1 5M15 8l-1 5"],
-    [/mexican|taco|antojito|birri/i, "M3 19a9 9 0 0 1 18 0zM6 11c0-3 3-4 5-2 1-3 6-3 7 2"],
-    [/chicken|pollo/i, "M10 13a5.5 5.5 0 1 1 1 1l-4 4a2 2 0 1 1-2 1 2 2 0 1 1 1-2z"],
-    [/pizza|domino|papa john/i, "M3 6q9-5 18 0L12 22zM9 9h.01M15 9h.01M12 14h.01"],
-    [/burger|wendy/i, "M4 10a8 6 0 0 1 16 0zM3 14h18M4 18h16a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z"],
-    [/coff|caf|espresso|expresso|dunkin/i, "M5 9h12v6a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5zM17 11h1a2.5 2.5 0 0 1 0 5h-1M9 3v3M13 3v3"]
-  ];
-  var x = L.find(function (i) { return i[0].test(rNom); });
-  var d = x ? x[1] : "M5 3v6a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-3 2-3 7-3 10h3";
-  return '<span class="llv-port-ico"><svg viewBox="0 0 24 24"><path d="' + d + '"/></svg></span>';
+  var p = String(rNom).split(/[^A-Za-zÁÉÍÓÚÑáéíóúñ']+/).filter(Boolean);
+  var t = p.length > 1 ? p[0].charAt(0) + p[1].charAt(0) : String(p[0] || rNom).slice(0, 2);
+  return '<span class="llv-port-ini">' + t.toUpperCase() + '</span>';
 }
