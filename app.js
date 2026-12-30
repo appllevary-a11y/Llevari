@@ -594,7 +594,7 @@ async function cargarInicioPrincipal() {
     cont.appendChild(fr); }
   (function () { var f = cont.querySelector(".llv-fila-logos"); if (f) { f.scrollLeft = 0; setTimeout(function () { f.scrollLeft = 0; }, 400); setTimeout(function () { f.scrollLeft = 0; }, 1500); } })();
   { const sec = document.createElement("div"); sec.className = "llv-masped";
-    sec.innerHTML = '<h3>Lo más pedido</h3><p>Platillos que se te van a antojar</p><div class="llv-mp-row"></div>';
+    sec.innerHTML = '<h3>Lo más pedido</h3><p>Los favoritos cerca de ti</p><div class="llv-mp-row"></div>';
     cont.appendChild(sec);
     const row = sec.querySelector(".llv-mp-row"); let n = 0;
     const t = setInterval(() => { n++;

@@ -3982,7 +3982,7 @@ html body input, html body textarea{-webkit-user-select:text !important;user-sel
 .llv-masped:not(#a){background:none!important;border:0!important;box-shadow:none!important;padding-left:0!important;padding-right:0!important}
 .llv-masped .llv-mp-row:not(#a){gap:12px!important}
 .llv-masped .llv-mp-card:not(#a){position:relative;flex:0 0 160px!important;width:160px!important;height:218px!important;display:flex!important;flex-direction:column!important;justify-content:flex-end!important;padding:12px!important;box-sizing:border-box;border:0!important;border-radius:18px!important;overflow:hidden!important;background:#3a3a3e!important;text-align:left}
-.llv-masped .llv-mp-card:not(#a)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:65%;background:linear-gradient(transparent,rgba(0,0,0,.92));z-index:1;pointer-events:none}
+.llv-masped.llv-lista .llv-mp-card:not(.llv-tapa):not(#a)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:65%;background:linear-gradient(transparent,rgba(0,0,0,.92));z-index:1;pointer-events:none}
 .llv-masped .llv-mp-img:not(#a){position:absolute!important;inset:0;width:100%!important;height:100%!important;margin:0!important;border-radius:0!important;background:#3a3a3e!important;display:flex;align-items:center;justify-content:center}
 .llv-masped .llv-mp-img img.img-fill{width:100%!important;height:100%!important;object-fit:cover;border-radius:0!important}
 .llv-masped .lv-sinfoto .llv-mp-img>:not(.lv-campana):not(#a){display:none!important}
