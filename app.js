@@ -6199,7 +6199,7 @@ function llvGuiaAndroid() {
     } else abanico(s, it);
     s.appendChild(el("div", "cb-ob"));
     const body = el("div", "cb-body");
-    body.appendChild(el("span", "cb-tag", it.tag || ""));
+    body.appendChild(el("span", "cb-tag", String(it.tag || "").replace(/^[^A-Za-zÁÉÍÓÚÑ¿¡0-9]+/, "")));
     const tt = el("div", "cb-title", it.titulo || ""); body.appendChild(tt);
     const ts = el("div", "cb-sub");
     if (it.subFmt && it.n > 0) {
@@ -6208,8 +6208,8 @@ function llvGuiaAndroid() {
     } else ts.textContent = it.subtitulo || "";
     body.appendChild(ts);
     if (it.cta) {
-      const row = el("div", "cb-row"); row.appendChild(el("span", "cb-cta", it.cta));
-      if (it.chip) row.appendChild(el("span", "cb-chip", it.chip));
+      const row = el("div", "cb-row"); row.appendChild(el("span", "cb-cta", String(it.cta).replace(/\s*[➔→➜].*$/, "")));
+      if (it.chip) { const ch = el("span", "cb-chip", String(it.chip).replace(/^[^A-Za-z0-9]*(?=L\.)/, "Envío ")); if (ch.textContent.indexOf("Envío") === 0) ch.dataset.envio = "1"; row.appendChild(ch); }
       body.appendChild(row);
     }
     s.appendChild(body);
