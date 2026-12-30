@@ -11892,3 +11892,27 @@ function llvLista(com, caja, item) {
   }).observe(document.body, { childList: true, subtree: true });
   ver();
 })();
+;/* LLV-PEDIDO */
+(function () {
+  function ver() {
+    document.querySelectorAll(".llv-mp-card").forEach(function (k) {
+      k.querySelectorAll("button,span,div,i").forEach(function (e) {
+        var t = e.textContent.trim();
+        if ((t === "+" || t === "＋") && !e.classList.contains("lv-mas")) e.classList.add("lv-mas");
+      });
+      var caja = k.querySelector(".llv-mp-img");
+      if (!caja || caja.querySelector(".lv-campana")) return;
+      var img = caja.querySelector("img");
+      if (img && img.getAttribute("src").indexOf("data:image/svg") !== 0) return;
+      k.classList.add("lv-sinfoto");
+      caja.insertAdjacentHTML("beforeend", '<svg class="lv-campana" viewBox="0 0 24 24"><path d="M3 18h18M5 18a7 7 0 0 1 14 0M12 11V9M11 8.5h2"/></svg>');
+    });
+  }
+  var pend = false;
+  new MutationObserver(function () {
+    if (pend) return;
+    pend = true;
+    requestAnimationFrame(function () { pend = false; ver(); });
+  }).observe(document.body, { childList: true, subtree: true });
+  ver();
+})();
