@@ -592,6 +592,7 @@ async function cargarInicioPrincipal() {
       if (cer) it.classList.add("lv-cerr-it");
       const ic = [[/bakery|pan/i, "🥐"], [/mexican|taco|antojito|birri/i, "🌮"], [/chicken|pollo/i, "🍗"], [/pizza|domino|papa john/i, "🍕"], [/burger|wendy/i, "🍔"], [/coff|caf|espresso|expresso|dunkin/i, "☕"]].find(x => x[0].test(r.nombre || ""));
       if (ic) it.dataset.ico = ic[1];
+      it.firstChild.dataset.ini = (r.nombre || "?").split(" ").filter(function (w) { return /^[a-z]/i.test(w); }).slice(0, 2).map(function (w) { return w[0]; }).join("").toUpperCase();
       it.onclick = () => { if (cer) { alert({ titulo: r.nombre || "Local", mensaje: "Este local está cerrado actualmente", imagen: lg }); return; } abrirMenuRestaurante(d.id, r.nombre, r.latitud || 0, r.longitud || 0, r.logoUrl); };
       fr.appendChild(it); });
     cont.appendChild(fr); }
