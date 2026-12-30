@@ -4757,7 +4757,7 @@ if (window.llvAvisoCarrito && document.querySelector("#tabCarrito.active") && le
     const p = new Promise(function (res) {
       cola.push(function () {
         return fetch(src).then(function (r) { return r.blob(); })
-          .then(function (b) { return createImageBitmap(b, { resizeWidth: 260, resizeQuality: "medium" }); })
+          .then(function (b) { return createImageBitmap(b, { resizeWidth: 1080, resizeQuality: "high" }); })
           .then(function (bmp) {
             const c = document.createElement("canvas");
             c.width = bmp.width; c.height = bmp.height;
@@ -4765,7 +4765,7 @@ if (window.llvAvisoCarrito && document.querySelector("#tabCarrito.active") && le
             x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height);
             x.drawImage(bmp, 0, 0);
             if (bmp.close) bmp.close();
-            return new Promise(function (r2) { c.toBlob(function (bl) { r2(bl ? URL.createObjectURL(bl) : src); }, "image/jpeg", 0.82); });
+            return new Promise(function (r2) { c.toBlob(function (bl) { r2(bl ? URL.createObjectURL(bl) : src); }, "image/jpeg", 0.95); });
           })
           .then(function (u) { res(u); }, function () { res(src); });
       });
@@ -4779,7 +4779,7 @@ if (window.llvAvisoCarrito && document.querySelector("#tabCarrito.active") && le
     const s = img.getAttribute("data-src");
     if (!s) return;
     img.removeAttribute("data-src");
-    if (s.indexOf("data:") === 0 && s.length > 40000 && window.createImageBitmap) miniatura(s).then(function (u) { img.src = u; });
+    if (s.indexOf("data:") === 0 && s.length > 900000 && window.createImageBitmap) miniatura(s).then(function (u) { img.src = u; });
     else img.src = s;
   }
 
