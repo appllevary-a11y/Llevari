@@ -11832,7 +11832,7 @@ function llvLista(com, caja, item) {
   function texto(e, t) { if (e.textContent !== t) e.textContent = t; }
   function pintar() {
     var home = Array.from(document.querySelectorAll("button,div")).some(function (b) { return b.childElementCount === 0 && b.textContent.trim() === "Ver todos los restaurantes" && b.offsetParent; });
-    if (!home) return;
+    // if (!home) return;
     document.querySelectorAll(".rest-card-cover").forEach(function (c) {
       var card = c.parentElement, body = card.querySelector(".rest-card-body"), h = card.querySelector("h4"), grid = card.parentElement;
       if (!body || !h) return;
