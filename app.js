@@ -7675,7 +7675,7 @@ function sumaAntojos(items) { return items.reduce(function (a, it) { if (esAntoj
       padre.appendChild(d);
     }
 
-    if (principales.length && sug.length) caja("ban", "🎉 ¡Por pedir " + esc(nombres[0]) + (nombres.length > 1 ? " y " + (nombres.length - 1) + " más" : "") + ", estas sugerencias tienen descuento especial! Aprovéchalas");
+    if (principales.length && sug.length) caja("ban", "¡Por pedir " + esc(nombres[0]) + (nombres.length > 1 ? " y " + (nombres.length - 1) + " más" : "") + ", estas sugerencias tienen descuento especial! Aprovéchalas");
     if (sug.length) {
       caja("lb", "Agregar más<span>Desliza →</span>");
       var mitad = sug.length > 3 ? Math.ceil(sug.length / 2) : sug.length;
@@ -7685,7 +7685,7 @@ function sumaAntojos(items) { return items.reduce(function (a, it) { if (esAntoj
         f.forEach(function (p) { item(p, "k", c); });
       });
     }
-      llvLista(com, caja, item);
+      if (com.length) { caja("lb", "Completa tu pedido"); var cc = caja("c beb"); com.forEach(function (p) { item(p, "k", cc); }); }
     pie();
     fondo.querySelector(".x").onclick = function () { fondo.remove(); };
     no.onclick = function () { fondo.remove(); seguir(rId); };
