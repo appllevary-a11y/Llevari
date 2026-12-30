@@ -11916,3 +11916,21 @@ function llvLista(com, caja, item) {
   }).observe(document.body, { childList: true, subtree: true });
   ver();
 })();
+;/* LLV-CERRADOS */
+(function () {
+  var T = "Cerrados por ahora";
+  function quitar() {
+    document.querySelectorAll("body *:not(script):not(style)").forEach(function (e) {
+      if (e.textContent.trim() !== T) return;
+      while (e.parentElement && e.parentElement.textContent.trim() === T) e = e.parentElement;
+      var p = e.parentElement;
+      if (!p || p.textContent.indexOf("Ver todos los restaurantes") < 0) return;
+      e.style.setProperty("display", "none", "important");
+      var a = e.previousElementSibling;
+      if (a && !a.textContent.trim() && !a.querySelector("img,svg,button,input") && (a.tagName === "HR" || getComputedStyle(a).borderTopStyle === "dashed"))
+        a.style.setProperty("display", "none", "important");
+    });
+  }
+  new MutationObserver(quitar).observe(document.body, { childList: true, subtree: true, characterData: true });
+  quitar();
+})();
