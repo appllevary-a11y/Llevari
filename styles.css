@@ -3961,3 +3961,24 @@ html body input, html body textarea{-webkit-user-select:text !important;user-sel
 #modalDishOptions#modalDishOptions .option-row.llv-on .opt-name{color:#0028ff!important;font-weight:700}
 #modalDishOptions#modalDishOptions .option-row [data-lvp] b{line-height:30px;border-radius:50%;transition:background .25s,color .25s}
 #modalDishOptions#modalDishOptions .option-row.llv-on [data-lvp] b{background:#0028ff;color:#fff}
+
+/* LLV-CIRC */
+.rest-card-cover{position:relative}
+.rest-card-cover.lv-sin>:not(.lv-ph):not(.badge-status){display:none!important}
+.lv-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#fff;font-size:34px}
+.lv-ph svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lv-sin .badge-status{position:absolute;z-index:1}
+.rest-card-body svg,.rest-card-body img{background:transparent!important}
+.lv-circ{display:flex!important;gap:12px;overflow-x:auto;scrollbar-width:none;padding:6px 2px 10px}
+.lv-circ>:not(.lv-card){flex:0 0 76px;align-self:center;font-size:11px;text-align:center;border:0}
+.lv-circ>.lv-card{flex:0 0 96px!important;width:96px!important;min-width:0;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;overflow:visible!important}
+.lv-circ .rest-card-cover{width:80px!important;height:80px!important;min-height:0!important;aspect-ratio:auto!important;margin:0 auto!important;padding:3px!important;border:2px solid var(--lv-c)!important;border-radius:50%!important;box-sizing:border-box;background:none!important;overflow:hidden!important}
+.lv-circ .rest-card-cover img.img-fill,.lv-circ .lv-ph{width:100%!important;height:100%!important;border-radius:50%!important;object-fit:cover}
+.lv-circ .lv-ph{position:static;font-size:19px;gap:2px}
+.lv-circ .lv-ph svg{width:18px;height:18px}
+.lv-circ .badge-status{display:none!important}
+.lv-circ .rest-card-body{padding:6px 0 0!important;background:none!important;text-align:center}
+.lv-circ .rest-card-body h4{font-size:12px!important;line-height:1.25;margin:0 0 3px!important;white-space:normal!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lv-circ .rest-card-body>:not(h4),.lv-circ .rest-card-body>:not(h4) *{font-size:10px!important;padding:0!important}
+.lv-circ .rest-card-body svg,.lv-circ .rest-card-body img{width:12px!important;height:12px!important}
+.lv-circ .lv-off .rest-card-cover{opacity:.45}
