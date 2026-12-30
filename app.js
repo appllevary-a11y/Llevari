@@ -11863,7 +11863,7 @@ function llvLista(com, caja, item) {
     document.querySelectorAll(".lv-app>:not(.lv-card)").forEach(function (s) {
       if (s.textContent.indexOf("Cerrados por ahora") < 0 && s.textContent.trim()) return;
       var hay = !!s.parentElement.querySelector(".lv-off");
-      fijar(s, "display", hay ? "block" : "none");
+      fijar(s, "display", "none");
     });
   }
   var pend = false;
@@ -11880,7 +11880,7 @@ function llvLista(com, caja, item) {
     var hay = Array.from(document.querySelectorAll(".lv-off")).some(function (x) { return x.offsetParent; });
     document.querySelectorAll("div,h3,h4,p,span").forEach(function (s) {
       if (s.childElementCount || s.textContent.trim() !== "Cerrados por ahora") return;
-      var v = hay ? "" : "none";
+      var v = "none";
       if (s.style.display !== v) s.style.setProperty("display", v, v ? "important" : "");
     });
   }
