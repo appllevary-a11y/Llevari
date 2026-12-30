@@ -682,7 +682,7 @@ function verTodosLosRestaurantes() {
   cont.innerHTML = `
     <div class="section-header">
       <button class="circle-btn back-btn" onclick="cargarInicioPrincipal()">❮</button>
-      <h3 style="flex:1; margin-left:14px">Todos los locales</h3>
+      <div style="flex:1;margin-left:14px;text-align:left"><h3 style="margin:0 0 6px">Restaurantes</h3><span style="display:inline-block;padding:5px 12px;border-radius:14px;background:rgba(80,110,255,.14);color:#8ea2ff;font-size:12px;font-weight:700">Abiertos ahora en ${esc(miCiudad)}</span></div>
     </div>
     <div id="gridTodosLocales" class="grid-2"></div>
   `;
