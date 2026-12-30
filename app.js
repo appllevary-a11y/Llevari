@@ -12030,3 +12030,22 @@ function llvPortada(rNom) {
   var t = p.length > 1 ? p[0].charAt(0) + p[1].charAt(0) : String(p[0] || rNom).slice(0, 2);
   return '<span class="llv-port-ini">' + t.toUpperCase() + '</span>';
 }
+;/* LLV-IOSATRAS */
+(function () {
+  if (!/iP(hone|ad|od)/.test(navigator.userAgent)) return;
+  var st = document.createElement("style");
+  st.textContent = "html.llv-atras *,html.llv-atras *::before,html.llv-atras *::after{animation:none!important;transition:none!important}";
+  document.head.appendChild(st);
+  window.addEventListener("click", function (e) {
+    if (!e.isTrusted || !e.target.closest || e.target.closest(".lv-agregar")) return;
+    if (!e.target.closest(".llv-logo-it,.rest-card-grid,.rest-card-big,.llv-mp-card,.product-row-card,.llv-ver-todos")) return;
+    var d = (history.state && history.state.llv) || 0;
+    history.pushState({ llv: d + 1 }, "");
+  }, true);
+  var t;
+  window.addEventListener("popstate", function () {
+    document.documentElement.classList.add("llv-atras");
+    clearTimeout(t);
+    t = setTimeout(function () { document.documentElement.classList.remove("llv-atras"); }, 600);
+  }, true);
+})();
