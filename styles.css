@@ -3994,3 +3994,5 @@ html body input, html body textarea{-webkit-user-select:text !important;user-sel
 .llv-masped .llv-mp-card>div:not(.llv-mp-img):not(#a){margin-top:8px!important;min-height:0!important}
 .llv-masped .llv-mp-card>div:not(.llv-mp-img) *:not(.lv-mas):not(#a){position:relative;z-index:2;color:#fff!important}
 .llv-masped .lv-mas:not(#a):not(#b){position:absolute!important;top:10px!important;right:10px!important;bottom:auto!important;left:auto!important;z-index:3;width:32px!important;height:32px!important;min-width:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:50%!important;display:flex!important;align-items:center;justify-content:center;background:#fff!important;color:#111827!important;font-size:20px!important;font-weight:700}
+/* LLV-SEPCERR */
+body:has(.llv-ver-todos) .lv-sep-cerr:not(#a){display:none!important}

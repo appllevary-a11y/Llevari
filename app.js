@@ -10648,7 +10648,7 @@ window.llvAvisoCarrito = function () { aviso(function () { guardarCarrito([]); a
         sep = document.createElement("div");
         sep.className = "llv-sep";
         sep.style.order = "2";
-        sep.textContent = "Cerrados por ahora";
+        sep.textContent = "Cerrados por ahora"; sep.classList.add("lv-sep-cerr");
         p.appendChild(sep);
       } else if (!poner && sep) sep.remove();
     });
